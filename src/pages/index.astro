@@ -432,11 +432,21 @@ const [optProjectIni1, optProjectIni2] = await Promise.all(
         y: 30, opacity: 0, filter: 'blur(15px)', duration: 0.8, ease: 'power3.out', stagger: 0.1
       });
 
+      // ⚙️ Petit chat du CV — désactivé pour l'instant.
+      // Passer à `true` pour le réactiver (le chat retombera et rebondira à nouveau).
+      var CAT_CV_ENABLED = false;
+
       // Cat CV animation: 1st life = drop. Lives 2-7 = balanced mix of Bottom, Left, and Right walls! Life 8 = stays at bottom-right.
       var catLink = document.getElementById('cat-cv-link');
       var catImg = document.getElementById('cat-cv-img');
 
-      if (catLink && catImg) {
+      if (!CAT_CV_ENABLED && catLink) {
+        // Le chat est désactivé : on masque complètement le lien pour ne pas
+        // laisser une zone cliquable invisible vers le CV.
+        catLink.style.display = 'none';
+      }
+
+      if (CAT_CV_ENABLED && catLink && catImg) {
         var livesLeft = 8;
         var currentAnim;
         var isFirstPeek = true;
