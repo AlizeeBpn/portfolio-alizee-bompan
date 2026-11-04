@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://alizeebompan.vercel.app',
+  site: 'https://portfolio-alizee-bompan.vercel.app',
   // Les pages confidentielles (projets clients) restent hors du sitemap
   integrations: [sitemap({ filter: (page) => !page.includes('/project-ux/arcelormittal') }), react()],
 
