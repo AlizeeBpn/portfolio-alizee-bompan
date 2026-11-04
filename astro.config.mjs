@@ -9,7 +9,8 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://alizeebompan.vercel.app',
-  integrations: [sitemap(), react()],
+  // Les pages confidentielles (projets clients) restent hors du sitemap
+  integrations: [sitemap({ filter: (page) => !page.includes('/project-ux/arcelormittal') }), react()],
 
   // Pphatton est chargée via @font-face dans src/styles/global.css : les templates
   // référencent la police par son nom littéral (font-['Pphatton',...]), incompatible

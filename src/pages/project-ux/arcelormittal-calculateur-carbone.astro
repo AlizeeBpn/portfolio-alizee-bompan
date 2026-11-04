@@ -1,0 +1,298 @@
+---
+/**
+ * Étude de cas ArcelorMittal (Figma « case study - Arcelor Mittal », node 2:179).
+ * Projet client confidentiel : la page n'est pas indexée (meta robots + en-tête
+ * X-Robots-Tag dans vercel.json) et elle est exclue du sitemap (astro.config.mjs).
+ */
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import CaseVideo from '../../components/CaseVideo.astro';
+import ProjectNavCards from '../../components/ProjectNavCards.astro';
+import { getImage } from 'astro:assets';
+import desktop1 from '../../assets/cases/arcelor/desktop-1.webp';
+import desktop2 from '../../assets/cases/arcelor/desktop-2.webp';
+import mobile from '../../assets/cases/arcelor/mobile.webp';
+import lovable1 from '../../assets/cases/arcelor/lovable-1.webp';
+import lovable2 from '../../assets/cases/arcelor/lovable-2.webp';
+import lovable3 from '../../assets/cases/arcelor/lovable-3.webp';
+import wireframes from '../../assets/cases/arcelor/wireframes.webp';
+import atelier from '../../assets/cases/arcelor/atelier.webp';
+import tokens from '../../assets/cases/arcelor/tokens.webp';
+import hifi from '../../assets/cases/arcelor/hifi.webp';
+import protoDesktop from '../../assets/cases/arcelor/proto-desktop.webp';
+import protoMobile from '../../assets/cases/arcelor/proto-mobile.webp';
+
+const img = (src: ImageMetadata, width = 2000) => getImage({ src, width: Math.min(width, src.width), format: 'webp', quality: 85 });
+const [d1, d2, m1, lv1, lv2, lv3, wf, at, tk, hf, pd, pm] = await Promise.all([
+  img(desktop1, 1400), img(desktop2, 1400), img(mobile, 600), img(lovable1), img(lovable2), img(lovable3),
+  img(wireframes), img(atelier), img(tokens, 900), img(hifi), img(protoDesktop), img(protoMobile),
+]);
+
+const facts = [
+  { label: 'Rôle', value: 'Designer UX UI' },
+  { label: 'Client', value: 'ArcelorMittal Building Solutions' },
+  { label: 'Contexte', value: 'Mission réalisée chez Initiative Solution' },
+  { label: 'Durée', value: '1 mois (design)' },
+];
+
+const steps = [
+  {
+    title: '01. Simplifier le parcours',
+    text: "La première étape a été de retravailler l'ergonomie du formulaire Lovable, qui comportait de nombreuses opportunités d'amélioration. Ce travail a permis de simplifier le parcours en passant de six étapes à deux étapes clés : la sélection du produit, puis le choix des caractéristiques techniques liées au projet de construction du client. La page de résultat manquait elle aussi de hiérarchie dans l'information, pour guider l'utilisateur vers ce dont il a besoin en premier.",
+  },
+  {
+    title: '02. Définir les contenus qui convertissent',
+    text: "La page de résultat et le PDF étaient au cœur de la stratégie marketing d'ArcelorMittal. J'ai animé un atelier de co-conception avec le client pour en définir le contenu. Il en est ressorti l'idée de flouter certains résultats sur la page, réservés au PDF : c'est devenu notre mécanique de soft gating.",
+  },
+  {
+    title: '03. Respecter la charte graphique',
+    text: "Le design system n'était pas disponible, et le temps du projet était court. La charte graphique fournie ne contenait que des PNG de composants : aucune information technique (tailles, espacements). Le client m'a aussi partagé son site en ligne. J'ai utilisé l'inspecteur du navigateur pour relever les tailles et couleurs réelles des composants du site, puis j'ai demandé à Claude de générer les tokens, les styles de texte, et une première version des composants. Les premières versions des composants générées par l'IA n'étaient pas suffisamment abouties : c'est là que je suis intervenue pour les affiner, avec un niveau de détail que l'IA n'a pas pu reproduire seule.",
+  },
+  {
+    title: '04. Maquettes haute fidélité, itérations',
+    text: "Une fois la direction validée, j'ai réalisé les maquettes haute fidélité de la page de résultat et du PDF, avec des allers-retours réguliers avec le client et son équipe marketing pour ajuster le contenu et le ton.",
+  },
+];
+---
+
+<CaseStudyLayout
+  title="Calculateur carbone ArcelorMittal, Alizée Bompan"
+  bodyClass="w-full bg-[#fafafa] font-['Plus_Jakarta_Sans',sans-serif] text-[#414141]"
+  noindex
+>
+  <!-- ==================== EN-TÊTE (Figma 2:180) ==================== -->
+  <main class="w-full px-6 md:px-12 py-12">
+    <div class="flex flex-col items-center gap-4">
+      <span class="text-[#ff3700] uppercase text-[1rem] md:text-[1.125rem] text-center">UX UI Designer · Projet client (1 mois)</span>
+      <div class="flex flex-col gap-3 w-full max-w-[1040px]">
+        <h1 class="m-0 font-semibold text-[1.6rem] md:text-[1.875rem] leading-[1.2] text-[#333]">
+          Calculateur carbone acier, ArcelorMittal Building Solutions
+        </h1>
+        <p class="m-0 text-[1.05rem] md:text-[1.25rem] leading-[1.25] text-[#414141]">
+          Design UX/UI d'un calculateur d'économie carbone acier pour ArcelorMittal Building Solutions. De l'atelier client au handoff technique, je refonds le parcours utilisateur, la page de résultat et le PDF de génération de leads.
+        </p>
+        <p class="m-0 flex flex-wrap gap-x-3 gap-y-1 font-['Inter',sans-serif] text-[.875rem] text-[#414141] uppercase">
+          <span>2026</span><span aria-hidden="true">·</span><span>Figma, atelier client, génération de leads</span><span aria-hidden="true">·</span><span>arcelormittal-building-solutions</span>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VISUEL D'EN-TÊTE : 2 écrans desktop + mobile (Figma 2:186) ==================== -->
+  <section class="w-full py-16 md:py-[7.5rem] overflow-hidden" aria-label="Aperçu du calculateur">
+    <div class="am-hero relative mx-auto w-[min(1110px,92vw)] aspect-[1110/526]">
+      <figure class="am-shot am-shot--d1"><img src={d1.src} alt="Étape 1 du calculateur : sélection du produit" loading="eager" /></figure>
+      <figure class="am-shot am-shot--d2"><img src={d2.src} alt="Page de résultat avec l'économie carbone réalisée" loading="eager" /></figure>
+      <figure class="am-shot am-shot--m1"><img src={m1.src} alt="Le calculateur sur mobile" loading="eager" /></figure>
+    </div>
+  </section>
+
+  <!-- ==================== FICHE PROJET (Figma 2:191) ==================== -->
+  <section class="w-full px-6 md:px-[100px]">
+    <div class="max-w-[1300px] mx-auto border-y border-[#c6c6c6] py-12 md:px-[100px] flex flex-col gap-10 md:gap-14">
+      <dl class="grid grid-cols-2 gap-6 md:flex md:justify-between md:gap-8 m-0">
+        {facts.map((f) => (
+          <div class="flex flex-col gap-0.5">
+            <dt class="text-[#ff3700] uppercase text-[.875rem] leading-[1.2]">{f.label}</dt>
+            <dd class="m-0 font-semibold text-[1rem] leading-[1.2] text-[#414141]">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="flex flex-col gap-0.5">
+        <span class="text-[#ff3700] uppercase text-[.875rem] leading-[1.2] text-center">Équipe</span>
+        <p class="m-0 font-semibold text-[1rem] leading-[1.2] text-[#414141]">
+          3 côté Initiative (1 designer, 2 devs) + 3 côté ArcelorMittal (chargée de marketing digital, un Product Owner, une manager sustainability)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTEXTE / POINT DE DÉPART + ENJEUX (Figma 2:209) ==================== -->
+  <section class="w-full px-6 md:px-12">
+    <div class="max-w-[1040px] mx-auto py-16 md:py-[6.25rem] flex flex-col gap-16 md:gap-[7.8125rem]">
+      <div class="am-block">
+        <div class="am-head">
+          <span class="am-eyebrow">Le contexte</span>
+          <h2 class="am-h2">Des réglementations carbone qui imposent un changement d'outil</h2>
+        </div>
+        <p class="am-text">
+          Les nouvelles réglementations sur la construction imposent des seuils carbone à respecter. Pour rester en dessous, les clients d'ArcelorMittal ont besoin de données précises sur les produits qu'ils utilisent. Jusqu'ici, le seul moyen d'obtenir ces chiffres était un fichier Excel géré en interne. Il était temps de digitaliser ce processus pour mettre en avant leur gamme d'acier bas carbone, l'XCarb.
+        </p>
+      </div>
+      <div class="am-block">
+        <div class="am-head">
+          <span class="am-eyebrow">Le point de départ</span>
+          <h2 class="am-h2">Un proto à six étapes, deux zones d'ombre</h2>
+        </div>
+        <p class="am-text">
+          Le client arrivait avec un prototype réalisé sur Lovable : un parcours en six étapes. Deux éléments restaient non résolus, pourtant centraux dans la mécanique de génération de leads : quel contenu afficher sur la page de résultat et le PDF, et à quoi devait ressembler le PDF proposé en échange du formulaire de contact.
+        </p>
+      </div>
+    </div>
+
+    <!-- Les enjeux -->
+    <div class="max-w-[1040px] mx-auto mt-2 bg-white border-y border-[#f0f0f0] rounded-2xl shadow-[0_13px_32px_-7px_rgba(65,65,65,0.12)] p-8 md:p-14 text-center flex flex-col gap-6">
+      <div class="am-head items-center">
+        <span class="am-eyebrow am-eyebrow--lg">Les enjeux</span>
+        <h2 class="am-h2 am-h2--lg">Remplacer un Excel par un calculateur qui génère des leads</h2>
+      </div>
+      <p class="am-text">
+        L'outil devait remplir un double objectif : calculer l'économie carbone réalisée avec l'XCarb par rapport à l'acier standard, pour mettre en avant cette gamme bas carbone, et transformer chaque simulation en lead grâce au formulaire de téléchargement du PDF. Pour cela, le PDF devait apporter assez de valeur à l'utilisateur pour qu'il ait envie de le télécharger, et remplisse le formulaire pour l'obtenir.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== MA DÉMARCHE + 01 (Figma 2:229) ==================== -->
+  <section class="w-full px-6 md:px-12 pt-24 md:pt-[9.375rem] pb-12">
+    <div class="max-w-[1040px] mx-auto flex flex-col gap-14">
+      <div class="am-head">
+        <span class="am-eyebrow am-eyebrow--lg">Ma démarche</span>
+        <h2 class="am-h2 am-h2--lg">De l'atelier au handoff dev</h2>
+      </div>
+      <div class="am-step">
+        <h3>{steps[0].title}</h3>
+        <p>{steps[0].text}</p>
+      </div>
+    </div>
+  </section>
+  <figure class="am-figure">
+    <figcaption>Proto Lovable</figcaption>
+    <div class="grid md:grid-cols-[540fr_575fr] gap-4">
+      <div class="flex flex-col gap-4">
+        <img class="am-frame" src={lv1.src} alt="Prototype Lovable du client, première étape" loading="lazy" />
+        <img class="am-frame" src={lv2.src} alt="Prototype Lovable du client, étape suivante" loading="lazy" />
+      </div>
+      <img class="am-frame h-full object-cover object-top" src={lv3.src} alt="Prototype Lovable du client, page de résultat" loading="lazy" />
+    </div>
+  </figure>
+  <section class="w-full px-6 md:px-12 py-12">
+    <div class="am-step max-w-[1040px] mx-auto">
+      <p>Afin de se concentrer uniquement sur l'expérience utilisateur et rapidement valider les fonctionnalités et la faisabilité côté dev, des wireframes lo-fi ont été réalisés et ajustés en fonction des retours d'ArcelorMittal.</p>
+    </div>
+  </section>
+  <figure class="am-figure">
+    <figcaption>Wireframing lo-fi</figcaption>
+    <img class="am-frame" src={wf.src} alt="Wireframes lo-fi du parcours en deux étapes" loading="lazy" />
+  </figure>
+
+  <!-- 02 -->
+  <section class="am-step-section">
+    <div class="am-step max-w-[1040px] mx-auto">
+      <h3>{steps[1].title}</h3>
+      <p>{steps[1].text}</p>
+    </div>
+  </section>
+  <figure class="am-figure">
+    <figcaption>Atelier de co-conception</figcaption>
+    <img class="am-frame" src={at.src} alt="Tableau de l'atelier de co-conception avec le client" loading="lazy" />
+  </figure>
+
+  <!-- 03 -->
+  <section class="am-step-section">
+    <div class="am-step max-w-[1040px] mx-auto">
+      <h3>{steps[2].title}</h3>
+      <p>{steps[2].text}</p>
+    </div>
+  </section>
+  <figure class="am-figure am-figure--narrow">
+    <img class="am-frame" src={tk.src} alt="Tokens AMBS générés puis affinés dans Figma" loading="lazy" />
+  </figure>
+
+  <!-- 04 -->
+  <section class="am-step-section">
+    <div class="am-step max-w-[1040px] mx-auto">
+      <h3>{steps[3].title}</h3>
+      <p>{steps[3].text}</p>
+    </div>
+  </section>
+  <figure class="am-figure">
+    <figcaption>Maquettes haute fidélité</figcaption>
+    <img class="am-frame" src={hf.src} alt="Maquettes haute fidélité de la page de résultat et du PDF" loading="lazy" />
+  </figure>
+
+  <!-- ==================== RÉSULTAT (Figma 2:302 à 2:315) ==================== -->
+  <section class="w-full px-6 md:px-12 pt-24 md:pt-[9.375rem] pb-12 text-center">
+    <div class="am-head items-center max-w-[1040px] mx-auto">
+      <span class="am-eyebrow am-eyebrow--lg">Résultat</span>
+      <h2 class="am-h2 am-h2--lg">De six étapes à deux, plus la page de résultat</h2>
+    </div>
+  </section>
+  <figure class="am-figure pb-16 md:pb-[6.25rem]">
+    <figcaption>Proto Figma desktop</figcaption>
+    <CaseVideo class="am-frame" file="arcelor-proto-desktop.mp4" poster={pd.src} alt="Prototype Figma desktop du calculateur" />
+  </figure>
+  <figure class="am-figure pb-16">
+    <figcaption>Proto Figma mobile</figcaption>
+    <CaseVideo class="am-frame" file="arcelor-proto-mobile.mp4" poster={pm.src} alt="Prototype Figma mobile du calculateur" />
+  </figure>
+
+  <ProjectNavCards />
+
+  <style>
+    /* Visuel d'en-tête : trois écrans superposés (positions du Figma, en %) */
+    .am-shot {
+      position: absolute;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 10px 20px -15px rgba(142, 141, 143, 0.2), 0 10px 38px -10px rgba(142, 141, 143, 0.35);
+    }
+    .am-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .am-shot--d1 { left: 0; top: 0; width: 53.4%; height: 80%; }
+    .am-shot--d2 { left: 32.1%; top: 21.1%; width: 53.4%; height: 78.9%; }
+    .am-shot--m1 { left: 86.1%; top: 0; width: 13.9%; height: 63.9%; }
+
+    /* Titres de section : surtitre orange + titre, 8 px entre les deux, 16 px avant le texte (Figma). */
+    .am-block { display: flex; flex-direction: column; gap: 1rem; }
+    .am-head { display: flex; flex-direction: column; gap: 0.5rem; }
+    .am-eyebrow { color: #ff3700; text-transform: uppercase; font-size: 1.125rem; line-height: 1.2; }
+    .am-eyebrow--lg { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+    .am-h2 { margin: 0; font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1.2; color: #414141; }
+    .am-h2--lg { font-size: clamp(1.8rem, 3.4vw, 2.875rem); }
+    .am-text { margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.5; color: #6b6b6b; }
+
+    /* Étapes 02 à 04 : 100 px au-dessus du titre, 48 px avant le visuel (Figma) */
+    .am-step-section { width: 100%; padding: 4rem 1.5rem 3rem; box-sizing: border-box; }
+    @media (min-width: 768px) {
+      .am-step-section { padding: 6.25rem 3rem 3rem; }
+    }
+
+    .am-step h3 {
+      margin: 0 0 1rem;
+      font-weight: 600;
+      font-size: clamp(1.3rem, 2vw, 1.625rem);
+      line-height: 1.4;
+      color: #6b6b6b;
+    }
+    .am-step p {
+      margin: 0;
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      line-height: 1.5;
+      color: #6b6b6b;
+    }
+
+    .am-figure {
+      width: min(1131px, calc(100% - 3rem));
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .am-figure--narrow { width: min(414px, calc(100% - 3rem)); }
+    .am-figure figcaption {
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: #6b6b6b;
+    }
+    /* global : aussi appliqué aux vidéos rendues par CaseVideo */
+    :global(.am-frame) {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #c6c6c6;
+      background: #fff;
+      box-sizing: border-box;
+    }
+  </style>
+</CaseStudyLayout>

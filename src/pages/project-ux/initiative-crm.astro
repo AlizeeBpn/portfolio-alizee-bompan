@@ -1,6 +1,7 @@
 ---
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import ProjectNavCards from '../../components/ProjectNavCards.astro';
+import TrackingDashboardCase from '../../components/TrackingDashboardCase.astro';
 import { getImage } from 'astro:assets';
 import iniSearch1 from '../../assets/ini-search-1.png';
 import iniShowcase from '../../assets/project-showcase-global-search.png';
@@ -27,27 +28,6 @@ const projectsWithImages = [
   { img: optTwofa.src, title:'Parcours d\'activation 2FA', id:'05', desc:'Sécurité • CRM Initiative', long:"Conception du parcours d'activation de la double authentification. Un travail centré sur l'UX Writing et la clarté de l'interface pour réduire la friction sur une étape souvent perçue comme contraignante. Résultat : une adoption réussie par 71% des utilisateurs actifs.", tags:['UX Writing','Friction UX','Sécurité'], color:'#0090FF' },
   { img: optIniShowcase.src, title:'Tableaux de suivi d\'activité', id:'06', desc:'Dashboards B2B • CRM Initiative', long:"Création d'un formulaire permettant aux managers commerciaux de configurer des tableaux de bord sur-mesure (plusieurs indicateurs et périodes). Mise en page pensée pour une lecture rapide des données, avec un fort accent sur la clarté visuelle et l'UX writing pour traduire des champs issus d'une architecture legacy en langage métier compréhensible.", tags:['Data','B2B','Interface'], color:'#0090FF' },
   { img: optSectionIni.src, title:'Édition de devis', id:'07', desc:'Ajout de sections • CRM Initiative', long:"Conception d'un système d'ajout de sections personnalisées et de texte libre dans une interface de devis très dense. Travail d'audit et de \"shaping\" pour hiérarchiser l'information, suivi d'une livraison Figma claire pour faciliter l'intégration technique en autonomie.", tags:['UX Audit','Handoff','Structuration'], color:'#12A594' }
-];
-
-const otherProjects = [
-  {
-    url: '/project-ux/application-bibliotheque-de-bordeaux',
-    thumbnail: '/images/bibliomoque.png',
-    title: 'Bibliothèque de Bordeaux',
-    description: "Faciliter le quotidien des abonnés avec un compagnon de service mobile : interface pour explorer le catalogue, réserver un titre et suivre ses listes de lecture.",
-  },
-  {
-    url: '/project-ux/netflix',
-    thumbnail: '/images/netflix-1.jpg',
-    title: 'Netflix — Safe N Chill',
-    description: "Safe N Chill, un dispositif UX permettant de filtrer l'exposition à la violence cinématographique, couplé à Chill N learn, un système d'apprentissage autonome.",
-  },
-  {
-    url: '/project-ux/reggae-music-billetterie',
-    thumbnail: '/images/reggae-2.png',
-    title: 'Billetterie en ligne Reggae',
-    description: "Conception d'une plateforme de billetterie en ligne dédiée à la culture reggae — identité visuelle chaleureuse, expérience d'achat fluide et immersive.",
-  },
 ];
 ---
 
@@ -476,5 +456,8 @@ const otherProjects = [
 
 
   </script>
-  <ProjectNavCards projects={otherProjects} />
+  <!-- Étude de cas complète, sous la frise des projets -->
+  <TrackingDashboardCase />
+
+  <ProjectNavCards />
 </CaseStudyLayout>

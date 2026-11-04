@@ -1,0 +1,167 @@
+---
+/**
+ * StickyStars — les étoiles dessinées du Figma, posées sur les bords de la home.
+ * Au survol (ou au focus clavier), un post-it apparaît sous l'étoile, qui le tient
+ * comme une punaise posée sur le scotch. Pour inviter au survol, chaque étoile a un halo
+ * lavande léger qui respire et fait de temps en temps un petit tour sur elle-même.
+ */
+const stars = [
+  { pos: 'tl', note: 'Progressive disclosure ou écran par étapes ?' },
+  { pos: 'tr', note: 'Si 8 à 90° = ∞<br/>or U(=ↀωↀ=)X<br/>donc UX for ∞' },
+  { pos: 'bl', note: "Vérifier l'affordance du bouton" },
+  { pos: 'br', note: 'Tester avec 5 utilisateurs avant de trancher' },
+];
+---
+
+<div class="stars" aria-hidden="true">
+  {stars.map((s, i) => (
+    <div class={`star star--${s.pos}`} tabindex="-1" style={`--i:${i};`}>
+      <img class="star__icon" src="/images/splash-star.svg" alt="" />
+      <div class="star__note">
+        <span class="star__tape"></span>
+        <p set:html={s.note} />
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .star {
+    position: fixed;
+    z-index: 12;
+    opacity: 0;
+    animation: star-in 0.6s ease forwards;
+    animation-delay: calc(1.3s + var(--i) * 0.12s);
+    cursor: pointer;
+    outline: none;
+  }
+  /* Places fixes dans les marges latérales, sous la barre du haut : dès 1400 px de large
+     (13 pouces), les panneaux (76rem max) laissent ces bandes libres, rien ne passe dessous. */
+  .star--tl { left: 1.75rem;  top: 24%; }
+  .star--tr { right: 2rem;    top: 20%; }
+  .star--bl { left: 2.25rem;  bottom: 26%; }
+  .star--br { right: 1.75rem; bottom: 42%; }
+
+  /* Halo lavande léger qui respire doucement : indique qu'on peut survoler */
+  .star::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4.5rem;
+    height: 4.5rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(225, 218, 255, 0.55) 0%, rgba(232, 226, 255, 0.22) 42%, rgba(240, 236, 255, 0) 70%);
+    pointer-events: none;
+    animation: star-glow 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.9s);
+    transition: scale 0.4s ease, opacity 0.4s ease;
+  }
+  .star:hover::before,
+  .star:focus-within::before {
+    scale: 1.35;
+    opacity: 1;
+    animation-play-state: paused;
+  }
+
+  .star__icon {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 2.375rem;
+    height: auto;
+    animation: star-float 4s ease-in-out infinite, star-turn 7s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -1s), calc(var(--i) * -1.7s);
+    transition: scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.4s ease;
+  }
+  .star:hover .star__icon,
+  .star:focus-within .star__icon {
+    scale: 1.25;
+    rotate: 14deg;
+  }
+
+  /* ─── Post-it sous l'étoile : l'étoile est posée sur le scotch ───
+     --shift décale le post-it vers l'intérieur de l'écran ; le scotch reste sous l'étoile. */
+  .star__note {
+    position: absolute;
+    z-index: 1;
+    top: 1.55rem;
+    left: 50%;
+    margin-left: calc(-5rem + var(--shift, 0rem));
+    width: 10rem;
+    min-height: 10rem;
+    padding: 1.4rem 1rem 1rem;
+    box-sizing: border-box;
+    background: #e8d5f5;
+    box-shadow: 0 1px 12px -4px rgba(132, 108, 197, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.5rem) rotate(var(--tilt, -3deg)) scale(0.96);
+    transform-origin: calc(50% - var(--shift, 0rem)) 0;
+    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .star--tl .star__note,
+  .star--bl .star__note { --shift: 2rem; --tilt: -3deg; }
+  .star--tr .star__note,
+  .star--br .star__note { --shift: -2rem; --tilt: 3deg; }
+
+  .star:hover .star__note,
+  .star:focus-within .star__note {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt, -3deg)) scale(1);
+  }
+
+  .star__tape {
+    position: absolute;
+    top: -0.55rem;
+    left: calc(50% - var(--shift, 0rem));
+    width: 3.6rem;
+    height: 1.1rem;
+    translate: -50% 0;
+    rotate: -4deg;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 1px 2px rgba(132, 108, 197, 0.2);
+  }
+
+  .star__note p {
+    margin: 0;
+    font-family: 'Caveat', Georgia, sans-serif;
+    font-size: 1.3rem;
+    line-height: 1.05;
+    color: #2b2140;
+  }
+
+  @keyframes star-in {
+    from { opacity: 0; scale: 0.5; }
+    to   { opacity: 1; scale: 1; }
+  }
+  @keyframes star-glow {
+    0%, 100% { opacity: 0.55; scale: 0.9; }
+    50%      { opacity: 1; scale: 1.1; }
+  }
+  /* Petit tour sur elle-même, de temps en temps */
+  @keyframes star-turn {
+    0%, 82%, 100% { transform: rotate(0deg); }
+    88%           { transform: rotate(18deg); }
+    94%           { transform: rotate(-6deg); }
+  }
+  @keyframes star-float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -0.45rem; }
+  }
+
+  /* Plus petit qu'un 13 pouces (ou écran bas) : les marges ne suffisent plus, on retire les étoiles */
+  @media (max-width: 1399px), (max-height: 699px) {
+    .stars { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star,
+    .star__icon,
+    .star::before { animation: none; opacity: 1; }
+    .star__note,
+    .star__icon { transition: none; }
+  }
+</style>
+

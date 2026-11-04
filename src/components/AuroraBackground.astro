@@ -1,0 +1,176 @@
+---
+/**
+ * AuroraBackground — fond aurora de la home, aux couleurs du fond Figma.
+ *
+ * Le centre reste calme (fond Figma #F2F3F3) : les halos colorés ne vivent que
+ * sur les bords de l'écran. Leurs teintes glissent en continu de l'une à l'autre
+ * (rose violet, lavande, pêche, cyan, relevées sur le fond du Figma) et ils
+ * suivent légèrement la souris.
+ *
+ * ⚠️ À placer AVANT le contenu. Le contenu doit être positionné au-dessus
+ *    (ex: `relative z-10`) car ce fond est en `z-index: 0` + `pointer-events: none`.
+ */
+interface Props {
+  /** Couleur de fond (centre de l'écran). */
+  baseColor?: string;
+  /** Classes additionnelles. */
+  class?: string;
+}
+
+const { baseColor = '#f2f3f3', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['aurora', className]}
+  style={`--aurora-base: ${baseColor};`}
+  aria-hidden="true"
+  data-aurora
+>
+  <span class="aurora__blob aurora__blob--tl" style="--depth: 24;"></span>
+  <span class="aurora__blob aurora__blob--tr" style="--depth: 18;"></span>
+  <span class="aurora__blob aurora__blob--r" style="--depth: 30;"></span>
+  <span class="aurora__blob aurora__blob--br" style="--depth: 22;"></span>
+  <span class="aurora__blob aurora__blob--bl" style="--depth: 28;"></span>
+  <span class="aurora__blob aurora__blob--l" style="--depth: 20;"></span>
+  <span class="aurora__calm"></span>
+  <span class="aurora__grain"></span>
+</div>
+
+<style>
+  @property --aurora-color {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #efd5f7;
+  }
+
+  .aurora {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--aurora-base, #f2f3f3);
+    --aurora-x: 0;
+    --aurora-y: 0;
+  }
+
+  /* Halos posés à cheval sur les bords de l'écran */
+  .aurora__blob {
+    position: absolute;
+    width: 46vw;
+    height: 46vw;
+    min-width: 340px;
+    min-height: 340px;
+    border-radius: 9999px;
+    filter: blur(70px);
+    will-change: transform;
+    translate: calc(var(--aurora-x) * var(--depth, 20) * 1px)
+      calc(var(--aurora-y) * var(--depth, 20) * 1px);
+    background: radial-gradient(
+      circle at 50% 50%,
+      var(--aurora-color) 0%,
+      var(--aurora-color) 40%,
+      rgba(255, 255, 255, 0) 72%
+    );
+    animation: aurora-color 12s linear infinite, var(--move) ease-in-out infinite alternate;
+  }
+
+  .aurora__blob--tl { top: -30%; left: -18%;  --move: aurora-drift-a 9s;  animation-delay: 0s, 0s; }
+  .aurora__blob--tr { top: -32%; right: -14%; --move: aurora-drift-b 10s; animation-delay: -3s, -2s; }
+  .aurora__blob--r  { top: 30%;  right: -30%; --move: aurora-drift-a 11s; animation-delay: -6s, -4s; }
+  .aurora__blob--br { bottom: -34%; right: -10%; --move: aurora-drift-b 9s;  animation-delay: -9s, -1s; }
+  .aurora__blob--bl { bottom: -32%; left: -16%;  --move: aurora-drift-a 10s; animation-delay: -4.5s, -6s; }
+  .aurora__blob--l  { top: 26%;  left: -32%;  --move: aurora-drift-b 12s; animation-delay: -7.5s, -3s; }
+
+  /* Le centre reste au calme, couleur du fond Figma */
+  .aurora__calm {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 58% 56% at 50% 48%,
+      var(--aurora-base, #f2f3f3) 0%,
+      var(--aurora-base, #f2f3f3) 42%,
+      rgba(242, 243, 243, 0) 100%
+    );
+  }
+
+  /* Cycle des couleurs du fond Figma, en continu */
+  @keyframes aurora-color {
+    0%   { --aurora-color: #efd5f7; }
+    25%  { --aurora-color: #e8ddf7; }
+    50%  { --aurora-color: #faebe5; }
+    75%  { --aurora-color: #e0f1f4; }
+    100% { --aurora-color: #efd5f7; }
+  }
+
+  /* Les halos glissent le long des bords */
+  @keyframes aurora-drift-a {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(14%, 10%, 0) scale(1.15); }
+  }
+  @keyframes aurora-drift-b {
+    from { transform: translate3d(0, 0, 0) scale(1.1); }
+    to   { transform: translate3d(-12%, 14%, 0) scale(0.95); }
+  }
+
+  /* Grain fin : casse les bandes de dégradé */
+  .aurora__grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Apparition douce au chargement : un voile de la couleur de fond s'efface */
+  .aurora::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--aurora-base, #f2f3f3);
+    pointer-events: none;
+    animation: aurora-reveal 1.4s ease forwards;
+  }
+  @keyframes aurora-reveal {
+    to { opacity: 0; visibility: hidden; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora::after { display: none; }
+    .aurora__blob {
+      animation: none;
+      translate: 0 0;
+    }
+  }
+</style>
+
+<script>
+  const aurora = document.querySelector<HTMLElement>('[data-aurora]');
+
+  if (aurora && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let tx = 0;
+    let ty = 0;
+    let x = 0;
+    let y = 0;
+    let raf = 0;
+
+    const tick = () => {
+      x += (tx - x) * 0.05;
+      y += (ty - y) * 0.05;
+      aurora.style.setProperty('--aurora-x', x.toFixed(3));
+      aurora.style.setProperty('--aurora-y', y.toFixed(3));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(tick) : 0;
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        // -1 → 1 autour du centre de l'écran, en sens inverse du curseur
+        tx = -((e.clientX / window.innerWidth) * 2 - 1);
+        ty = -((e.clientY / window.innerHeight) * 2 - 1);
+        if (!raf) raf = requestAnimationFrame(tick);
+      },
+      { passive: true }
+    );
+  }
+</script>

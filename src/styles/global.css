@@ -189,3 +189,43 @@ details[open] > .subsection-summary .subsection-chevron {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+
+[data-holo] {
+  --mx: 0.5;
+  --my: 0.5;
+}
+
+/* ─── Effet holographique au survol ([data-holo], piloté par src/scripts/holo.ts) ───
+   Bandes aurora (bleu → violet → cyan) séparées de vides, concentrées par un masque diagonal
+   qui voyage avec la souris ; la teinte ne bouge que d'une vingtaine de degrés. */
+.holo-foil,
+.holo-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.holo-foil {
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 3%,
+    rgba(122, 162, 255, 0.85) 5%,
+    rgba(178, 128, 255, 0.85) 8%,
+    rgba(110, 226, 255, 0.85) 11%,
+    transparent 13% 18%
+  );
+  background-size: 280% 280%;
+  background-position: calc(var(--mx) * 100%) calc(var(--my) * 100%);
+  -webkit-mask: linear-gradient(115deg, transparent 25%, #000 45%, #000 58%, transparent 78%) calc(100% - var(--mx) * 100%) 50% / 220% 220% no-repeat;
+  mask: linear-gradient(115deg, transparent 25%, #000 45%, #000 58%, transparent 78%) calc(100% - var(--mx) * 100%) 50% / 220% 220% no-repeat;
+  mix-blend-mode: color-dodge;
+  filter: hue-rotate(calc((var(--mx) - 0.5) * 34deg)) saturate(0.95);
+}
+.holo-glare {
+  background: radial-gradient(circle at calc(var(--mx) * 100%) calc(var(--my) * 100%), rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 48%);
+  mix-blend-mode: soft-light;
+}
+.is-holo .holo-foil { opacity: 0.6; }
+.is-holo .holo-glare { opacity: 0.75; }

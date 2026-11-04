@@ -1,53 +1,278 @@
 ---
-export interface ProjectNavItem {
-  url: string;
-  thumbnail: string;
-  title: string;
-  description: string;
-}
+/**
+ * ProjectNavCards — « Explorer d'autres projets », en bas des études de cas.
+ * Affiche tous les projets sauf celui de la page courante, dans un carrousel à flèches.
+ * Même langage visuel que les cartes de la home (home-v2) : cadre blanc légèrement incliné,
+ * visuel 4:3 sur fond dégradé lavande, contexte en violet, titre en Pphatton.
+ * Les contextes et descriptions reprennent ceux de la home.
+ */
+import thumbCrm from '../assets/home/crm.webp';
+import thumbArcelor from '../assets/home/arcelor.webp';
+import thumbBiblio from '../assets/home/bibliotheque.webp';
+import thumbNetflix from '../assets/home/netflix.webp';
+import thumbReggae from '../assets/home/reggae.webp';
 
-const { projects = [] } = Astro.props as { projects: ProjectNavItem[] };
+const all = [
+  {
+    url: '/project-ux/initiative-crm',
+    img: thumbCrm.src,
+    meta: 'UX UI Designer – Alternance',
+    title: 'Initiative CRM',
+    description: "Conception UX UI des nouvelles fonctionnalités d'un CRM destiné aux commerciaux, utilisé chaque mois par plus de 900 utilisateurs actifs, et évolution continue du Design System.",
+  },
+  {
+    url: '/project-ux/arcelormittal-calculateur-carbone',
+    img: thumbArcelor.src,
+    meta: 'Projet client',
+    title: 'Calculateur carbone ArcelorMittal',
+    description: "Un calculateur qui aide les utilisateurs à comparer l'économie de carbone entre un acier classique et l'acier XCarb.",
+  },
+  {
+    url: '/project-ux/application-bibliotheque-de-bordeaux',
+    img: thumbBiblio.src,
+    meta: "Projet de fin d'études",
+    title: 'Bibliothèque de Bordeaux',
+    description: 'Une application qui accompagne les inscrits des bibliothèques de Bordeaux pour chercher un livre, le réserver et suivre leurs emprunts.',
+  },
+  {
+    url: '/project-ux/netflix',
+    img: thumbNetflix.src,
+    meta: "Design sprint d'une semaine",
+    title: 'Netflix Safe N Chill',
+    description: 'Deux fonctionnalités imaginées pour Netflix, Safe N Chill pour anticiper et filtrer les scènes violentes, Chill N Learn pour apprendre en regardant.',
+  },
+  {
+    url: '/project-ux/reggae-music-billetterie',
+    img: thumbReggae.src,
+    meta: 'Certificat Google UX Design',
+    title: 'Billetterie en ligne Reggae',
+    description: 'Une billetterie en ligne pour les concerts et festivals de reggae.',
+  },
+];
+
+const current = Astro.url.pathname.replace(/\/$/, '');
+const projects = all.filter((p) => p.url !== current);
+const tilt = ['-1.2deg', '0.9deg', '-0.7deg', '1.1deg'];
 ---
 
-{projects.length > 0 && (
-  <section class="w-full py-16 md:py-20">
-    <div class="max-w-6xl mx-auto px-6 md:px-12">
-      <h2 class="font-['Pphatton',Georgia,sans-serif] text-[1.5rem] md:text-[2rem] font-bold text-text-heading mb-10">
-        Explorer d'autres projets
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 md:gap-6">
-        {projects.map((project) => (
-          <a
-            href={project.url}
-            class="group flex flex-col rounded-2xl border border-[#e9e8ea] bg-white hover:border-brand-light/40 hover:shadow-[0_4px_24px_-8px_#7b4fd420] transition-all duration-300 no-underline overflow-hidden"
-          >
-            <div class="w-full h-44 md:h-56 overflow-hidden bg-[#f5f4f8]">
-              <img
-                src={project.thumbnail}
-                alt={project.title}
-                class="w-full h-full"
-                style="object-fit:cover;width:100%;height:100%"
-                loading="lazy"
-              />
-            </div>
-            <div class="flex items-center justify-between gap-3 p-3 md:p-4">
-              <div class="min-w-0 flex-1">
-                <h3 class="font-['Plus_Jakarta_Sans',sans-serif] text-sm md:text-base font-semibold text-text-heading mb-0.5 group-hover:text-brand transition-colors line-clamp-1">
-                  {project.title}
-                </h3>
-                <p class="font-['Plus_Jakarta_Sans',sans-serif] text-xs md:text-sm text-text-muted leading-[1.4] line-clamp-2">
-                  {project.description}
-                </p>
-              </div>
-              <span class="flex-shrink-0 inline-flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full border-2 border-[#d5d2dc] group-hover:border-brand group-hover:bg-brand text-[#8b7fa8] group-hover:text-white transition-all duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-                </svg>
-              </span>
-            </div>
-          </a>
-        ))}
-      </div>
+<section class="pnav" aria-labelledby="pnav-title" data-pnav>
+  <div class="pnav__head">
+    <h2 id="pnav-title" class="pnav__title">Explorer d'autres projets</h2>
+    <div class="pnav__arrows">
+      <button type="button" class="pnav__arrow" data-pnav-prev aria-label="Projets précédents">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+      </button>
+      <button type="button" class="pnav__arrow" data-pnav-next aria-label="Projets suivants">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+      </button>
     </div>
-  </section>
-)}
+  </div>
+  <ul class="pnav__track" data-pnav-track>
+    {projects.map((project, i) => (
+      <li class="pnav__item">
+        <a href={project.url} class="pnav__card" style={`--r:${tilt[i % tilt.length]}`}>
+          <span class="pnav__frame">
+            <span class="pnav__media">
+              <img src={project.img} alt="" loading="lazy" decoding="async" />
+            </span>
+            <span class="pnav__chip" aria-hidden="true">Voir le projet</span>
+          </span>
+          <span class="pnav__info">
+            <span class="pnav__meta">{project.meta}</span>
+            <span class="pnav__name">{project.title}</span>
+            <span class="pnav__desc">{project.description}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .pnav {
+    width: min(76rem, calc(100% - 3rem));
+    margin: 0 auto;
+    padding: 5rem 0 6rem;
+  }
+  .pnav__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .pnav__title {
+    margin: 0;
+    font-family: 'Pphatton', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    line-height: 1.1;
+    color: #1d1535;
+  }
+  .pnav__arrows { display: flex; gap: 0.6rem; flex-shrink: 0; }
+  .pnav__arrow {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid #ede9f3;
+    border-radius: 50%;
+    background: #fff;
+    color: #3d2785;
+    cursor: pointer;
+    box-shadow: 0 0.5rem 1.25rem -0.75rem rgba(131, 78, 255, 0.45);
+    transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+  }
+  .pnav__arrow:hover:not(:disabled) { background: #834eff; color: #fff; transform: translateY(-1px); }
+  .pnav__arrow:focus-visible { outline: 2px solid #834eff; outline-offset: 2px; }
+  .pnav__arrow:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+
+  /* Carrousel : 3 cartes visibles sur ordinateur, on fait défiler avec les flèches (ou au doigt) */
+  .pnav__track {
+    --gap: 2rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+    gap: var(--gap);
+    margin: 0;
+    /* marge interne : l'inclinaison et l'ombre des cartes ne sont pas coupées */
+    padding: 1rem 0.5rem 1.5rem;
+    margin-inline: -0.5rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.5rem;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .pnav__track::-webkit-scrollbar { display: none; }
+  .pnav__item { scroll-snap-align: start; min-width: 0; }
+
+  /* Carte : se redresse et se soulève au survol, comme sur la home */
+  .pnav__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    text-decoration: none;
+    color: inherit;
+    rotate: var(--r, 0deg);
+    transition: rotate 0.45s cubic-bezier(0.16, 1, 0.3, 1), translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pnav__card:hover,
+  .pnav__card:focus-visible {
+    rotate: 0deg;
+    translate: 0 -0.375rem;
+  }
+  .pnav__card:focus-visible { outline: none; }
+  .pnav__card:focus-visible .pnav__frame { outline: 2px solid #834eff; outline-offset: 0.1875rem; }
+
+  .pnav__frame {
+    position: relative;
+    display: block;
+    padding: 0.375rem;
+    border-radius: 1.125rem;
+    background: #fff;
+    box-shadow: 0 0.625rem 1.25rem -0.9375rem rgba(193, 183, 236, 0.5), 0 0.625rem 2.375rem -0.75rem rgba(186, 174, 230, 0.55);
+    transition: box-shadow 0.45s ease;
+  }
+  .pnav__card:hover .pnav__frame,
+  .pnav__card:focus-visible .pnav__frame {
+    box-shadow: 0 0.875rem 1.5rem -1rem rgba(131, 78, 255, 0.45), 0 1.125rem 2.75rem -0.75rem rgba(131, 78, 255, 0.4);
+  }
+  .pnav__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: linear-gradient(-73deg, #fff 5%, #f3effe 100%);
+  }
+  .pnav__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pnav__card:hover .pnav__media img { transform: scale(1.05); }
+
+  .pnav__chip {
+    position: absolute;
+    right: 0.875rem;
+    bottom: 0.875rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(131, 78, 255, 0.92);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: #fff;
+    opacity: 0;
+    translate: 0 0.375rem;
+    transition: opacity 0.3s ease, translate 0.3s ease;
+  }
+  .pnav__card:hover .pnav__chip,
+  .pnav__card:focus-visible .pnav__chip { opacity: 1; translate: 0 0; }
+
+  .pnav__info { display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.25rem; }
+  .pnav__meta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #8165ff;
+  }
+  .pnav__name {
+    font-family: 'Pphatton', Georgia, serif;
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: #1d1535;
+  }
+  .pnav__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #6b6478;
+  }
+
+  @media (max-width: 860px) {
+    .pnav { padding: 3.5rem 0 4rem; }
+    .pnav__head { margin-bottom: 1.5rem; }
+    .pnav__arrow { width: 2.6rem; height: 2.6rem; }
+    /* Une carte et le début de la suivante, pour montrer qu'on peut faire défiler */
+    .pnav__track { --gap: 1.25rem; grid-auto-columns: 82%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pnav__track { scroll-behavior: auto; }
+    .pnav__card,
+    .pnav__media img,
+    .pnav__chip { transition: none; }
+  }
+</style>
+
+<script>
+  // Flèches du carrousel : avancent d'une carte, et se désactivent en bout de liste
+  document.querySelectorAll<HTMLElement>('[data-pnav]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-pnav-track]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-pnav-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-pnav-next]')!;
+    const step = () => {
+      const item = track.querySelector<HTMLElement>('.pnav__item');
+      return item ? item.offsetWidth + parseFloat(getComputedStyle(track).columnGap) : track.clientWidth;
+    };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

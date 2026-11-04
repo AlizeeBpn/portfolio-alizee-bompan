@@ -1,0 +1,38 @@
+---
+/**
+ * CaseVideo — vidéo de prototype d'une étude de cas, avec son image d'aperçu.
+ * Si le fichier existe dans public/videos/cases/, la vidéo s'affiche avec ses contrôles : elle démarre
+ * quand on appuie sur lecture (muette, en boucle) ;
+ * sinon on affiche l'image d'aperçu. Il suffit donc de déposer la vidéo pour qu'elle apparaisse.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  /** Nom du fichier dans public/videos/cases/ (ex. arcelor-proto-desktop.mp4) */
+  file: string;
+  /** Image d'aperçu (affichée avant lecture, ou seule si la vidéo manque) */
+  poster: string;
+  alt: string;
+  class?: string;
+}
+
+const { file, poster, alt, class: className } = Astro.props;
+const hasVideo = fs.existsSync(path.join(process.cwd(), 'public', 'videos', 'cases', file));
+---
+
+{hasVideo ? (
+  <video
+    class={className}
+    src={`/videos/cases/${file}`}
+    poster={poster}
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    controls
+    aria-label={alt}
+  ></video>
+) : (
+  <img class={className} src={poster} alt={alt} loading="lazy" />
+)}

@@ -5,12 +5,13 @@ interface Props {
   title: string;
   description?: string;
   bodyClass?: string;
+  noindex?: boolean;
 }
 
-const { title, description, bodyClass } = Astro.props;
+const { title, description, bodyClass, noindex } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} bodyClass={bodyClass}>
+<BaseLayout title={title} description={description} bodyClass={bodyClass} noindex={noindex}>
   <a
     href="/"
     class="fixed top-6 right-6 z-[100] flex justify-center items-center w-12 h-12 bg-white rounded-full shadow-lg text-text-heading no-underline hover:scale-110 transition-transform"

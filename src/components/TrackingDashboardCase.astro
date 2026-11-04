@@ -1,0 +1,437 @@
+---
+/**
+ * Étude de cas « Tracking Dashboard » (Figma « case study - Initiative solutions », node 2:7).
+ * Affichée sur la page Initiative CRM, sous la frise des projets.
+ */
+import { getImage } from 'astro:assets';
+import CaseVideo from './CaseVideo.astro';
+import logo from '../assets/cases/tracking/logo.webp';
+import ellipse from '../assets/cases/tracking/ellipse.webp';
+import hero from '../assets/cases/tracking/hero.webp';
+import wireflow from '../assets/cases/tracking/wireflow.webp';
+import lofi from '../assets/cases/tracking/lofi.webp';
+import lofi2 from '../assets/cases/tracking/lofi-2.webp';
+import progressive from '../assets/cases/tracking/progressive.webp';
+import bolt from '../assets/cases/tracking/bolt.webp';
+import hifi from '../assets/cases/tracking/hifi.webp';
+import dashboard from '../assets/cases/tracking/dashboard.webp';
+import detail from '../assets/cases/tracking/detail.webp';
+import typeChoice from '../assets/cases/tracking/type-choice.webp';
+import form from '../assets/cases/tracking/form.webp';
+import empty from '../assets/cases/tracking/empty.webp';
+import errors from '../assets/cases/tracking/errors.webp';
+import iconCheck from '../assets/cases/tracking/icon-check.png';
+import iconGrowth from '../assets/cases/tracking/icon-growth.png';
+import iconUser from '../assets/cases/tracking/icon-user.png';
+import iconRocket from '../assets/cases/tracking/icon-rocket.png';
+import iconTeacher from '../assets/cases/tracking/icon-teacher.png';
+import iconProfit from '../assets/cases/tracking/icon-profit.png';
+import iconPen from '../assets/cases/tracking/icon-pen.png';
+import iconHead from '../assets/cases/tracking/icon-head.png';
+import iconCursor from '../assets/cases/tracking/icon-cursor.svg';
+
+const img = (src: ImageMetadata, width = 2000) => getImage({ src, width: Math.min(width, src.width), format: 'webp', quality: 85 });
+const [heroI, wireflowI, lofiI, lofi2I, progressiveI, boltI, hifiI, dashboardI, detailI, typeChoiceI, formI, emptyI, errorsI] =
+  await Promise.all([hero, wireflow, lofi, lofi2, progressive, bolt, hifi, dashboard, detail, typeChoice, form, empty, errors].map((s) => img(s)));
+
+const profiles = [
+  { name: 'Manager', icon: iconTeacher, quote: "Quand je regarde l'activité de l'équipe, je veux identifier immédiatement les vendeurs en décrochage afin d'intervenir avant que le mois ne soit perdu." },
+  { name: 'Commercial', icon: iconProfit, quote: "Quand je fais le point sur mes objectifs, je veux quantifier précisément l'écart restant afin de savoir quel effort je dois encore fournir pour les atteindre." },
+  { name: 'Gestionnaire / Administratif', icon: iconPen, quote: 'Quand je prépare la validation des dossiers, je veux identifier les dossiers incomplets afin de ne pas bloquer les commissions et la production.' },
+];
+
+const grid = [
+  { row: 'Besoin principal', values: ["Piloter l'activité", 'Comprendre sa performance', 'Sécuriser les dossiers'] },
+  { row: 'Questions', values: ['Où sont les décrochages ?', 'Où en suis-je ?', 'Quels dossiers sont incomplets ?'] },
+  { row: 'Action', values: ['Coacher / réallouer', 'Ajuster son effort', 'Relancer / corriger'] },
+  { row: 'Enjeu', values: ['Performance équipe', 'Atteinte objectif', 'Fiabilité / commissions'] },
+];
+
+const delivered = [
+  { title: 'Le tableau de bord : deux familles de tableaux, une seule vue.', img: dashboardI, alt: 'Tableau de bord du suivi d’activité', fit: 'cover' },
+  { title: 'Une vue détaillée des fiches liées aux chiffres', img: detailI, alt: 'Vue détaillée des fiches derrière un chiffre', fit: 'contain' },
+  { title: 'Le choix du type de tableau, illustré explicitement à la création.', img: typeChoiceI, alt: 'Choix du type de tableau à la création', fit: 'cover' },
+  { title: 'Le formulaire de création des tableaux', img: formI, alt: 'Formulaire de création des tableaux', fit: 'cover' },
+];
+---
+
+<section id="tracking-dashboard" class="td" aria-labelledby="td-title">
+  <!-- ─── En-tête ─── -->
+  <header class="td-hero">
+    <img class="td-hero__logo" src={logo.src} width="172" height="31" alt="Initiative" />
+    <h2 id="td-title" class="td-hero__title">Tracking Dashboard, suivi d'activité commerciale</h2>
+    <p class="td-hero__sub">Case study UX/UI · Initiative CRM</p>
+    <p class="td-hero__meta">Projet de 6 semaines · UX/UI Designer (Alizée Bompan) · 1 Product manager · 1 Dev Front · 1 Dev Back</p>
+    <div class="td-hero__visual">
+      <img class="td-hero__ellipse" src={ellipse.src} alt="" aria-hidden="true" />
+      <img class="td-hero__icon td-hero__icon--check" src={iconCheck.src} alt="" aria-hidden="true" />
+      <img class="td-hero__icon td-hero__icon--user" src={iconUser.src} alt="" aria-hidden="true" />
+      <img class="td-hero__icon td-hero__icon--growth" src={iconGrowth.src} alt="" aria-hidden="true" />
+      <img class="td-hero__shot" src={heroI.src} alt="Le Tracking Dashboard affiché sur un ordinateur" loading="lazy" />
+    </div>
+  </header>
+  <div class="td-hero-spacer" aria-hidden="true">
+    <img class="td-rocket" src={iconRocket.src} alt="" />
+  </div>
+
+  <!-- ─── L'enjeu ─── -->
+  <div class="td-wrap td-wrap--md td-stake">
+    <div class="td-card td-card--stake">
+      <p class="td-kicker">L'enjeu du projet</p>
+      <h3 class="td-card__title td-shadow">Piloter la performance commerciale sans multiplier les outils</h3>
+      <p class="td-text">Avant le projet, les managers devaient croiser plusieurs sources d'information pour comprendre l'activité de leur équipe. Cette fragmentation rendait difficile l'identification rapide des décrochages et des dossiers à risque.</p>
+    </div>
+  </div>
+
+  <!-- ─── Point de départ ─── -->
+  <div class="td-wrap td-section">
+    <h3 class="td-h">Le point de départ de mon travail transmis par le Product Manager</h3>
+    <img class="td-head" src={iconHead.src} alt="" aria-hidden="true" />
+    <div class="td-start">
+      <div class="td-panel td-panel--blue">
+        <h4 class="td-panel__title">La compréhension utilisateurs</h4>
+        <p class="td-text">Le Product manager a mené des entretiens managers et en a tiré <strong>un core job et douze outcomes</strong></p>
+        <p class="td-panel__label">Le core job identifié</p>
+        <p class="td-quote">« Suivre et comprendre l'activité commerciale de mon équipe afin de m'assurer que le travail est fait et que les résultats commerciaux sont au rendez-vous. »</p>
+      </div>
+      <div class="td-panel td-panel--green">
+        <h4 class="td-panel__title">Un cadre produit déjà défini</h4>
+        <p class="td-text">Le Product Manager a défini la structure fonctionnelle de la feature.</p>
+        <p class="td-text td-text--strong">Mon rôle : transformer ces éléments en décisions de design concrètes, adaptées aux différents profils utilisateurs.</p>
+        <img class="td-frame" src={wireflowI.src} alt="Structure fonctionnelle de la feature" loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 1. Comprendre le besoin ─── -->
+  <div class="td-band td-band--sky">
+    <div class="td-wrap td-wrap--lg">
+      <h3 class="td-h"><span class="td-num">1.</span> Comprendre le besoin afin de parler au mieux aux clients</h3>
+      <div class="td-lead"><p>À partir de ces outcomes et des vidéos des entretiens, j'ai construit ma propre grille de lecture en les reformulant en Jobs-to-be-Done par profil utilisateur, afin de faire émerger trois questions clés : <strong>quel problème doit-il résoudre ? Quelle information cherche-t-il ? Quelle action doit-il pouvoir prendre ?</strong></p></div>
+      <p class="td-subhead">Ma lecture, par profil</p>
+      <div class="td-profiles">
+        {profiles.map((p) => (
+          <div class="td-profile">
+            <img class="td-profile__icon" src={p.icon.src} alt="" aria-hidden="true" />
+            <p class="td-profile__name">{p.name}</p>
+            <p class="td-profile__quote">“{p.quote}”</p>
+          </div>
+        ))}
+      </div>
+      <div class="td-table" role="table" aria-label="Lecture par profil">
+        <div role="row" class="td-table__row td-table__row--head">
+          <span role="columnheader"></span>
+          <span role="columnheader">Manager</span>
+          <span role="columnheader">Commercial</span>
+          <span role="columnheader">Administratif</span>
+        </div>
+        {grid.map((g) => (
+          <div role="row" class="td-table__row">
+            <span role="rowheader">{g.row}</span>
+            {g.values.map((v) => <span role="cell">{v}</span>)}
+          </div>
+        ))}
+      </div>
+      <!-- Mobile : le tableau devient une carte par profil (le tableau à 4 colonnes ne tient pas) -->
+      <div class="td-table-cards">
+        {['Manager', 'Commercial', 'Administratif'].map((name, col) => (
+          <div class="td-table-card">
+            <p class="td-table-card__name">{name}</p>
+            <dl>
+              {grid.map((g) => (
+                <div class="td-table-card__row">
+                  <dt>{g.row}</dt>
+                  <dd>{g.values[col]}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <img class="td-cursor" src={iconCursor.src} alt="" aria-hidden="true" />
+      <p class="td-subhead td-subhead--strong">Celle-ci a permis</p>
+      <div class="td-outcomes">
+        <div class="td-outcome td-outcome--rose">
+          <p class="td-outcome__title">Abandonner des dénominations techniques</p>
+          <p>Les termes de travail Sales Tracking Table et Activities Tracking Table ont été abandonnés car ils n'avaient pas de sens immédiat pour l'utilisateur final.</p>
+        </div>
+        <div class="td-outcome td-outcome--green">
+          <p class="td-outcome__title">Parler le langage des utilisateurs</p>
+          <p>Le produit distingue désormais explicitement les usages à travers des formulations textuelles repensées : <strong>« Un indicateur sur plusieurs périodes »</strong> et <strong>« Plusieurs indicateurs sur une période »</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 2. Progressive disclosure ─── -->
+  <div class="td-wrap td-wrap--lg td-section td-section--airy">
+    <h3 class="td-h"><span class="td-num">2.</span> Simplifier une création complexe par Progressive Disclosure (formulaire de création)</h3>
+    <div class="td-lead">
+      <p>La création d'un tableau implique plusieurs paramètres : nom, participants, source de données, colonnes et période.</p>
+      <p>J'ai conçu un <strong>formulaire progressif :</strong> les grandes étapes sont visibles dès le départ, puis certains champs apparaissent au fur et à mesure des choix de l'utilisateur.</p>
+      <p>Cette approche permet de <strong>limiter la surcharge cognitive</strong>, tout en prenant en compte les <strong>dépendances entre les champs :</strong> les choix effectués à une étape déterminent les options disponibles ensuite.</p>
+    </div>
+    <img class="td-frame td-frame--shadow td-frame--contain" src={progressiveI.src} alt="Les étapes du formulaire progressif" loading="lazy" />
+    <div class="td-lead"><p><strong>Lo-fi :</strong> j'ai prototypé les différents moments de l'interface afin de veiller à l'ergonomie et travailler sur l'UX writing</p></div>
+    <div class="td-duo td-duo--narrow">
+      <img class="td-frame td-frame--shadow" src={lofi2I.src} alt="Prototype lo-fi, structure du formulaire" loading="lazy" />
+      <img class="td-frame td-frame--shadow" src={lofiI.src} alt="Prototype lo-fi, étapes de création d'un tableau" loading="lazy" />
+    </div>
+  </div>
+
+  <!-- ─── 3. Prototype Bolt ─── -->
+  <div class="td-wrap td-wrap--lg td-section">
+    <h3 class="td-h"><span class="td-num">3.</span> Arbitrage produit : le prototype Bolt</h3>
+    <div class="td-lead">
+      <p>Pour ajouter en compréhension, j'ai imaginé un système de live preview qui réagit aux choix des champs. Afin de présenter l'idée aux parties prenantes, j'ai réalisé un prototype Bolt.</p>
+      <p><strong>L'arbitrage :</strong> bien que validé techniquement, le périmètre des 6 semaines de sprint nous a poussés à classer cette option en Nice-to-Have (NTH) pour protéger la livraison du parcours principal et la stabilité du planning.</p>
+    </div>
+    <CaseVideo class="td-frame td-frame--shadow" file="tracking-proto-bolt.mp4" poster={boltI.src} alt="Prototype Bolt avec aperçu en direct du tableau" />
+  </div>
+
+  <!-- ─── 4. Maquettes hi-fi ─── -->
+  <div class="td-band td-band--sky2">
+    <div class="td-wrap td-wrap--lg">
+      <h3 class="td-h"><span class="td-num">4.</span> Conception des maquettes hi-fi sur Figma</h3>
+      <div class="td-lead">
+        <p>Une fois l'UX validée, j'ai réalisé les maquettes UI sur Figma en intégrant des exemples des différents états des interfaces (states) afin de faciliter leur compréhension et leur intégration par les développeurs. J'y ai également ajouté des annotations détaillant les interactions et les spécifications techniques nécessaires au développement, ainsi qu'une traduction anglaise des interfaces.</p>
+        <p>Chaque page Figma correspond à une interface spécifique du projet.</p>
+      </div>
+      <img class="td-frame td-frame--shadow" src={hifiI.src} alt="Pages Figma des maquettes hi-fi annotées" loading="lazy" />
+    </div>
+  </div>
+
+  <!-- ─── 5. Livré ─── -->
+  <div class="td-delivered">
+    <div class="td-wrap td-wrap--lg">
+      <h3 class="td-h"><span class="td-num">5.</span> Ce qui a été livré</h3>
+      <div class="td-lead">
+        <p>Au bout de six semaines le projet était prêt pour le Feature Flag. En plus des happy paths, j'ai également traité les états vides, les erreurs de chargement et les actions irréversibles afin de garantir une expérience cohérente dans les situations réelles.</p>
+        <p><strong>Le résultat :</strong> un dashboard qui permet de comprendre rapidement l'activité, de choisir le bon mode de suivi et d'agir sur les situations qui nécessitent une intervention.</p>
+      </div>
+      {delivered.map((d) => (
+        <figure class="td-shot">
+          <figcaption>{d.title}</figcaption>
+          <img class:list={['td-frame', 'td-frame--shadow', { 'td-frame--contain': d.fit === 'contain' }]} src={d.img.src} alt={d.alt} loading="lazy" />
+        </figure>
+      ))}
+      <figure class="td-shot td-shot--wide">
+        <figcaption>L'état vide construit pour expliquer et donner envie de tester la feature. Ainsi que les écrans d'erreurs</figcaption>
+        <div class="td-duo">
+          <img class="td-frame td-frame--shadow" src={emptyI.src} alt="État vide du tableau de bord" loading="lazy" />
+          <img class="td-frame td-frame--shadow" src={errorsI.src} alt="Écran d'erreur de chargement" loading="lazy" />
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .td {
+    --td-ink: #102848;
+    --td-muted: #666673;
+    --td-blue: #0588f0;
+    width: 100%;
+    background: #fff;
+    color: var(--td-ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .td p { margin: 0; }
+  .td-wrap { width: min(1040px, calc(100% - 3rem)); margin: 0 auto; }
+  .td-wrap--md { width: min(984px, calc(100% - 3rem)); }
+  .td-wrap--lg { width: min(1200px, calc(100% - 3rem)); }
+  .td-section { padding: 4rem 0; display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+  .td-section--airy { padding: 6.25rem 0; gap: 2.625rem; }
+
+  .td-shadow { text-shadow: 4px 4px 0 #c7ebe5; }
+  .td-h {
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.25;
+    color: var(--td-ink);
+    text-shadow: 2px 2px 0 #c2e5ff;
+  }
+  .td-num { margin-right: 0.3rem; }
+  .td-lead { width: 100%; font-size: clamp(1.05rem, 1.6vw, 1.5rem); line-height: 1.3; color: var(--td-ink); display: flex; flex-direction: column; gap: 1.3rem; }
+  .td-lead p { margin: 0; }
+  .td-text { font-size: 1.125rem; line-height: 1.4; color: var(--td-muted); }
+  .td-text--strong { font-weight: 600; color: var(--td-ink); }
+  .td-kicker { font-weight: 500; font-size: 1.125rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* ─── En-tête vert ─── */
+  .td-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 30rem;
+    padding: 4rem 1.5rem 0;
+    background: #e7f9f5;
+    text-align: center;
+  }
+  .td-hero__logo { width: 10.75rem; height: auto; }
+  .td-hero__title {
+    margin: 0;
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.15;
+    text-shadow: 4px 4px 0 #c7ebe5;
+  }
+  .td-hero__sub { font-weight: 600; font-size: 1.3rem; }
+  .td-hero__meta { font-size: 0.875rem; line-height: 1.5; }
+  .td-hero__visual {
+    position: relative;
+    width: min(1011px, 100%);
+    margin-top: 0.75rem;
+    /* Figma : la bande verte s'arrête à 242 px du haut du visuel (642 px), le reste déborde sur le blanc */
+    margin-bottom: calc(min(1011px, 100%) * -0.39);
+    padding-top: 3.8rem;
+  }
+  .td-hero__shot { position: relative; display: block; width: 100%; height: auto; }
+  .td-hero__ellipse { position: absolute; left: 80.8%; top: 0.8rem; width: 13.8%; }
+  .td-hero__icon { position: absolute; }
+  .td-hero__icon--check { left: 84.4%; top: 0; width: 2.5%; }
+  .td-hero__icon--user { left: 89.9%; top: 0; width: 4%; }
+  .td-hero__icon--growth { left: 93.9%; top: 3.6rem; width: 3.7%; }
+  /* Réserve la place du visuel qui déborde (padding en % = relatif à la largeur) */
+  .td-hero-spacer { position: relative; padding-top: calc(min(1011px, 100% - 3rem) * 0.39 + 3rem); }
+  .td-rocket { position: absolute; left: 13.1%; top: 10rem; width: 3.8rem; rotate: 21.76deg; }
+
+  /* ─── Cartes ─── */
+  .td-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.3rem;
+    padding: 1.6rem;
+    border: 2px solid var(--td-ink);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(142, 200, 246, 0.12), 4px 4px 0 #0090ff, inset 0 -6px 0 rgba(0, 0, 51, 0.06);
+    text-align: center;
+  }
+  .td-stake { padding: 4rem 0; }
+  .td-card__title { margin: 0; font-weight: 800; font-size: clamp(1.3rem, 2vw, 1.75rem); }
+
+  .td-head { position: relative; z-index: 1; width: 3.6rem; margin: -1rem 0 -4.3rem; }
+  .td-start { display: flex; flex-direction: column; align-items: center; gap: 2rem; width: min(621px, 100%); }
+  .td-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.3rem;
+    width: 100%;
+    padding: 1.6rem;
+    border-radius: 1rem;
+    text-align: center;
+  }
+  .td-panel--blue { background: #e6f4ff; padding-top: 2.9rem; }
+  .td-panel--green { background: #e7f9f5; }
+  .td-panel__title { margin: 0; font-weight: 800; font-size: 1.375rem; }
+  .td-panel__label { font-weight: 600; font-size: 1.25rem; }
+  .td-quote { margin-top: -0.9rem !important; font-weight: 600; font-size: 1.125rem; color: var(--td-blue); }
+  .td-text strong { font-weight: 600; color: var(--td-ink); }
+
+  /* global : aussi appliqué aux vidéos rendues par CaseVideo */
+  :global(.td-frame) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--td-ink);
+    border-radius: 1rem;
+    background: #fff;
+  }
+  :global(.td-frame--shadow) { box-shadow: 0 12px 32px rgba(142, 200, 246, 0.12), 4px 4px 0 #0090ff; }
+  :global(.td-frame--contain) { padding: 1rem; box-sizing: border-box; }
+
+  /* ─── Bandes ─── */
+  .td-band { padding: 4rem 0; }
+  .td-band > .td-wrap { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+  .td-band--sky { background: #f4faff; }
+  .td-band--sky2 { background: #f3fafe; padding-bottom: 7.5rem; }
+  .td-subhead { margin-top: 1rem !important; font-weight: 800; font-size: 1.5rem; text-align: center; }
+
+  .td-profiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; width: 100%; margin-top: 1.5rem; }
+  .td-profile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.75rem 1rem 0.75rem;
+    border-radius: 6px;
+    background: #e6f4fe;
+  }
+  .td-profile__icon { position: absolute; top: -1.55rem; left: 50%; width: 3.1rem; translate: -50% 0; }
+  .td-profile__name { font-weight: 700; font-size: 1.375rem; }
+  .td-profile__quote {
+    width: 100%;
+    flex: 1;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    border-radius: 6px;
+    background: #fff;
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--td-blue);
+    text-align: center;
+  }
+
+  .td-table { width: 100%; margin-top: -1rem; padding: 1rem 2.5rem; box-sizing: border-box; border-radius: 12px; background: #e6edfe; display: flex; flex-direction: column; gap: 0.6rem; font-size: 1.125rem; }
+  .td-table__row { display: grid; grid-template-columns: 14.5rem repeat(3, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
+  .td-table__row > span { text-align: center; color: #000; }
+  .td-table__row > span[role='rowheader'],
+  .td-table__row--head > span { font-weight: 700; color: var(--td-ink); }
+  .td-table__row > span[role='rowheader'] { text-align: left; }
+
+  .td-table-cards { display: none; }
+  .td-cursor { width: 3rem; rotate: -140deg; }
+  .td-subhead--strong { margin-top: 0 !important; }
+  .td-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; width: 100%; }
+  .td-outcome { display: flex; flex-direction: column; align-items: center; gap: 1.3rem; padding: 1.5rem 0.75rem; border-radius: 6px; text-align: center; color: #60646c; font-size: 1.125rem; }
+  .td-outcome strong { font-weight: 700; color: var(--td-ink); }
+  .td-outcome--rose { background: #ffefef; }
+  .td-outcome--green { background: #e7f9f5; }
+  .td-outcome__title { font-weight: 700; font-size: 1.375rem; color: var(--td-ink); }
+
+  .td-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; width: 100%; }
+  .td-duo--narrow { width: min(1072px, 100%); }
+
+  /* ─── Livré ─── */
+  .td-delivered { padding: 4rem 0; border-top: 4px dashed #12a594; }
+  .td-delivered > .td-wrap { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+  .td-shot { width: min(1044px, 100%); margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+  .td-shot--wide { width: min(1365px, calc(100vw - 3rem)); }
+  .td-shot figcaption { font-weight: 800; font-size: 1.375rem; text-align: center; }
+
+  @media (max-width: 860px) {
+    .td-hero-spacer { padding-top: calc((100% - 3rem) * 0.39 + 1rem); }
+    .td-stake { padding: 2.5rem 0; }
+    .td-rocket { display: none; }
+    .td-profiles,
+    .td-outcomes,
+    .td-duo { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+    .td-table { display: none; }
+    .td-table-cards { display: flex; flex-direction: column; gap: 0.75rem; width: 100%; margin-top: -1rem; }
+    .td-table-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: #e6edfe;
+    }
+    .td-table-card dl { display: flex; flex-direction: column; gap: 0.6rem; margin: 0; }
+    .td-table-card__name { font-weight: 800; font-size: 1.125rem; color: var(--td-ink); }
+    .td-table-card__row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; font-size: 0.95rem; }
+    .td-table-card__row dt { font-weight: 700; color: var(--td-ink); }
+    .td-table-card__row dd { margin: 0; color: #000; }
+  }
+</style>

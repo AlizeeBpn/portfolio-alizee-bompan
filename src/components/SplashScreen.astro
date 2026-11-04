@@ -1,0 +1,239 @@
+---
+/**
+ * SplashScreen — écran de démarrage (Figma "Desktop - 1", node 189:246).
+ * Fond aurora (Figma), chat debout qui remue la queue et cligne des yeux,
+ * titre "Product Designer UX / UI", barre de progression, 4 étoiles dessinées.
+ * S'estompe automatiquement pour révéler la page.
+ */
+import rawCat from '../assets/chat-figma.svg?raw';
+
+// Ids préfixés : le chat est présent deux fois sur la page (splash + home), sans collision de clipPath
+const catSvg = rawCat.replace(/id="([^"]+)"/g, 'id="spl-$1"').replace(/url\(#([^)]+)\)/g, 'url(#spl-$1)');
+---
+
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splash__round"></div>
+  <div class="splash__vignette"></div>
+
+  <div class="splash__inner">
+    <div class="splash__cat">
+      <img class="splash__shadow" src="/images/splash-shadow.svg" alt="" />
+      <div class="splash__cat-svg" set:html={catSvg} />
+    </div>
+
+    <p class="splash__title">Portfolio Alizée Bompan</p>
+    <h1 class="splash__name">Product Designer <span>UX / UI</span></h1>
+    <div class="splash__bar" role="progressbar" aria-label="Chargement">
+      <span class="splash__bar-fill"></span>
+    </div>
+  </div>
+
+  <img class="splash__star splash__star--1" src="/images/splash-star.svg" alt="" />
+  <img class="splash__star splash__star--2" src="/images/splash-star.svg" alt="" />
+  <img class="splash__star splash__star--3" src="/images/splash-star.svg" alt="" />
+  <img class="splash__star splash__star--4" src="/images/splash-star.svg" alt="" />
+</div>
+
+<style>
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f3f1f9 url('/images/splash-bg.webp') center / cover no-repeat;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  .splash.is-leaving {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Grand rond lumineux (Figma "round 2") */
+  .splash__round {
+    position: absolute;
+    left: 11.6%;
+    top: -4.8%;
+    width: 77.5%;
+    height: 104.8%;
+    background: url('/images/splash-round.webp') center / 100% 100% no-repeat;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  /* Dégradé violet en bas */
+  .splash__vignette {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 15%;
+    background: linear-gradient(180deg, rgba(131, 78, 255, 0) 0%, rgba(131, 78, 255, 0.2) 100%);
+    pointer-events: none;
+  }
+
+  .splash__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(24.9375rem, calc(100vw - 3rem));
+    padding: 0;
+  }
+
+  /* ─── Chat : 242 × 267 posé au-dessus du titre ─── */
+  .splash__cat {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 1.1875rem);
+    width: clamp(9.375rem, 17vw, 15.125rem);
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: splash-cat-in 0.7s ease 0.2s forwards;
+  }
+  .splash__shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -14%;
+    width: 131%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .splash__cat-svg {
+    position: relative;
+  }
+  .splash__cat-svg :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .splash__cat-svg :global(.cat-tail) {
+    transform-box: view-box;
+    transform-origin: 180px 157px;
+    animation: splash-tail 1.6s ease-in-out infinite;
+  }
+  /* Clignement : l'oeil entier s'aplatit (contour compris) */
+  .splash__cat-svg :global(.cat-eye) {
+    animation: splash-blink 3.4s ease-in-out 0.9s infinite;
+  }
+
+  /* ─── Texte ─── */
+  .splash__title {
+    margin: 0 0 0.25rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: normal;
+    color: #834eff;
+    opacity: 0;
+    animation: splash-rise 0.6s ease 0.3s forwards;
+  }
+
+  .splash__name {
+    margin: 0 0 1rem;
+    font-family: 'Pphatton', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.6rem, 2.2vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: 0.3px;
+    color: #111;
+    white-space: nowrap;
+    opacity: 0;
+    animation: splash-rise 0.6s ease 0.4s forwards;
+  }
+  .splash__name span { color: #3d2785; }
+
+  .splash__bar {
+    width: min(23.375rem, 100%);
+    height: 0.3125rem;
+    border-radius: 0.375rem;
+    background: #c6c8cc;
+    overflow: hidden;
+  }
+
+  .splash__bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 0.375rem;
+    background: #834eff;
+    animation: splash-progress 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+  }
+
+  /* ─── Étoiles dessinées (positions du Figma, en % de 1440 × 1024) ─── */
+  .splash__star {
+    position: absolute;
+    width: clamp(1.5rem, 2.64vw, 2.375rem);
+    height: auto;
+    opacity: 0;
+    animation: splash-star-in 0.6s ease forwards, splash-star-float 4s ease-in-out infinite;
+    transition: rotate 0.4s ease, scale 0.4s ease;
+  }
+  .splash__star:hover { rotate: 14deg; scale: 1.25; }
+  .splash__star--1 { left: 9.2%;  top: 17%;   animation-delay: 0.5s, 0.5s; }
+  .splash__star--2 { left: 74%;   top: 13.4%; animation-delay: 0.65s, 1.1s; }
+  .splash__star--3 { left: 84.2%; top: 61.4%; animation-delay: 0.8s, 1.7s; }
+  .splash__star--4 { left: 19.2%; top: 58.3%; animation-delay: 0.95s, 2.3s; }
+
+  @keyframes splash-tail {
+    0%, 100% { transform: skewX(0deg); }
+    35%      { transform: skewX(-9deg); }
+    70%      { transform: skewX(5deg); }
+  }
+
+  @keyframes splash-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%, 97%      { transform: scaleY(0.05); }
+  }
+
+  @keyframes splash-progress {
+    from { width: 0; }
+    to   { width: 68.7%; }
+  }
+
+  @keyframes splash-rise {
+    from { opacity: 0; transform: translateY(0.75rem); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes splash-cat-in {
+    from { opacity: 0; transform: translate(-50%, 0.875rem); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  @keyframes splash-star-in {
+    from { opacity: 0; scale: 0.5; }
+    to   { opacity: 1; scale: 1; }
+  }
+  @keyframes splash-star-float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -0.4375rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .splash { transition: none; }
+    .splash__bar-fill { animation: none; width: 68.7%; }
+    .splash__title,
+    .splash__name,
+    .splash__star,
+    .splash__cat,
+    .splash__cat-svg :global(.cat-tail),
+    .splash__cat-svg :global(.cat-eye) { animation: none; }
+  }
+</style>
+
+<script>
+  const splash = document.getElementById('splash');
+  const SHOW_MS = 1800;
+  const FADE_MS = 600;
+
+  window.setTimeout(() => {
+    splash?.classList.add('is-leaving');
+    window.setTimeout(() => {
+      if (splash) splash.style.display = 'none';
+    }, FADE_MS + 50);
+  }, SHOW_MS);
+</script>

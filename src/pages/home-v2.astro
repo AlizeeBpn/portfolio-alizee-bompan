@@ -1,0 +1,1553 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuroraBackground from '../components/AuroraBackground.astro';
+import CatCompanion from '../components/CatCompanion.astro';
+import FolderButton from '../components/FolderButton.astro';
+import StickyStars from '../components/StickyStars.astro';
+import AboutDialog from '../components/AboutDialog.astro';
+import ContactDialog from '../components/ContactDialog.astro';
+import { getImage } from 'astro:assets';
+import profilePic from '../assets/pp.png';
+import thumbCrm from '../assets/home/crm.webp';
+import thumbNetflix from '../assets/home/netflix.webp';
+import thumbBiblio from '../assets/home/bibliotheque.webp';
+import thumbReggae from '../assets/home/reggae.webp';
+import thumbArcelor from '../assets/home/arcelor.webp';
+
+const profileImg = await getImage({ src: profilePic, width: 240, format: 'webp' });
+
+type Img = { src: string; width: number; height: number };
+const gallery = import.meta.glob('../assets/home/g-*.webp', { eager: true, import: 'default' }) as Record<string, Img>;
+
+/**
+ * Un visuel de l'aperçu. Les images gardent leurs proportions et leur pleine définition.
+ * pos : cadrage (object-position), comme sur la page projet. bg : fond uni si l'image ne remplit pas
+ * le cadre (sans bg, les bords sont comblés par l'image floutée).
+ * fit : force le remplissage du cadre (cover) ou l'image entière (contain).
+ */
+const shot = (name: string, caption: string, extra: { pos?: string; bg?: string; fit?: 'cover' | 'contain' } = {}) => {
+  const img = gallery[`../assets/home/g-${name}.webp`];
+  return { src: img.src, w: img.width, h: img.height, caption, ...extra };
+};
+const fromImg = (img: Img, caption: string, extra: { pos?: string; bg?: string; fit?: 'cover' | 'contain' } = {}) => ({
+  src: img.src, w: img.width, h: img.height, caption, ...extra,
+});
+
+/**
+ * Projets (dossier « Mes projets »). Chaque fiche est un aperçu rapide pour un recruteur :
+ * visuels clés légendés, le défi, ma réponse, trois chiffres, puis le lien vers l'étude complète.
+ * Les chiffres et les faits viennent des pages projet.
+ */
+const projects = [
+  {
+    title: 'Initiative CRM',
+    meta: '2024 – 2026',
+    role: 'UX UI Designer – Alternance',
+    tags: ['Design System', 'SaaS B2B', 'Shape Up'],
+    pitch: "Conception UX UI des nouvelles fonctionnalités d'un CRM destiné aux commerciaux, utilisé chaque mois par plus de 900 utilisateurs actifs, et évolution continue du Design System.",
+    challenge: "Une plateforme dense, avec des parcours complexes et une partie de l'interface héritée d'anciennes versions.",
+    solution: "J'ai notamment travaillé sur la recherche, les comptes rendus de réunion par IA, l'activation de la double authentification, les tableaux de bord et l'édition de devis. En parallèle, j'ai mené le passage de l'ancien Design System au nouveau, avec sa remise au propre et sa documentation.",
+    stats: [
+      { v: '90 %', l: 'de rétention à 7 jours sur la nouvelle recherche' },
+      { v: '71 %', l: 'des utilisateurs actifs ont activé la double authentification' },
+      { v: '7', l: "fonctionnalités sur lesquelles j'ai travaillé" },
+    ],
+    statsNote: 'chiffres de septembre 2026',
+    badge: 'Collaboration dev',
+    img: thumbCrm.src,
+    gallery: [
+      shot('crm-1', "Tableaux de suivi d'activité"),
+      shot('crm-2', 'Recherche globale avec des résultats dès la frappe', { pos: 'left top' }),
+      shot('crm-3', "Refonte de l'application mobile"),
+      shot('crm-4', "Le Design System, vue d'ensemble des composants", { fit: 'cover' }),
+    ],
+    href: '/project-ux/initiative-crm',
+  },
+  {
+    title: 'Calculateur carbone ArcelorMittal',
+    meta: '2026',
+    role: 'Projet client, mission chez Initiative',
+    cardRole: 'Projet client',
+    tags: ['Génération de leads', 'Atelier client', 'Responsive'],
+    pitch: "Un calculateur qui aide les utilisateurs à comparer l'économie de carbone entre un acier classique et l'acier XCarb.",
+    challenge: "Remplacer un fichier Excel interne par un outil en ligne. Le client arrivait avec un prototype réalisé avec l'IA sur Lovable, un parcours fragmenté en six étapes et une page de résultat sans hiérarchie visuelle. Le PDF restait à définir.",
+    solution: "Pour limiter le risque d'abandon, j'ai regroupé les sous-étapes en deux grandes étapes logiques. J'ai ensuite hiérarchisé visuellement la page de résultat. J'ai aussi conçu un PDF offert en échange du formulaire de contact. Pendant l'atelier client, nous avons imaginé de flouter certains chiffres sur la page pour donner envie de le télécharger.",
+    stats: [
+      { v: '6 à 2', l: 'étapes dans le parcours du calculateur' },
+      { v: '1 mois', l: "de design, de l'atelier client au handoff" },
+      { v: '6', l: 'personnes dans le projet, côté Initiative et côté client' },
+    ],
+    badge: 'Ergonomie',
+    img: thumbArcelor.src,
+    gallery: [
+      fromImg(thumbArcelor, 'Le parcours et la page de résultat, sur ordinateur et mobile'),
+      shot('am-2', 'Les wireframes lo-fi du parcours en deux étapes', { bg: '#ffffff' }),
+      shot('am-3', "Le tableau de l'atelier de co-conception avec le client", { bg: '#ffffff' }),
+      shot('am-4', 'Les maquettes haute fidélité de la page de résultat et du PDF', { bg: '#ffffff' }),
+    ],
+    href: '/project-ux/arcelormittal-calculateur-carbone',
+  },
+  {
+    title: 'Bibliothèque de Bordeaux',
+    meta: '2026',
+    role: "Projet de fin d'études",
+    tags: ['Prototype vibe codé', 'Tests utilisateurs', 'Accessibilité'],
+    pitch: 'Une application qui accompagne les inscrits des bibliothèques de Bordeaux pour chercher un livre, le réserver et suivre leurs emprunts.',
+    challenge: "Comment simplifier l'exploration d'un catalogue numérique massif en proposant une expérience mobile fluide, pour stimuler la découverte de titres et relancer la dynamique d'emprunt ?",
+    solution: "Une application pensée pour l'usage quotidien des inscrits, qui permet de réserver, de trouver les informations d'un livre en rayon ou de suivre ses emprunts. Pour favoriser la sérendipité, j'ai proposé des catégories et un catalogue avec des suggestions personnalisées, à la manière d'un site e-commerce.",
+    stats: [
+      { v: '5', l: 'utilisateurs testés sur 6 scénarios, dont la découverte de livres' },
+      { v: '6', l: "fonctionnalités clés, de la recherche par scan ISBN à l'espace personnel" },
+      { v: 'RGAA', l: "accessibilité et lecteurs d'écran pris en compte dès la conception" },
+    ],
+    badge: 'Mobile',
+    img: thumbBiblio.src,
+    gallery: [
+      fromImg(thumbBiblio, "Trois écrans de l'application"),
+      shot('bib-2', 'Le Design System, palette et tokens de couleur'),
+      shot('bib-3', 'Parcours utilisateur pour réserver un livre', { bg: '#e9f3f2' }),
+      shot('bib-4', 'Les filtres et le tri du catalogue', { bg: '#e9f3f2' }),
+    ],
+    href: '/project-ux/application-bibliotheque-de-bordeaux',
+    appHref: 'https://pfe-biblio-v2.vercel.app/',
+  },
+  {
+    title: 'Netflix Safe N Chill',
+    meta: "Design sprint d'une semaine",
+    role: 'Master UX UI, en binôme',
+    cardRole: "Design sprint d'une semaine",
+    tags: ['UX Research', 'Prototype', 'Contrôle du contenu'],
+    pitch: "Deux fonctionnalités imaginées pour Netflix, Safe N Chill pour anticiper et filtrer les scènes violentes, Chill N Learn pour apprendre en regardant.",
+    challenge: "Le brief nous a amenés à réfléchir à la violence sur Netflix et au manque de contenus pour apprendre. Les personnes interrogées tombent sur des scènes violentes sans pouvoir les anticiper, et regardent peu de contenus culturels.",
+    solutionLabel: 'Notre réponse',
+    solution: "Safe N Chill note la violence de chaque contenu de 1 à 5, puis floute l'image et couvre le son des passages sensibles. Chill N Learn ajoute des repères historiques pendant le film.",
+    stats: [
+      { v: '5 jours', l: "de l'audit aux maquettes" },
+      { v: '4', l: 'utilisateurs interrogés en focus group et en entretien' },
+      { v: '4', l: 'services comparés, dont Prime Video et YouTube' },
+    ],
+    badge: 'Figma',
+    img: thumbNetflix.src,
+    gallery: [
+      shot('nfx-1', "Fiche d'un film avec sa note de violence", { pos: 'center top' }),
+      shot('nfx-2', 'Choix des thèmes à éviter à la création du profil', { bg: '#141414' }),
+      shot('nfx-3', 'Une scène violente masquée pendant la lecture', { bg: '#141414' }),
+      shot('nfx-4', 'Chill N Learn, des repères historiques à côté du film', { bg: '#141414' }),
+    ],
+    href: '/project-ux/netflix',
+  },
+  {
+    title: 'Billetterie en ligne Reggae',
+    meta: '2023',
+    role: 'Certificat Google UX Design',
+    tags: ['E-commerce', 'Responsive', 'Wireframing'],
+    pitch: 'Une billetterie en ligne pour les concerts et festivals de reggae.',
+    challenge: 'Elsa, fan de reggae, va à beaucoup de concerts. Elle veut réserver ses places simplement, sans recréer un compte pour chaque événement.',
+    solution: "Un parcours d'achat court, du choix du concert jusqu'au placement dans la salle, pensé pour l'ordinateur, le mobile et la tablette.",
+    stats: [
+      { v: '3', l: 'formats conçus, ordinateur, mobile et tablette' },
+      { v: '8', l: "idées d'écran en 8 minutes avec la méthode Crazy Eights" },
+      { v: '2', l: 'niveaux de prototype, basse puis haute fidélité' },
+    ],
+    badge: 'Figma',
+    img: thumbReggae.src,
+    gallery: [
+      shot('reg-1', "L'accueil de Reggae Music sur mobile"),
+      shot('reg-2', 'Choix des places sur ordinateur et sur mobile'),
+      shot('reg-3', 'Les maquettes du site, accueil, concerts et plan de salle'),
+      shot('reg-4', 'Charte graphique inspirée du tissu bogolan'),
+    ],
+    href: '/project-ux/reggae-music-billetterie',
+  },
+];
+
+/** Expertises (dossier « Expertises ») — vidéos de scroll vertical existantes. */
+const skills = [
+  {
+    title: 'Design System & Scalabilité UI',
+    desc: 'Conception de bibliothèques de composants et de structures de tokens robuste, assurant cohérence visuelle et continuité vers le développement.',
+    video: '/videos/video-design_system.mp4',
+    poster: '/images/poster-design-system.jpg',
+  },
+  {
+    title: "UX Research & Architecture de l'Information",
+    desc: 'Structuration de flux complexes et traduction des insights utilisateur en architectures logiques et intuitives, adaptées aux environnements métiers exigeants.',
+    video: '/videos/ux-research.mp4',
+    poster: '/images/poster-ux-research.jpg',
+  },
+  {
+    title: 'Design & Prototypage AI-Driven',
+    desc: "Création d'interfaces haute fidélité et de prototypes interactifs vibe codé.",
+    video: '/videos/video-ui_vibecoding.mp4',
+    poster: '/images/poster-ai-driven.jpg',
+  },
+];
+
+const projectThumbs = projects.slice(0, 3).map((p) => p.img) as [string, string, string];
+const skillThumbs = skills.map((s) => s.poster) as [string, string, string];
+const projectsJson = JSON.stringify(projects);
+---
+
+<BaseLayout
+  title="Alizée Bompan, Product Designer UX UI"
+  description="Je transforme la complexité en interfaces qui ont du sens."
+  bodyClass="w-full bg-[#f2f3f3] overflow-x-hidden"
+>
+  <AuroraBackground />
+  <StickyStars />
+  <div class="home-vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="/home-v2" class="topbar__name" aria-label="Alizée Bompan, Product Designer UX UI, accueil">
+      <span class="topbar__first">Alizée Bompan</span>
+      <span class="topbar__role">Product Designer <span class="topbar__accent">UX UI</span></span>
+    </a>
+    <nav class="topbar__links" aria-label="Liens">
+      <a href="/CV_AlizeeBompan.pdf" target="_blank" rel="noopener noreferrer">
+        <img src="/images/icons/social-cv.svg" alt="" width="24" height="22" /><span class="topbar__label">CV</span>
+      </a>
+      <a href="mailto:a.bpn148@gmail.com" data-contact-trigger aria-haspopup="dialog">
+        <img src="/images/icons/social-mail.svg" alt="" width="24" height="22" /><span class="topbar__label">M'écrire</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top" class="stage is-intro">
+    <h1 class="sr-only">Alizée Bompan, Product Designer UX UI</h1>
+
+    <!-- ============================================================
+         PANNEAU 1 — Mes projets : les cartes sortent du dossier
+         ============================================================ -->
+    <section class="panel" id="panel-projets" data-panel="projets" aria-label="Mes projets">
+      <header class="panel__head">
+        <h2 class="panel__title">Mes projets</h2>
+      </header>
+      <ul class="grid grid--projects">
+        {projects.map((p, i) => (
+          <li class="grid__item">
+            <button type="button" class="pcard" data-fly data-project={i} style={`--r:${[-1.2, 0.9, -0.7, 1.1, -0.9][i % 5]}deg;`}>
+              <span class="pcard__frame">
+                <span class={`pcard__media pcard__media--cover`}>
+                  <img src={p.img} alt={`Aperçu du projet ${p.title}`} loading="eager" decoding="async" />
+                </span>
+                <span class="pcard__chip" aria-hidden="true">Voir l'aperçu</span>
+              </span>
+              <span class="pcard__info">
+                <span class="pcard__meta">{p.cardRole ?? p.role}</span>
+                <span class="pcard__title">{p.title}</span>
+                <span class="pcard__tags">
+                  {p.tags.map((t) => <span class="tag">{t}</span>)}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         PANNEAU 2 — Expertises : 3 cartes avec les vidéos de scroll vertical
+         (onglets à gauche, grande vidéo à droite, passage automatique)
+         ============================================================ -->
+    <section class="panel" id="panel-competences" data-panel="competences" aria-label="Expertises" hidden>
+      <header class="panel__head">
+        <h2 class="panel__title">Design &amp; Stratégie produit</h2>
+        <p class="panel__sub">De la recherche utilisateur au design system, j'accompagne chaque étape de la conception avec rigueur et des outils modernes.</p>
+      </header>
+      <div class="skills" data-skills>
+        <div class="skills__list" role="tablist" aria-orientation="vertical" aria-label="Expertises">
+          {skills.map((s, i) => (
+            <button
+              type="button"
+              role="tab"
+              class="skill-tab"
+              id={`skill-tab-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls="skill-stage"
+              tabindex={i === 0 ? 0 : -1}
+              data-skill={i}
+              data-fly
+            >
+              <span class="skill-tab__title">{s.title}</span>
+              <span class="skill-tab__desc">{s.desc}</span>
+              <span class="skill-tab__bar" aria-hidden="true"><i></i></span>
+            </button>
+          ))}
+        </div>
+        <div class="skills__stage" id="skill-stage" role="tabpanel" aria-labelledby="skill-tab-0" data-fly>
+          {skills.map((s, i) => (
+            <video
+              class:list={['skills__video', { 'is-active': i === 0 }]}
+              src={s.video}
+              poster={s.poster}
+              muted
+              loop
+              playsinline
+              preload="none"
+              tabindex="-1"
+              aria-hidden="true"
+              data-skill-video={i}
+            ></video>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       DOCK — dossiers + photo (la photo ouvre la fiche À propos)
+       ============================================================ -->
+  <nav class="dock" aria-label="Dossiers">
+    <div class="dock__bar">
+      <FolderButton label="Mes projets" thumbs={projectThumbs} target="projets" />
+      <FolderButton label="Expertises" thumbs={skillThumbs} target="competences" />
+      <button type="button" class="dock__profile" data-about-trigger data-holo aria-haspopup="dialog" aria-label="À propos d'Alizée Bompan">
+        <img src={profileImg.src} alt="" width="120" height="120" />
+        <span class="holo-foil" aria-hidden="true"></span>
+        <span class="holo-glare" aria-hidden="true"></span>
+        <span class="dock__profile-label" aria-hidden="true">À propos</span>
+      </button>
+    </div>
+  </nav>
+
+  <CatCompanion />
+  <AboutDialog />
+  <ContactDialog />
+
+  <!-- ============================================================
+       MODALE PROJET (Figma 210:4477) — s'ouvre depuis la carte cliquée
+       ============================================================ -->
+  <dialog id="project-dialog" class="pdialog" aria-labelledby="pd-title">
+    <article class="pdialog__card">
+      <div class="pdialog__gallery">
+        <button type="button" class="pdialog__media" id="pd-media" aria-label="Agrandir l'image">
+          <img id="pd-img" src="" alt="" />
+          <span class="pdialog__zoom-hint" aria-hidden="true">Agrandir</span>
+        </button>
+        <p class="pdialog__caption" id="pd-caption" aria-live="polite"></p>
+        <div class="pdialog__thumbs" id="pd-thumbs" aria-label="Visuels clés du projet"></div>
+      </div>
+      <div class="pdialog__content">
+        <div class="pdialog__meta">
+          <span class="pdialog__role" id="pd-role"></span>
+          <span class="pdialog__date" id="pd-date"></span>
+        </div>
+        <h3 class="pdialog__title" id="pd-title"></h3>
+        <p class="pdialog__desc" id="pd-desc"></p>
+        <dl class="pdialog__story">
+          <div><dt>Le défi</dt><dd id="pd-challenge"></dd></div>
+          <div><dt id="pd-solution-label">Ma réponse</dt><dd id="pd-solution"></dd></div>
+        </dl>
+        <ul class="pdialog__stats" id="pd-stats"></ul>
+        <p class="pdialog__note" id="pd-note" hidden></p>
+        <ul class="pdialog__tags" id="pd-tags"></ul>
+        <div class="pdialog__actions">
+          <button type="button" class="btn btn--ghost" data-close>Fermer</button>
+          <a class="btn btn--ghost" id="pd-app" href="/" target="_blank" rel="noopener noreferrer" hidden>Voir l'application</a>
+          <a class="btn btn--primary" id="pd-link" href="/">Voir le projet complet</a>
+        </div>
+      </div>
+    </article>
+    <div class="pdialog__viewer" id="pd-viewer" hidden>
+      <img id="pd-viewer-img" src="" alt="" />
+      <p class="pdialog__viewer-caption" id="pd-viewer-caption"></p>
+      <button type="button" class="pdialog__viewer-close" id="pd-viewer-close" aria-label="Fermer l'image">Fermer</button>
+    </div>
+    <!-- Simulateur : l'application en ligne dans un cadre de téléphone (ordinateur uniquement) -->
+    <div class="pdialog__phone" id="pd-phone" hidden>
+      <div class="phone">
+        <div class="phone__glass">
+          <iframe class="phone__screen" id="pd-phone-screen" title="Application en ligne" allow="camera; fullscreen"></iframe>
+        </div>
+      </div>
+      <a class="pdialog__phone-tab" id="pd-phone-tab" href="/" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet</a>
+      <button type="button" class="pdialog__viewer-close" id="pd-phone-close" aria-label="Fermer le simulateur">Fermer</button>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="projects-data" is:inline set:html={projectsJson}></script>
+
+  <style>
+    /* Toute l'interface est en rem : elle grandit avec l'écran (grands moniteurs 27-32 pouces) */
+    :global(html:root) {
+      font-size: clamp(16px, calc(16px + (100vw - 1440px) * 0.004), 24px);
+    }
+
+    /* Vignette violette en bas (Frame 69) */
+    .home-vignette {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 16.375rem;
+      background: linear-gradient(180deg, rgba(131, 78, 255, 0) 0%, rgba(131, 78, 255, 0.2) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* ─── Barre du haut ─── */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem clamp(1rem, 3vw, 2rem);
+      pointer-events: none;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+    }
+    /* Dès qu'on fait défiler (surtout sur mobile), la barre prend un fond de verre flou
+       pour que le contenu ne passe pas lisiblement dessous */
+    .topbar.is-scrolled {
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+      background: rgba(248, 246, 252, 0.86);
+      backdrop-filter: blur(1rem) saturate(1.4);
+      -webkit-backdrop-filter: blur(1rem) saturate(1.4);
+      box-shadow: 0 1px 0 rgba(131, 78, 255, 0.08), 0 0.5rem 1.5rem -1rem rgba(90, 67, 224, 0.35);
+    }
+    .topbar > * { pointer-events: auto; }
+    .topbar__name {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      font-family: 'Pphatton', Georgia, serif;
+      line-height: 1.1;
+      color: #3d2785;
+      text-decoration: none;
+    }
+    .topbar__first { font-weight: 500; font-size: 1.45rem; }
+    .topbar__role { font-weight: 500; font-size: 0.95rem; }
+    .topbar__accent { color: #834eff; }
+    /* Même style que les contacts de la fiche À propos : pastille blanche + icône */
+    .topbar__links { display: flex; gap: 0.75rem; }
+    .topbar__links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 1rem 0.2rem 0.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(0.875rem);
+      -webkit-backdrop-filter: blur(0.875rem);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #3d2785;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .topbar__links img { display: block; width: 2.2rem; height: 2rem; }
+    .topbar__links a:hover { background: rgba(255, 255, 255, 0.85); border-color: #fff; transform: translateY(-1px); }
+    .topbar a:focus-visible { outline: 2px solid #834eff; outline-offset: 2px; }
+
+    /* ─── Scène ─── */
+    .stage {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100svh;
+      --dock-room: 14.5rem;
+      padding: 5.5rem clamp(1rem, 3vw, 2rem) var(--dock-room);
+      box-sizing: border-box;
+    }
+    .panel {
+      width: 100%;
+      max-width: 67.9375rem;
+    }
+    #panel-projets { max-width: 76rem; }
+    .panel[hidden] { display: none; }
+
+    .panel__head { margin: 0 0 3.75rem; text-align: center; }
+    .panel__title {
+      margin: 0;
+      font-family: 'Pphatton', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
+      line-height: 1.1;
+      color: #1d1535;
+    }
+    .panel__sub {
+      max-width: 40rem;
+      margin: 0.6rem auto 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #737373;
+    }
+
+    .grid { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+    .grid--projects { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid__item { display: flex; min-width: 0; }
+
+    /* ─── Carte projet : bordure blanche, titre et tags ─── */
+    .pcard {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      rotate: var(--r, 0deg);
+      transition: rotate 0.45s cubic-bezier(0.16, 1, 0.3, 1), translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pcard:hover,
+    .pcard:focus-visible {
+      rotate: 0deg;
+      translate: 0 -0.375rem;
+    }
+    .pcard:focus-visible { outline: none; }
+    .pcard:focus-visible .pcard__frame { outline: 2px solid #834eff; outline-offset: 0.1875rem; }
+
+    .pcard__frame {
+      position: relative;
+      display: block;
+      padding: 0.375rem;
+      border-radius: 1.125rem;
+      background: #fff;
+      box-shadow: 0 0.625rem 1.25rem -0.9375rem rgba(193, 183, 236, 0.5), 0 0.625rem 2.375rem -0.75rem rgba(186, 174, 230, 0.55);
+      transition: box-shadow 0.45s ease;
+    }
+    .pcard:hover .pcard__frame,
+    .pcard:focus-visible .pcard__frame {
+      box-shadow: 0 0.875rem 1.5rem -1rem rgba(131, 78, 255, 0.45), 0 1.125rem 2.75rem -0.75rem rgba(131, 78, 255, 0.4);
+    }
+    .pcard__media {
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      background: linear-gradient(-73deg, #fff 5%, #f3effe 100%);
+    }
+    .pcard__media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pcard__media--cover img { object-fit: cover; object-position: top; }
+    .pcard__media--contain img { object-fit: contain; padding: 0.625rem 0 0; }
+    .pcard:hover .pcard__media img { transform: scale(1.05); }
+
+    .pcard__chip {
+      position: absolute;
+      right: 0.875rem;
+      bottom: 0.875rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 62.4375rem;
+      background: rgba(131, 78, 255, 0.92);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: #fff;
+      opacity: 0;
+      translate: 0 0.375rem;
+      transition: opacity 0.3s ease, translate 0.3s ease;
+    }
+    .pcard:hover .pcard__chip,
+    .pcard:focus-visible .pcard__chip { opacity: 1; translate: 0 0; }
+
+    .pcard__info { display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.25rem; }
+    .pcard__meta {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #8165ff;
+    }
+    .pcard__title {
+      font-family: 'Pphatton', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: #1d1535;
+    }
+    .pcard__tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.2rem; }
+
+    :global(.tag) {
+      padding: 0.25rem 0.6rem;
+      border-radius: 62.4375rem;
+      border: 1px solid #ede9f3;
+      background: #f3f1f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      line-height: 1.3;
+      color: #3d2785;
+      white-space: nowrap;
+    }
+
+    /* ─── Expertises : onglets + grande vidéo ─── */
+    /* La vidéo est bornée par la hauteur de l'écran : sa colonne prend cette même largeur
+       et le duo onglets + vidéo est centré, pour que les descriptions restent collées à la vidéo
+       (sur 13 pouces, la vidéo rétrécit et se retrouvait loin des onglets). */
+    .skills {
+      --stage-max: max(22rem, calc((100svh - 5.5rem - var(--dock-room) - 10rem) * 1.6));
+      display: grid;
+      grid-template-columns: clamp(16rem, 30vw, 26rem) minmax(0, var(--stage-max));
+      justify-content: center;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .skills__list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .skill-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      width: 100%;
+      padding: 1rem 1.15rem 1rem 1.9rem;
+      border: 1px solid transparent;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.45);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .skill-tab:hover { background: rgba(255, 255, 255, 0.75); }
+    .skill-tab[aria-selected='true'] {
+      background: #fff;
+      border-color: #ede9f3;
+      box-shadow: 0 10px 20px -15px rgba(142, 141, 143, 0.2), 0 10px 38px -10px rgba(131, 78, 255, 0.25);
+    }
+    .skill-tab:focus-visible { outline: 2px solid #834eff; outline-offset: 2px; }
+    .skill-tab__title {
+      font-family: 'Pphatton', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      color: #3d2785;
+    }
+    .skill-tab__desc {
+      display: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #737373;
+    }
+    .skill-tab[aria-selected='true'] .skill-tab__desc { display: block; }
+    .skill-tab__bar {
+      position: absolute;
+      top: 1rem;
+      bottom: 1rem;
+      left: 0.85rem;
+      width: 3px;
+      border-radius: 3px;
+      background: #ede9f3;
+      opacity: 0;
+    }
+    .skill-tab[aria-selected='true'] .skill-tab__bar { opacity: 1; }
+    .skill-tab__bar i {
+      display: block;
+      width: 100%;
+      height: 0;
+      border-radius: inherit;
+      background: #834eff;
+    }
+
+    #panel-competences .panel__head { margin-bottom: 2rem; }
+    .skills__stage {
+      position: relative;
+      /* largeur bornée par la hauteur disponible : écran − barre du haut − titre − dock */
+      width: 100%;
+      max-width: var(--stage-max);
+      justify-self: center;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid #e0e0e6;
+      border-radius: 1.25rem;
+      background: linear-gradient(-66deg, #fff 5%, #f3effe 100%);
+      box-shadow: 0 10px 20px -15px rgba(142, 141, 143, 0.2), 0 14px 44px -12px rgba(131, 78, 255, 0.3);
+    }
+    .skills__video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .skills__video.is-active { opacity: 1; }
+
+    /* ─── Dock (barre vitrée) ─── */
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(0.625rem, 1.6vh, 1.125rem);
+      z-index: 30;
+      transform: translateX(-50%) scale(var(--dock-scale, 1));
+      transform-origin: 50% 100%;
+    }
+    .dock__bar {
+      display: flex;
+      align-items: center;
+      gap: 1.9375rem;
+      padding: 1.25rem 2rem;
+      border: 1px solid #fff;
+      border-radius: 3.75rem;
+      background: rgba(206, 206, 211, 0.42);
+      backdrop-filter: blur(3.125rem);
+      -webkit-backdrop-filter: blur(3.125rem);
+      box-shadow: 0 0.625rem 2.375rem -0.875rem rgba(90, 67, 224, 0.25);
+    }
+    .dock__profile {
+      position: relative;
+      flex-shrink: 0;
+      padding: 0;
+      border: 0;
+      cursor: pointer;
+      /* Effet holographique (src/scripts/holo.ts) : la photo s'incline vers la souris.
+         Le soulèvement passe par `translate` pour ne pas se mélanger à l'inclinaison. */
+      transform: perspective(30rem) rotateX(calc((0.5 - var(--my)) * 18deg)) rotateY(calc((var(--mx) - 0.5) * 18deg));
+      transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      width: 7.5rem;
+      height: 7.5rem;
+      overflow: hidden;
+      border-radius: 62.4375rem;
+      background: linear-gradient(204deg, #f1eefa 11%, #c7c1fd 86%);
+      box-shadow: 0 0.625rem 1.25rem -0.9375rem rgba(90, 67, 224, 0.25), 0 0.625rem 2.375rem -0.625rem rgba(90, 67, 224, 0.35);
+    }
+    /* Photo entière (cheveux compris), remontée juste assez pour que le visage passe au-dessus du bandeau « À propos » */
+    .dock__profile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      translate: 0 -0.4rem;
+      transition: scale 0.4s ease;
+    }
+    .dock__profile:hover,
+    .dock__profile:focus-visible {
+      translate: 0 -0.25rem;
+      box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.9), 0 0.9rem 2.4rem -0.6rem rgba(131, 78, 255, 0.55);
+    }
+    .dock__profile:hover img { scale: 1.06; }
+    .dock__profile:focus-visible { outline: 2px solid #834eff; outline-offset: 4px; }
+    /* Étiquette « À propos », toujours visible pour qu'on sache que la photo s'ouvre :
+       bandeau violet en bas du cadre, qui part de la transparence pour se fondre dans la photo. */
+    .dock__profile::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.4rem;
+      background: linear-gradient(180deg, rgba(131, 78, 255, 0) 0%, rgba(131, 78, 255, 0.75) 55%, #834eff 100%);
+      pointer-events: none;
+    }
+    .dock__profile-label {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      bottom: 0.4rem;
+      translate: -50% 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* ─── Modale projet : aperçu express ─── */
+    .pdialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(72rem, calc(100vw - 2rem));
+      max-width: none;
+      max-height: calc(100svh - 2rem);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .pdialog::backdrop {
+      background: rgba(253, 253, 253, 0.44);
+      backdrop-filter: blur(0.375rem);
+      -webkit-backdrop-filter: blur(0.375rem);
+      animation: pd-fade 0.3s ease both;
+    }
+    .pdialog__card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      max-height: calc(100svh - 2rem);
+      overflow-y: auto;
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+      background: #fff;
+      box-shadow: 0 10px 20px -15px rgba(142, 141, 143, 0.2), 0 24px 60px -16px rgba(90, 67, 224, 0.35);
+    }
+    .pdialog__gallery { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+    .pdialog__media {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid #e0e0e6;
+      border-radius: 0.75rem;
+      background: var(--shot-bg, #f3effe);
+      cursor: zoom-in;
+    }
+    /* Fond : l'image elle-même, très floutée, pour combler les bords quand elle ne remplit pas le cadre */
+    .pdialog__media::before {
+      content: '';
+      position: absolute;
+      inset: -10%;
+      background: var(--shot-img, none) center / cover no-repeat;
+      filter: blur(28px) saturate(1.15);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .pdialog__media img {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: var(--fit, cover);
+      object-position: var(--pos, center);
+    }
+    .pdialog__media:focus-visible { outline: 2px solid #834eff; outline-offset: 2px; }
+    .pdialog__zoom-hint {
+      position: absolute;
+      z-index: 1;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 10px rgba(90, 67, 224, 0.18);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.7rem;
+      color: #3d2785;
+      opacity: 0;
+      translate: 0 4px;
+      transition: opacity 0.25s ease, translate 0.25s ease;
+    }
+    .pdialog__media:hover .pdialog__zoom-hint,
+    .pdialog__media:focus-visible .pdialog__zoom-hint { opacity: 1; translate: 0 0; }
+
+    /* Visionneuse plein écran, dans la modale (top layer) */
+    .pdialog__viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      padding: 1.5rem;
+      background: rgba(24, 18, 40, 0.88);
+      cursor: zoom-out;
+      animation: pd-fade 0.25s ease both;
+    }
+    .pdialog__viewer[hidden] { display: none; }
+    .pdialog__viewer img {
+      max-width: 94vw;
+      max-height: calc(100svh - 7rem);
+      object-fit: contain;
+      border-radius: 0.6rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    .pdialog__viewer-caption {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #f3f1f9;
+    }
+    .pdialog__viewer-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.45rem 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #fff;
+      cursor: pointer;
+    }
+    /* Simulateur de téléphone : écran 390 × 844 (iPhone), réduit par --s pour tenir dans la fenêtre */
+    .pdialog__phone {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      padding: 1.5rem;
+      background: rgba(24, 18, 40, 0.88);
+      animation: pd-fade 0.25s ease both;
+      --s: 1;
+    }
+    .pdialog__phone[hidden] { display: none; }
+    .phone {
+      flex-shrink: 0;
+      box-sizing: content-box;
+      width: calc(390px * var(--s));
+      height: calc(844px * var(--s));
+      padding: calc(12px * var(--s));
+      border-radius: calc(56px * var(--s));
+      background: #1d1535;
+      box-shadow: 0 0 0 calc(2px * var(--s)) #4a3d6b, 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+    .phone__glass {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: calc(44px * var(--s));
+      background: #fff;
+    }
+    /* L'iframe garde sa vraie largeur de téléphone (mise en page mobile), seul l'affichage est réduit.
+       L'application masque elle-même ses barres de défilement (pfe-biblio-V2, index.css). */
+    .phone__screen {
+      display: block;
+      width: 390px;
+      height: 844px;
+      border: 0;
+      transform: scale(var(--s));
+      transform-origin: top left;
+    }
+    .pdialog__phone-tab {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #f3f1f9;
+      text-underline-offset: 0.2em;
+    }
+    .pdialog__phone-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .pdialog__caption {
+      margin: -0.25rem 0 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: #5f5969;
+    }
+    .pdialog__thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+    .pdialog__thumbs :global(button) {
+      appearance: none;
+      padding: 0.1875rem;
+      border: 2px solid transparent;
+      border-radius: 0.625rem;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(90, 67, 224, 0.12);
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .pdialog__thumbs :global(button:hover) { opacity: 1; transform: translateY(-2px); }
+    .pdialog__thumbs :global(button.is-active) { opacity: 1; border-color: #834eff; }
+    .pdialog__thumbs :global(button:focus-visible) { outline: 2px solid #834eff; outline-offset: 2px; }
+    .pdialog__thumbs :global(img) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 0.4rem; }
+
+    .pdialog__content { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+    .pdialog__meta { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .pdialog__role,
+    .pdialog__date {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: #8165ff;
+    }
+    .pdialog__title {
+      margin: 0;
+      font-family: 'Pphatton', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: #000;
+    }
+    .pdialog__desc {
+      margin: -0.3rem 0 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #737373;
+    }
+    .pdialog__story { display: grid; gap: 0.6rem; margin: 0; }
+    .pdialog__story div {
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.75rem;
+      background: #f7f5fd;
+      border: 1px solid #ede9f3;
+    }
+    .pdialog__story dt {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #834eff;
+    }
+    .pdialog__story dd {
+      margin: 0.2rem 0 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #3d2785;
+    }
+    /* Les chiffres prennent un peu d'air sous le bloc « Ma réponse » */
+    .pdialog__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+    .pdialog__stats :global(li) { display: flex; flex-direction: column; gap: 0.2rem; }
+    .pdialog__stats :global(strong) {
+      font-family: 'Pphatton', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.35rem;
+      line-height: 1.1;
+      color: #3d2785;
+    }
+    .pdialog__stats :global(span) {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.7rem;
+      line-height: 1.35;
+      color: #737373;
+    }
+    /* Date des chiffres, en petit sous les stats, à droite */
+    .pdialog__note {
+      margin: -0.75rem 0 0;
+      text-align: right;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.65rem;
+      color: #8a8a8a;
+    }
+    .pdialog__tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+    .pdialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: auto; padding-top: 0.25rem; }
+
+    /* Bouton vers le prototype en ligne (si le projet en a un) : les trois boutons se resserrent pour tenir sur une ligne */
+    .btn[hidden] { display: none; }
+    .pdialog__actions:has(#pd-app:not([hidden])) .btn { min-width: 0; padding: 0 1.05rem; font-size: 0.95rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 2.5rem;
+      padding: 0 1.5rem;
+      border-radius: 624.9375rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.25s ease, filter 0.25s ease, background-color 0.25s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid #834eff; outline-offset: 2px; }
+    .btn--ghost {
+      min-width: 7.625rem;
+      border: 2px solid #cfcdd0;
+      background: #fcfcfd;
+      color: #656366;
+    }
+    .btn--ghost:hover { background: #fff; }
+    .btn--primary {
+      min-width: 10.3125rem;
+      border: 0;
+      color: #fcfcfd;
+      background: radial-gradient(60% 120% at 7% 0%, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)), #834eff;
+      box-shadow: -1px -1px 0 #fffcff, 0 -2px 0.625rem rgba(255, 0, 255, 0.05), 0 2px 0.625rem rgba(244, 0, 222, 0.15),
+        inset 0.5px 0.5px 2px 1px rgba(245, 245, 245, 0.5), inset -0.5px -0.5px 2px 1px rgba(245, 245, 245, 0.5);
+    }
+    .btn--primary:hover { filter: brightness(1.07); }
+
+    @keyframes pd-fade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1200px) {
+      .grid--projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1000px) {
+      .grid--projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .skills { grid-template-columns: minmax(0, 1fr); }
+      .skills__stage { order: -1; }
+      .stage { align-items: flex-start; padding-top: 5rem; }
+    }
+    @media (max-width: 640px) {
+      .topbar__first { font-size: 1.2rem; }
+      .topbar__role { font-size: 0.8rem; }
+      .dock { --dock-scale: 0.62; }
+      .stage { --dock-room: 2rem; min-height: 0; }
+      .topbar__links { gap: 0.3rem; }
+      .topbar__links a { padding: 0.1rem; }
+      .topbar__links img { width: 1.9rem; height: 1.75rem; }
+      .topbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .pdialog__card { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
+      /* Chiffres empilés et centrés */
+      .pdialog__stats { grid-template-columns: minmax(0, 1fr); gap: 1rem; text-align: center; }
+      .pdialog__stats :global(li) { align-items: center; }
+      .pdialog__note { text-align: center; }
+      /* Boutons fixés en bas de l'aperçu : on peut fermer ou ouvrir le projet sans tout faire défiler */
+      .pdialog__actions {
+        position: sticky;
+        bottom: -1rem;
+        z-index: 2;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 0 -1rem -1rem;
+        padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+        border-top: 1px solid #efecf5;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(0.75rem);
+        -webkit-backdrop-filter: blur(0.75rem);
+      }
+      .pdialog__actions .btn { flex: 1 1 0; min-width: 0; padding: 0 0.9rem; }
+      .pdialog__actions .btn--ghost[data-close] { flex: 0 0 auto; }
+      .pdialog__actions #pd-app { order: -1; flex-basis: 100%; }
+    }
+    @media (max-width: 400px) {
+      .dock { --dock-scale: 0.52; }
+    }
+    @media (max-height: 760px) and (min-width: 641px) {
+      .dock { --dock-scale: 0.85; }
+      .stage { --dock-room: 12.5rem; }
+    }
+
+    /* ─── Apparition douce au chargement, en cascade (comme le portfolio actuel) ─── */
+    @keyframes home-in {
+      from { opacity: 0; translate: 0 30px; filter: blur(15px); }
+    }
+    /* Sans flou pour les éléments en verre dépoli (le flou casserait leur backdrop-filter) */
+    @keyframes home-in-glass {
+      from { opacity: 0; translate: 0 30px; }
+    }
+    .topbar__name { animation: home-in 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) 0.1s both; }
+    .topbar__links a { animation: home-in-glass 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
+    .topbar__links a:nth-child(1) { animation-delay: 0.2s; }
+    .topbar__links a:nth-child(2) { animation-delay: 0.3s; }
+    .dock__bar { animation: home-in-glass 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) 0.35s both; }
+    .home-vignette { animation: home-fade 1.2s ease both; }
+    @keyframes home-fade {
+      from { opacity: 0; }
+    }
+    /* Titre et cartes restent cachés jusqu'au lancement de leur animation (pas de flash au chargement) */
+    .stage.is-intro .panel__head,
+    .stage.is-intro [data-fly] { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .topbar__name,
+      .topbar__links a,
+      .dock__bar,
+      .home-vignette { animation: none; }
+      .pcard,
+      .pcard__frame,
+      .pcard__media img,
+      .pcard__chip,
+      .skill-tab,
+      .topbar__links a,
+      .btn { transition: none; }
+      .pdialog::backdrop { animation: none; }
+    }
+  </style>
+
+  <script>
+    type Shot = { src: string; w: number; h: number; caption: string; pos?: string; bg?: string; fit?: string };
+    type Project = {
+      title: string; meta: string; role: string; tags: string[]; badge: string; pitch: string;
+      challenge: string; solution: string; solutionLabel?: string; stats: { v: string; l: string }[]; statsNote?: string;
+      img: string; gallery: Shot[]; href: string; appHref?: string;
+    };
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const topbar = document.querySelector<HTMLElement>('.topbar');
+    const onScroll = () => topbar?.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const folders = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-folder]'));
+    const panels = new Map(
+      Array.from(document.querySelectorAll<HTMLElement>('[data-panel]')).map((p) => [p.dataset.panel!, p])
+    );
+    const folderOf = (id: string) => folders.find((f) => f.dataset.folder === id)!;
+
+    /* ───────────── Cartes qui sortent / rentrent dans le dossier ───────────── */
+
+    const flightVector = (card: HTMLElement, folder: HTMLElement) => {
+      const from = folder.querySelector('.folder__cards')!.getBoundingClientRect();
+      const to = card.getBoundingClientRect();
+      return {
+        dx: from.left + from.width / 2 - (to.left + to.width / 2),
+        dy: from.top + from.height / 2 - (to.top + to.height / 2),
+      };
+    };
+
+    const cardsOf = (panel: HTMLElement) => Array.from(panel.querySelectorAll<HTMLElement>('[data-fly]'));
+
+    const flyOut = (panel: HTMLElement, folder: HTMLElement, delay = 0) => {
+      const cards = cardsOf(panel);
+      cards.forEach((card, i) => {
+        if (reduceMotion) {
+          card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: 'backwards', delay });
+          return;
+        }
+        const { dx, dy } = flightVector(card, folder);
+        const spin = (i % 2 ? 1 : -1) * (6 + i * 2);
+        card.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(0.16) rotate(${spin}deg)`, opacity: 0, offset: 0 },
+            { opacity: 1, offset: 0.22 },
+            { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1, offset: 1 },
+          ],
+          { duration: 760, delay: delay + i * 85, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+        );
+      });
+      return new Promise<void>((r) => window.setTimeout(r, reduceMotion ? 0 : 760 + cards.length * 85));
+    };
+
+    const flyIn = async (panel: HTMLElement, folder: HTMLElement) => {
+      const cards = cardsOf(panel);
+      const anims = cards.map((card, i) => {
+        if (reduceMotion) return card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' });
+        const { dx, dy } = flightVector(card, folder);
+        return card.animate(
+          [
+            { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
+            { opacity: 1, offset: 0.55 },
+            { transform: `translate(${dx}px, ${dy}px) scale(0.16) rotate(${i % 2 ? 8 : -8}deg)`, opacity: 0 },
+          ],
+          { duration: 340, delay: (cards.length - 1 - i) * 40, easing: 'cubic-bezier(0.55, 0, 0.8, 0.4)', fill: 'forwards' }
+        );
+      });
+      await Promise.race([Promise.all(anims.map((a) => a.finished.catch(() => {}))), new Promise((r) => window.setTimeout(r, 900))]);
+      anims.forEach((a) => a.cancel());
+      panel.hidden = true;
+    };
+
+    /* ───────────── Vidéos : jouent seulement quand leur panneau est visible ───────────── */
+
+    // Expertises : seule la vidéo de l'onglet actif joue ; on passe à la suivante toutes les 14 s
+    const skillTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-skill]'));
+    const skillVideos = Array.from(document.querySelectorAll<HTMLVideoElement>('[data-skill-video]'));
+    const SKILL_MS = 14000;
+    let skillActive = 0;
+    let skillRunning = false;
+    let skillStart = 0;
+    let skillRaf = 0;
+
+    const selectSkill = (i: number, focus = false) => {
+      skillActive = i;
+      skillTabs.forEach((t, j) => {
+        const on = j === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        t.querySelector<HTMLElement>('.skill-tab__bar i')!.style.height = '0';
+      });
+      document.getElementById('skill-stage')?.setAttribute('aria-labelledby', `skill-tab-${i}`);
+      skillVideos.forEach((v, j) => {
+        v.classList.toggle('is-active', j === i);
+        if (j === i && skillRunning) {
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        } else v.pause();
+      });
+      if (focus) skillTabs[i].focus();
+      skillStart = performance.now();
+    };
+
+    const skillLoop = () => {
+      if (!skillRunning) return;
+      const p = Math.min(1, (performance.now() - skillStart) / SKILL_MS);
+      skillTabs[skillActive].querySelector<HTMLElement>('.skill-tab__bar i')!.style.height = `${p * 100}%`;
+      if (p >= 1) selectSkill((skillActive + 1) % skillTabs.length);
+      skillRaf = requestAnimationFrame(skillLoop);
+    };
+
+    skillTabs.forEach((t, i) => {
+      t.addEventListener('click', () => selectSkill(i));
+      t.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        selectSkill((skillActive + step + skillTabs.length) % skillTabs.length, true);
+      });
+    });
+
+    const syncVideos = (panel: HTMLElement, play: boolean) => {
+      if (!panel.querySelector('[data-skills]')) return;
+      skillRunning = play && !reduceMotion;
+      cancelAnimationFrame(skillRaf);
+      if (skillRunning) {
+        selectSkill(skillActive);
+        skillRaf = requestAnimationFrame(skillLoop);
+      } else skillVideos.forEach((v) => v.pause());
+    };
+
+    /* ───────────── Ouverture d'un dossier ───────────── */
+
+    let current: string | null = null;
+    let busy = false;
+
+    const openFolder = async (id: string, initialDelay = 0) => {
+      if (busy || id === current) return;
+      busy = true;
+      const previous = current;
+      current = id;
+
+      folders.forEach((f) => {
+        const on = f.dataset.folder === id;
+        f.classList.toggle('is-open', on);
+        f.setAttribute('aria-expanded', String(on));
+      });
+
+      if (previous) {
+        const prevPanel = panels.get(previous)!;
+        syncVideos(prevPanel, false);
+        await flyIn(prevPanel, folderOf(previous));
+      }
+
+      const panel = panels.get(id)!;
+      panel.hidden = false;
+      // Le titre du dossier monte en se défloutant, juste avant que les cartes sortent
+      panel.querySelector('.panel__head')?.animate(
+        reduceMotion
+          ? [{ opacity: 0 }, { opacity: 1 }]
+          : [{ opacity: 0, translate: '0 30px', filter: 'blur(15px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
+        { duration: reduceMotion ? 250 : 800, delay: Math.max(0, initialDelay - 250), easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)', fill: 'backwards' }
+      );
+      const landed = flyOut(panel, folderOf(id), initialDelay);
+      document.getElementById('top')?.classList.remove('is-intro');
+      busy = false;
+      await landed;
+      if (current === id) syncVideos(panel, true);
+    };
+
+    folders.forEach((f) => f.addEventListener('click', () => openFolder(f.dataset.folder!)));
+
+    // Au chargement, « Mes projets » s'ouvre une fois le dock apparu.
+    openFolder('projets', reduceMotion ? 0 : 700);
+
+    /* ───────────── Modale projet ───────────── */
+
+    const projects: Project[] = JSON.parse(document.getElementById('projects-data')!.textContent || '[]');
+    const dialog = document.getElementById('project-dialog') as HTMLDialogElement;
+    const card = dialog.querySelector<HTMLElement>('.pdialog__card')!;
+    const q = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    let sourceCard: HTMLElement | null = null;
+
+    const ghostTransform = () => {
+      if (!sourceCard) return null;
+      const from = sourceCard.getBoundingClientRect();
+      const to = card.getBoundingClientRect();
+      return `translate(${from.left + from.width / 2 - (to.left + to.width / 2)}px, ${
+        from.top + from.height / 2 - (to.top + to.height / 2)
+      }px) scale(${Math.min(0.5, from.width / to.width)})`;
+    };
+
+    // Cadre fixe en 4:3 pour tous les visuels : l'image est montrée en entier, et les bords
+    // sont comblés par la couleur unie du visuel (bg) ou, à défaut, par l'image floutée.
+    let currentShot: Shot | null = null;
+    const setMain = (shot: Shot) => {
+      currentShot = shot;
+      const media = q('pd-media');
+      const fit = shot.fit ?? 'contain';
+      media.style.setProperty('--fit', fit);
+      media.style.setProperty('--pos', fit === 'cover' ? shot.pos ?? 'center' : 'center');
+      if (shot.bg) media.style.removeProperty('--shot-img');
+      else media.style.setProperty('--shot-img', `url("${shot.src}")`);
+      if (shot.bg) media.style.setProperty('--shot-bg', shot.bg);
+      else media.style.removeProperty('--shot-bg');
+      const img = q<HTMLImageElement>('pd-img');
+      img.src = shot.src;
+      img.alt = shot.caption;
+      q('pd-caption').textContent = shot.caption;
+    };
+
+    // Visionneuse : l'image en grand, en pleine définition
+    const viewer = q('pd-viewer');
+    const openViewer = () => {
+      if (!currentShot) return;
+      const vi = q<HTMLImageElement>('pd-viewer-img');
+      vi.src = currentShot.src;
+      vi.alt = currentShot.caption;
+      q('pd-viewer-caption').textContent = currentShot.caption;
+      viewer.hidden = false;
+      q('pd-viewer-close').focus();
+    };
+    const closeViewer = () => {
+      viewer.hidden = true;
+      q('pd-media').focus();
+    };
+    q('pd-media').addEventListener('click', openViewer);
+    viewer.addEventListener('click', closeViewer);
+
+    // Simulateur : sur ordinateur, « Voir l'application » l'ouvre dans un cadre de téléphone.
+    // Sur mobile (on est déjà sur un téléphone), le lien s'ouvre normalement dans un nouvel onglet.
+    const phone = q('pd-phone');
+    const phoneScreen = q<HTMLIFrameElement>('pd-phone-screen');
+    const PHONE_H = 844 + 24; // écran + bordure
+    const fitPhone = () => {
+      const room = window.innerHeight - 7 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      phone.style.setProperty('--s', String(Math.min(1, room / PHONE_H)));
+    };
+    const openPhone = (href: string) => {
+      fitPhone();
+      phoneScreen.src = href;
+      q<HTMLAnchorElement>('pd-phone-tab').href = href;
+      phone.hidden = false;
+      q('pd-phone-close').focus();
+    };
+    const closePhone = () => {
+      phone.hidden = true;
+      phoneScreen.src = 'about:blank'; // coupe l'application (et la caméra si le scan était ouvert)
+      q('pd-app').focus();
+    };
+    q('pd-app').addEventListener('click', (e) => {
+      if (window.matchMedia('(max-width: 860px)').matches) return;
+      e.preventDefault();
+      openPhone(q<HTMLAnchorElement>('pd-app').href);
+    });
+    q('pd-phone-close').addEventListener('click', closePhone);
+    phone.addEventListener('click', (e) => {
+      if (e.target === phone) closePhone(); // clic à côté du téléphone
+    });
+    window.addEventListener('resize', () => {
+      if (!phone.hidden) fitPhone();
+    });
+
+    const openProject = (index: number, trigger: HTMLElement) => {
+      const p = projects[index];
+      if (!p) return;
+      sourceCard = trigger;
+      setMain(p.gallery[0]);
+
+      // Visuels clés : l'image de couverture + 3 écrans, cliquables
+      const thumbs = p.gallery.map((shot, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = i === 0 ? 'is-active' : '';
+        b.setAttribute('aria-label', shot.caption);
+        const im = document.createElement('img');
+        im.src = shot.src;
+        im.alt = '';
+        b.append(im);
+        b.addEventListener('click', () => {
+          setMain(shot);
+          thumbs.forEach((t) => t.classList.toggle('is-active', t === b));
+        });
+        return b;
+      });
+      q('pd-thumbs').replaceChildren(...thumbs);
+
+      q('pd-role').textContent = p.role;
+      q('pd-date').textContent = p.meta;
+      q('pd-title').textContent = p.title;
+      q('pd-desc').textContent = p.pitch;
+      q('pd-challenge').textContent = p.challenge;
+      q('pd-solution').textContent = p.solution;
+      q('pd-solution-label').textContent = p.solutionLabel ?? 'Ma réponse';
+      q('pd-stats').replaceChildren(
+        ...p.stats.map((st) => {
+          const li = document.createElement('li');
+          const v = document.createElement('strong');
+          v.textContent = st.v;
+          const l = document.createElement('span');
+          l.textContent = st.l;
+          li.append(v, l);
+          return li;
+        })
+      );
+      const note = q('pd-note');
+      note.textContent = p.statsNote ? `(${p.statsNote})` : '';
+      note.hidden = !p.statsNote;
+      q('pd-tags').replaceChildren(
+        ...[...p.tags, p.badge].map((t) => Object.assign(document.createElement('li'), { className: 'tag', textContent: t }))
+      );
+      q<HTMLAnchorElement>('pd-link').href = p.href;
+      const app = q<HTMLAnchorElement>('pd-app');
+      app.hidden = !p.appHref;
+      if (p.appHref) app.href = p.appHref;
+
+      dialog.showModal();
+      if (!reduceMotion) {
+        const from = ghostTransform();
+        if (from) {
+          card.animate(
+            [
+              { transform: from, opacity: 0 },
+              { opacity: 1, offset: 0.3 },
+              { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+            ],
+            { duration: 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+          );
+        }
+      }
+    };
+
+    const closeProject = async () => {
+      if (!dialog.open) return;
+      viewer.hidden = true;
+      if (!phone.hidden) closePhone();
+      if (!reduceMotion) {
+        const to = ghostTransform() ?? 'translate(0, 12px) scale(0.96)';
+        const leaving = card.animate(
+          [{ transform: 'translate(0, 0) scale(1)', opacity: 1 }, { transform: to, opacity: 0 }],
+          { duration: 280, easing: 'cubic-bezier(0.55, 0, 0.8, 0.4)', fill: 'forwards' }
+        );
+        // Filet de sécurité : la modale se ferme même si le navigateur ralentit l'animation.
+        await Promise.race([leaving.finished.catch(() => {}), new Promise((r) => window.setTimeout(r, 450))]);
+      }
+      dialog.close();
+      card.getAnimations().forEach((a) => a.cancel());
+    };
+
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-project]');
+      if (trigger) openProject(Number(trigger.dataset.project), trigger);
+    });
+    dialog.querySelector('[data-close]')!.addEventListener('click', closeProject);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeProject(); // clic hors de la carte
+    });
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault(); // Échap : ferme d'abord le simulateur ou la visionneuse, sinon la modale (avec animation)
+      if (!phone.hidden) closePhone();
+      else if (!viewer.hidden) closeViewer();
+      else closeProject();
+    });
+  </script>
+</BaseLayout>

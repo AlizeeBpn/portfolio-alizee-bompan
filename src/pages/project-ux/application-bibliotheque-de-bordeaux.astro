@@ -2,28 +2,6 @@
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import TableOfContents from '../../components/TableOfContents.tsx';
 import ProjectNavCards from '../../components/ProjectNavCards.astro';
-import projectIniThumb from '../../assets/project-ini-1.png';
-
-const otherProjects = [
-  {
-    url: '/project-ux/initiative-crm',
-    thumbnail: projectIniThumb.src,
-    title: 'Initiative CRM',
-    description: "Design UX/UI d'un SaaS B2B complexe en méthodologie Shape Up. Du cadrage au handoff technique, je construis les parcours de nouvelles fonctionnalités et je modernise la plateforme via un Design System.",
-  },
-  {
-    url: '/project-ux/netflix',
-    thumbnail: '/images/netflix-1.jpg',
-    title: 'Netflix — Safe N Chill',
-    description: "Safe N Chill, un dispositif UX permettant de filtrer l'exposition à la violence cinématographique, couplé à Chill N learn, un système d'apprentissage autonome.",
-  },
-  {
-    url: '/project-ux/reggae-music-billetterie',
-    thumbnail: '/images/reggae-2.png',
-    title: 'Billetterie en ligne Reggae',
-    description: "Conception d'une plateforme de billetterie en ligne dédiée à la culture reggae — identité visuelle chaleureuse, expérience d'achat fluide et immersive.",
-  },
-];
 ---
 
 <CaseStudyLayout
@@ -1592,5 +1570,5 @@ const otherProjects = [
 
   
 
-  <ProjectNavCards projects={otherProjects} />
+  <ProjectNavCards />
 </CaseStudyLayout>
