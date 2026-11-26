@@ -34,13 +34,21 @@ const stars = [
     animation-delay: calc(1.3s + var(--i) * 0.12s);
     cursor: pointer;
     outline: none;
+    /* Chaque étoile est au milieu de la bande libre entre le bord de l'écran et le panneau
+       (76rem, centré), quelle que soit la taille de l'écran : ni collée au bord sur un
+       32 pouces, ni contre les cartes.
+       --gutter : largeur de cette bande (50 % = moitié de l'écran). Elle fait au moins 5rem,
+       car la page garde cette marge de chaque côté sur ordinateur (.stage dans index.astro).
+       1.1875rem = la moitié de l'étoile ; --nudge décale un peu chaque étoile pour garder
+       un air posé à la main. */
+    --gutter: max(50% - 38rem, 5rem);
+    --x: calc(var(--gutter) / 2 - 1.1875rem + var(--nudge, 0rem));
   }
-  /* Places fixes dans les marges latérales, sous la barre du haut : dès 1400 px de large
-     (13 pouces), les panneaux (76rem max) laissent ces bandes libres, rien ne passe dessous. */
-  .star--tl { left: 1.75rem;  top: 24%; }
-  .star--tr { right: 2rem;    top: 20%; }
-  .star--bl { left: 2.25rem;  bottom: 26%; }
-  .star--br { right: 1.75rem; bottom: 42%; }
+  /* Sous la barre du haut, au-dessus du chat en bas à droite. */
+  .star--tl { left: var(--x);  top: 24%; }
+  .star--tr { right: var(--x); top: 20%;    --nudge: 0.25rem; }
+  .star--bl { left: var(--x);  bottom: 26%; --nudge: 0.5rem; }
+  .star--br { right: var(--x); bottom: 42%; }
 
   /* Halo lavande léger qui respire doucement : indique qu'on peut survoler */
   .star::before {
@@ -58,6 +66,10 @@ const stars = [
     animation-delay: calc(var(--i) * -0.9s);
     transition: scale 0.4s ease, opacity 0.4s ease;
   }
+  /* Étoile survolée au premier plan : son post-it passe devant le chat (z-index 15) */
+  .star:hover,
+  .star:focus-within { z-index: 16; }
+
   .star:hover::before,
   .star:focus-within::before {
     scale: 1.35;
@@ -102,9 +114,9 @@ const stars = [
     transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .star--tl .star__note,
-  .star--bl .star__note { --shift: 2rem; --tilt: -3deg; }
+  .star--bl .star__note { --shift: 3rem; --tilt: -3deg; }
   .star--tr .star__note,
-  .star--br .star__note { --shift: -2rem; --tilt: 3deg; }
+  .star--br .star__note { --shift: -3rem; --tilt: 3deg; }
 
   .star:hover .star__note,
   .star:focus-within .star__note {
@@ -151,8 +163,10 @@ const stars = [
     50%      { translate: 0 -0.45rem; }
   }
 
-  /* Plus petit qu'un 13 pouces (ou écran bas) : les marges ne suffisent plus, on retire les étoiles */
-  @media (max-width: 1399px), (max-height: 699px) {
+  /* Tablette et mobile : pas de marges latérales, on retire les étoiles.
+     Aucune limite de hauteur : sur un MacBook 13 pouces, la fenêtre du navigateur
+     descend souvent sous 700 px de haut (onglets, favoris, Dock). */
+  @media (max-width: 1023px) {
     .stars { display: none; }
   }
 

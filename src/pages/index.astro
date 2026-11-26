@@ -469,6 +469,12 @@ const projectsJson = JSON.stringify(projects);
       padding: 5.5rem clamp(1rem, 3vw, 2rem) var(--dock-room);
       box-sizing: border-box;
     }
+    /* Sur ordinateur, on garde au moins 5rem de chaque côté du panneau : c'est là que
+       se posent les étoiles (StickyStars). Ne change rien dès 1360 px de large environ,
+       où le panneau atteint déjà sa largeur maximale. */
+    @media (min-width: 1024px) {
+      .stage { padding-left: 5rem; padding-right: 5rem; }
+    }
     .panel {
       width: 100%;
       max-width: 67.9375rem;
