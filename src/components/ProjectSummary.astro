@@ -1,0 +1,296 @@
+---
+/**
+ * ProjectSummary — le résumé en haut de chaque étude de cas.
+ * Texte léger à gauche (contexte, titre, présentation, année / type / outils),
+ * trois photos détachées à droite, comme des tirages posés sur la table.
+ * Dessous, une fiche pour un recruteur pressé : le défi, ma réponse, trois chiffres,
+ * puis « Lire l'étude de cas » ou « Projet suivant ». Le reste de l'étude de cas ne change pas.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  year: string;
+  type: string;
+  tools: string;
+  /** Couleur du projet (le point devant la ligne de contexte). */
+  color: string;
+  /** [image principale, image derrière, image devant] */
+  images: [ImageMetadata, ImageMetadata, ImageMetadata];
+  challenge: string;
+  solution: string;
+  /** « Ma réponse » par défaut (« Notre réponse » pour un projet en binôme). */
+  solutionLabel?: string;
+  stats: { v: string; l: string }[];
+  statsNote?: string;
+  next: { href: string; title: string; image: ImageMetadata };
+  /** Titre de la seconde partie (« Étude de cas » par défaut). */
+  partTitle?: string;
+  /** Initiative uniquement : sous-titre et ligne d'infos, dans le style de l'en-tête du Tracking Dashboard. */
+  partSub?: string;
+  partMeta?: string;
+  /** Texte du bouton qui mène à la seconde partie. */
+  readLabel?: string;
+}
+
+const {
+  eyebrow, title, intro, year, type, tools, color, images, challenge, solution,
+  solutionLabel = 'Ma réponse', stats, statsNote, next,
+  partTitle = 'Étude de cas',
+  partSub, partMeta,
+  readLabel = 'Lire l’étude de cas complète',
+} = Astro.props;
+
+const [main, back, front] = images;
+---
+
+<section class="sum" style={`--proj:${color}`}>
+  <div class="sum__sky" aria-hidden="true">
+    <img src="/images/v2/sc-ciel.webp" alt="" />
+  </div>
+  <div class="sum__inner">
+    <div class="sum__text">
+      <a class="btn btn--glass sum__back sum__in" href="/#projets"><img src="/images/v2/social-back.svg" alt="" width="24" height="22" data-back />Tous les projets</a>
+      <p class="sum__eyebrow sum__in"><i class="sum__dot" aria-hidden="true"></i>{eyebrow}</p>
+      <h1 class="sum__in">{title}</h1>
+      <p class="sum__intro sum__in">{intro}</p>
+      <dl class="sum__meta sum__in">
+        <div><dt>Année</dt><dd>{year}</dd></div>
+        <div><dt>Type</dt><dd>{type}</dd></div>
+        <div><dt>Outils</dt><dd>{tools}</dd></div>
+      </dl>
+    </div>
+    <div class="sum__photos" data-sum-photos aria-hidden="true">
+      <figure class="photo photo--2" data-depth="6"><i class="photo__tape"></i><Image src={back} alt="" width={700} loading="eager" /></figure>
+      <figure class="photo photo--1" data-depth="10"><Image src={main} alt="" width={1000} loading="eager" /></figure>
+      <figure class="photo photo--3" data-depth="16"><Image src={front} alt="" width={700} loading="eager" /></figure>
+    </div>
+  </div>
+
+  <div class="sum__more">
+    <h2 class="part-title">Résumé du projet</h2>
+    <div class="sum__facts">
+      <div class="sum__story">
+        <div class="sum__block"><h2>Le défi</h2><p>{challenge}</p></div>
+        <div class="sum__block"><h2>{solutionLabel}</h2><p>{solution}</p></div>
+      </div>
+      <div class="sum__numbers">
+        <h2 class="sum__numbers-title">En chiffres</h2>
+        <ul class="sum__stats">
+          {stats.map((s) => <li><b>{s.v}</b><span>{s.l}</span></li>)}
+        </ul>
+        {statsNote && <p class="sum__note">{statsNote}</p>}
+      </div>
+    </div>
+    <nav class="sum__nav" aria-label="Suite de la lecture">
+      <a class="btn btn--primary sum__read" href="#etude">{readLabel}<svg class="btn__arrow btn__arrow--down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="sum__next" href={next.href}>
+        <Image src={next.image} alt="" width={240} />
+        <span class="sum__next-txt"><small>Projet suivant</small><b>{next.title}</b></span>
+        <svg class="sum__next-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+  </div>
+</section>
+{partSub ? (
+  <header class="part-head" id="etude">
+    <h2 class="part-head__title">{partTitle}</h2>
+    <p class="part-head__sub">{partSub}</p>
+    {partMeta && <p class="part-head__meta">{partMeta}</p>}
+  </header>
+) : (
+  <div class="part-title part-title--case" id="etude"><h2>{partTitle}</h2></div>
+)}
+
+<style>
+  .sum {
+    --ink: #2a1d66;
+    --text: #4b4466;
+    --soft: #8a82ad;
+    position: relative;
+    isolation: isolate;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  /* Le fond de l'accueil, en fondu vers la couleur de la page */
+  .sum::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(40% 50% at 0% 75%, rgba(222, 200, 250, 0.7), transparent 70%),
+      radial-gradient(30% 45% at 100% 0%, rgba(200, 232, 240, 0.8), transparent 70%);
+    -webkit-mask: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
+  .sum__sky {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 80%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(180deg, #000 0%, #000 25%, transparent 100%);
+    mask: linear-gradient(180deg, #000 0%, #000 25%, transparent 100%);
+  }
+  .sum__sky img { width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+
+  .sum__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: 7.5rem 2.5rem 3.5rem;
+    box-sizing: border-box;
+  }
+
+  /* Texte léger */
+  .sum__back { margin-left: -0.15rem; }
+  .sum__eyebrow { display: flex; align-items: center; gap: 0.55rem; margin: 2.2rem 0 0; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+  .sum__dot { flex-shrink: 0; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--proj); box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--proj) 15%, transparent); }
+  .sum h1 { margin: 0.9rem 0 0; font-family: Pphatton, Georgia, serif; font-weight: 500; font-size: clamp(2.4rem, 4.2vw, 3.8rem); line-height: 1.02; color: var(--ink); text-wrap: balance; }
+  .sum__intro { margin: 1.4rem 0 0; max-width: 30rem; font-size: 1.08rem; line-height: 1.65; color: var(--text); }
+  .sum__meta { display: grid; grid-template-columns: auto auto 1fr; gap: 1.6rem; margin: 2.2rem 0 0; padding: 1.3rem 0 0; border-top: 1px solid rgba(131, 78, 255, 0.16); }
+  .sum__meta dt { font-weight: 600; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+  .sum__meta dd { margin: 0.4rem 0 0; font-weight: 500; font-size: 0.92rem; line-height: 1.45; color: var(--ink); }
+
+  /* Les deux parties de la page : le résumé, puis l'étude de cas */
+  .part-title, .part-title h2 { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 0 0 1.6rem; font-family: Pphatton, Georgia, serif; font-weight: 500; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.1; color: var(--ink, #2a1d66); }
+  .part-title::before, .part-title::after, .part-title--case h2::before, .part-title--case h2::after { content: ''; flex: 0 1 4rem; height: 1px; background: rgba(131, 78, 255, 0.3); }
+  .part-title--case { display: block; margin: 0; padding: 4.5rem 1.5rem 3rem; scroll-margin-top: 1rem; }
+  .part-title--case::before, .part-title--case::after { content: none; }
+  .part-title--case h2 { margin: 0; }
+  .part-title--case h2::before, .part-title--case h2::after { width: 4rem; }
+
+  /* Initiative : titre dans le style de l'en-tête du Tracking Dashboard, sans fond */
+  .part-head { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 4.5rem 1.5rem 1rem; color: #102848; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; scroll-margin-top: 1rem; }
+  .part-head p { margin: 0; }
+  .part-head__title { margin: 0; max-width: 52rem; font-weight: 800; font-style: italic; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; color: #102848; text-shadow: 4px 4px 0 #c7ebe5; text-wrap: balance; }
+  .part-head__sub { font-weight: 600; font-size: 1.3rem; }
+  .part-head__meta { max-width: 46rem; font-size: 0.875rem; line-height: 1.5; color: #4c5566; }
+  @media (max-width: 640px) {
+    .part-head { padding: 3rem 1.25rem 0.5rem; }
+    .part-head__sub { font-size: 1.1rem; }
+  }
+
+  /* La fiche : le défi, la réponse, les chiffres */
+  /* un peu d'air entre les photos et « Résumé du projet » */
+  .sum__more { max-width: 78rem; margin: 0 auto; padding: 2.5rem 2.5rem 4.5rem; box-sizing: border-box; }
+  .sum__facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 2.6rem;
+    padding: 2.2rem 2.5rem;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85), 0 1.4rem 3rem -2rem rgba(60, 30, 160, 0.35);
+    animation: sum-rise 0.8s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .sum__story { display: grid; gap: 1.7rem; align-content: start; }
+  .sum__block h2, .sum__numbers-title { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+  .sum__block h2::before { content: ''; width: 1.1rem; height: 2px; border-radius: 2px; background: var(--proj); }
+  .sum__block p { margin: 0.6rem 0 0; font-size: 1rem; line-height: 1.65; color: var(--text); }
+  .sum__numbers { padding-left: 2.6rem; border-left: 1px solid rgba(131, 78, 255, 0.14); }
+  .sum__stats { display: grid; gap: 1.35rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+  .sum__stats b { display: block; font-family: Pphatton, Georgia, serif; font-weight: 500; font-size: 2.2rem; line-height: 1; color: var(--ink); }
+  .sum__stats span { display: block; margin-top: 0.35rem; font-size: 0.9rem; line-height: 1.45; color: var(--text); }
+  .sum__note { margin: 1.2rem 0 0; font-size: 0.75rem; color: var(--soft); }
+
+  .sum__nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; margin-top: 1.6rem; }
+  .sum__next {
+    display: flex; align-items: center; gap: 0.95rem;
+    padding: 0.5rem 1.2rem 0.5rem 0.5rem; border-radius: 1.1rem;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0.8rem 1.8rem -1.2rem rgba(60, 30, 160, 0.4);
+    text-decoration: none; transition: background-color 0.25s ease, translate 0.25s ease;
+  }
+  .sum__next:hover { background: #fff; translate: 0 -1px; }
+  .sum__next :global(img) { width: 4.8rem; height: 3.5rem; object-fit: cover; border-radius: 0.65rem; }
+  .sum__next small { display: block; font-weight: 600; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); }
+  .sum__next b { display: block; margin-top: 0.25rem; font-family: Pphatton, Georgia, serif; font-weight: 500; font-size: 1.1rem; line-height: 1.2; color: var(--ink); }
+  /* flèche simple au trait de la librairie (l'effet de verre est réservé aux pastilles CV et M'écrire) */
+  .sum__next-arrow { flex-shrink: 0; width: 20px; height: 20px; margin-left: 0.4rem; color: #834eff; transition: translate 0.25s ease; }
+  .sum__next:hover .sum__next-arrow { translate: 0.25rem 0; }
+
+  /* Les photos : des tirages posés sur la table, un peu en désordre */
+  .sum__photos { position: relative; aspect-ratio: 1 / 0.86; margin-right: 3%; }
+  .photo {
+    position: absolute;
+    margin: 0;
+    padding: 0.5rem;
+    background: #fff;
+    border-radius: 0.3rem;
+    rotate: var(--r);
+    translate: var(--mx, 0) var(--my, 0);
+    box-shadow: 0 1px 2px rgba(40, 20, 90, 0.08), 0 1.8rem 3rem -1.6rem rgba(40, 20, 90, 0.5);
+    transition: rotate 0.5s cubic-bezier(0.3, 1.3, 0.5, 1), scale 0.5s cubic-bezier(0.3, 1.3, 0.5, 1), box-shadow 0.4s ease;
+    animation: sum-drop 0.9s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  }
+  .photo :global(img) { display: block; width: 100%; height: auto; border-radius: 0.15rem; }
+  .photo--1 { left: 9%; top: 13%; width: 72%; --r: -2deg; z-index: 2; animation-delay: 0.3s; }
+  .photo--2 { right: 2%; top: 1%; width: 44%; --r: 5deg; z-index: 1; animation-delay: 0.15s; }
+  .photo--3 { left: 0; bottom: 0; width: 46%; --r: -6deg; z-index: 3; animation-delay: 0.45s; }
+  .photo__tape { position: absolute; left: 50%; top: -0.75rem; z-index: 1; width: 5rem; height: 1.4rem; translate: -50% 0; rotate: -4deg; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+  .photo:hover { z-index: 5; rotate: calc(var(--r) * 0.4); scale: 1.02; box-shadow: 0 1px 2px rgba(40, 20, 90, 0.08), 0 2.2rem 3.4rem -1.6rem rgba(40, 20, 90, 0.55); }
+  @keyframes sum-drop { from { opacity: 0; scale: 1.12; rotate: calc(var(--r) * 2.5); } }
+
+  .sum__in { animation: sum-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .sum__text > :nth-child(2) { animation-delay: 0.08s; }
+  .sum__text > :nth-child(3) { animation-delay: 0.16s; }
+  .sum__text > :nth-child(4) { animation-delay: 0.24s; }
+  .sum__text > :nth-child(5) { animation-delay: 0.32s; }
+
+  @keyframes sum-rise { from { opacity: 0; translate: 0 1rem; } }
+
+  @media (max-width: 1000px) {
+    .sum__inner { grid-template-columns: minmax(0, 1fr); max-width: 42rem; padding: 7rem 2rem 3rem; gap: 3.5rem; }
+    .sum__more { max-width: 42rem; padding: 2rem 2rem 3.5rem; }
+    .sum__facts { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .sum__numbers { padding: 1.8rem 0 0; border-left: 0; border-top: 1px solid rgba(131, 78, 255, 0.14); }
+  }
+  @media (max-width: 640px) {
+    .sum__inner { padding: 5.5rem 1.25rem 2.5rem; gap: 2.8rem; }
+    .sum__more { padding: 1.5rem 1.25rem 3rem; }
+    .sum__facts { padding: 1.6rem 1.3rem; }
+    .sum__stats b { font-size: 1.9rem; }
+    .sum__nav { flex-direction: column; align-items: stretch; }
+    .sum__read { justify-content: center; }
+    .sum__next { justify-content: flex-start; }
+    /* téléphone : « Projet suivant » d'abord, « Lire l'étude de cas » juste avant l'étude */
+    .sum__next { order: -1; }
+    .sum__eyebrow { margin-top: 1.6rem; }
+    .sum__intro { font-size: 1rem; }
+    .sum__meta { grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .sum__meta div:last-child { grid-column: 1 / -1; }
+    .photo { padding: 0.3rem; }
+    .photo__tape { width: 3.4rem; height: 1rem; top: -0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo, .sum__in, .sum__facts { animation: none; }
+  }
+</style>
+
+<script>
+  // Les tirages suivent un peu la souris (profondeurs différentes)
+  const box = document.querySelector<HTMLElement>('[data-sum-photos]');
+  if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
+    const photos = Array.from(box.querySelectorAll<HTMLElement>('.photo'));
+    addEventListener('pointermove', (e) => {
+      const r = box.getBoundingClientRect();
+      const nx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
+      const ny = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      photos.forEach((f) => {
+        const d = Number(f.dataset.depth);
+        f.style.setProperty('--mx', `${(nx * d).toFixed(1)}px`);
+        f.style.setProperty('--my', `${(ny * d).toFixed(1)}px`);
+      });
+    }, { passive: true });
+  }
+</script>

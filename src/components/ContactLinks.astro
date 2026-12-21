@@ -1,0 +1,38 @@
+---
+/**
+ * ContactLinks — en haut à droite : CV et M’écrire (ouvre le formulaire). LinkedIn et Behance sont sur la page À propos.
+ * Chaque lien est sa propre pastille de verre. Sur téléphone, seules les icônes restent.
+ * (L'accueil et la page À propos ont leur propre copie, intégrée à leur page.)
+ */
+---
+
+<nav class="links" aria-label="Contact">
+  <a href="/CV_AlizeeBompan.pdf" target="_blank" rel="noopener"><img src="/images/v2/social-cv.svg" alt="" width="24" height="22" /><span>CV</span></a>
+  <a href="mailto:a.bpn148@gmail.com" data-contact-trigger aria-haspopup="dialog"><img src="/images/v2/social-mail.svg" alt="" width="24" height="22" /><span>M’écrire</span></a>
+</nav>
+
+<style>
+  /* Une seule version pour tout le site : les tailles suivent l'échelle des pages de scène (--u), quel que soit le html:root de la page */
+  .links {
+    --u: clamp(16px, calc(16px + (100vw - 1440px) * .004), 24px);
+    position: fixed; top: calc(1.1 * var(--u)); right: calc(1.5 * var(--u)); z-index: 100;
+    display: flex; align-items: center; gap: calc(.5 * var(--u));
+  }
+  .links a {
+    display: flex; align-items: center; justify-content: center; gap: calc(.45 * var(--u));
+    height: calc(2.6 * var(--u)); padding: 0 calc(1 * var(--u)) 0 calc(.65 * var(--u)); border-radius: 999px;
+    color: #2a1d66; font: 600 calc(.85 * var(--u))/1 'Plus Jakarta Sans', system-ui, sans-serif; text-decoration: none;
+    background: rgba(206, 206, 211, 0.42);
+    backdrop-filter: blur(50px); -webkit-backdrop-filter: blur(50px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 calc(.5 * var(--u)) calc(1.6 * var(--u)) calc(-.8 * var(--u)) rgba(90, 67, 224, 0.3);
+    transition: background-color 0.25s ease, translate 0.25s ease;
+  }
+  .links a:hover { background: rgba(255, 255, 255, 0.62); translate: 0 -1px; }
+  .links a:focus-visible { outline: 2px solid #834eff; outline-offset: 2px; }
+  .links img { width: calc(1.5 * var(--u)); height: auto; }
+  @media (max-width: 640px) {
+    .links { --u: 16px; top: 0.75rem; right: 0.75rem; gap: 0.35rem; }
+    .links a { width: 2.3rem; height: 2.3rem; padding: 0 !important; }
+    .links a span { display: none; }
+  }
+</style>

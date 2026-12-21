@@ -1,0 +1,164 @@
+---
+/**
+ * Dock — la navigation du bas (Mes projets, Expertises, À propos), reprise de l'accueil.
+ * Ouvert en permanence, comme sur les pages À propos et Expertises (une version réduite reste possible avec collapse).
+ * Les tailles suivent la même échelle que les pages de scène (--u), quel que soit le html:root de la page.
+ */
+type Img = { src: string };
+const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*.webp', { eager: true, import: 'default' }) as Record<string, Img>)
+  .map(([k, v]) => [k.split('/').pop()!.replace('.webp', ''), v.src]));
+
+interface Props {
+  current?: 'projets' | 'expertises' | 'apropos';
+  /** 'never' (par défaut) : toujours ouvert, comme sur À propos et Expertises ; 'always' : pilule réduite ; 'scroll' : réduit après le haut de page. */
+  collapse?: 'never' | 'always' | 'scroll';
+}
+const { current, collapse = 'never' } = Astro.props;
+---
+
+<nav class="dock" id="dock" aria-label="Navigation principale" data-current={current} data-collapse={collapse}>
+  <div class="dock__bar">
+    <span class="dock__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a class:list={['folder', { 'is-open': current === 'projets' }]} href="/#projets" aria-current={current === 'projets' ? 'page' : undefined}><span class="folder__project">
+      <span class="folder__back"><i class="folder__tab"></i><i class="folder__body"></i></span>
+      <span class="folder__cards"><span class="folder__card folder__card--1"><img src={IMG['crm']} alt=""></span><span class="folder__card folder__card--2"><img src={IMG['arcelor']} alt=""></span><span class="folder__card folder__card--3"><img src={IMG['bibliotheque']} alt=""></span></span>
+      <span class="folder__front"><span class="folder__label">Mes projets</span><img class="folder__star" src="/images/folder-star.svg" alt=""></span>
+    </span></a>
+    <a class:list={['folder', { 'is-open': current === 'expertises' }]} href="/expertises" aria-current={current === 'expertises' ? 'page' : undefined}><span class="folder__project">
+      <span class="folder__back"><i class="folder__tab"></i><i class="folder__body"></i></span>
+      <span class="folder__cards"><span class="folder__card folder__card--1"><img src="/images/poster-design-system.jpg" alt=""></span><span class="folder__card folder__card--2"><img src="/images/poster-ux-research.jpg" alt=""></span><span class="folder__card folder__card--3"><img src="/images/poster-ai-driven.jpg" alt=""></span></span>
+      <span class="folder__front"><span class="folder__label">Expertises</span><img class="folder__star" src="/images/folder-star.svg" alt=""></span>
+    </span></a>
+    <a class:list={['profile', { 'is-current': current === 'apropos' }]} href="/a-propos" data-holo aria-current={current === 'apropos' ? 'page' : undefined}><img src="/images/v2/pp.webp" alt=""><span class="holo-foil"></span><span class="holo-glare"></span><span class="profile__label">À propos</span></a>
+  </div>
+</nav>
+
+<style>
+  .dock{--u:clamp(16px,calc(16px + (100vw - 1440px) * .004),24px);--dock-scale:.75;--lift:0px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:normal;
+    transition:bottom .4s cubic-bezier(.16,1,.3,1)}
+  .dock{position:fixed;left:50%;bottom:clamp(calc(.625 * var(--u)),1.6vh,calc(1.125 * var(--u)));z-index:30;transform:translateX(-50%) scale(var(--dock-scale,1));transform-origin:50% 100%}
+  .dock__bar{position:relative;display:flex;align-items:center;gap:calc(1.9375 * var(--u));padding:calc(1.25 * var(--u)) calc(2 * var(--u));border-radius:calc(2.75 * var(--u));background:rgba(206,206,211,.42);backdrop-filter:blur(calc(3.125 * var(--u)));-webkit-backdrop-filter:blur(calc(3.125 * var(--u)));box-shadow:0 calc(.625 * var(--u)) calc(2.375 * var(--u)) calc(-.875 * var(--u)) rgba(90,67,224,.25)}
+  .dock__bar::before,.dock__bar::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .dock__bar::before{padding:4px;background:linear-gradient(172deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.45) 10%,rgba(255,255,255,.12) 55%,rgba(255,255,255,0) 100%)}
+  .dock__bar::after{padding:calc(1px / .75);background:linear-gradient(172deg,#fff 0%,#fff 10%,rgba(255,255,255,0) 100%)}
+  .folder{appearance:none;border:0;padding:calc(.5 * var(--u));border-radius:calc(.375 * var(--u));background:transparent;cursor:pointer;font:inherit;transition:background-color .3s ease}
+  .folder:hover{background:rgba(199,193,253,.5)}
+  .folder.is-open{background:transparent}
+  .folder__project{position:relative;display:block;width:calc(7.5 * var(--u));height:calc(7.0625 * var(--u));padding-bottom:calc(1.25 * var(--u));border-radius:calc(.875 * var(--u));filter:drop-shadow(0 -2px calc(.3125 * var(--u)) rgba(142,141,143,.04)) drop-shadow(0 2px calc(.3125 * var(--u)) rgba(142,141,143,.07));transition:box-shadow .45s ease,filter .45s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+  .folder:hover .folder__project{transform:translateY(-2px)}
+  .folder.is-open .folder__project{filter:none;box-shadow:0 calc(.625 * var(--u)) calc(1.25 * var(--u)) rgba(150,140,245,.55),0 calc(.625 * var(--u)) calc(2.375 * var(--u)) rgba(99,181,180,.35)}
+  .folder__back{display:flex;flex-direction:column;width:calc(7.5 * var(--u));height:calc(5.125 * var(--u))}
+  .folder__tab{display:block;width:calc(2.5625 * var(--u));height:calc(.5 * var(--u));border-radius:calc(.5 * var(--u)) calc(.5 * var(--u)) 0 0;background:linear-gradient(158deg,#ac99ff 9%,#763ff6 39%)}
+  .folder__body{display:block;width:100%;aspect-ratio:89/54;border-radius:0 calc(.875 * var(--u)) 0 0;background:#763ff6}
+  .folder__cards{position:absolute;top:calc(.5 * var(--u));left:50%;width:calc(6.5625 * var(--u));height:calc(3.625 * var(--u));margin-left:calc(-3.3125 * var(--u))}
+  .folder__card{position:absolute;display:block;width:calc(3.125 * var(--u));height:calc(2.8438 * var(--u));padding:2px;border-radius:calc(.25 * var(--u));background:#fff;box-shadow:0 -2px calc(.625 * var(--u)) rgba(90,67,224,.09),0 2px calc(.625 * var(--u)) rgba(90,67,224,.09);transform-origin:50% 100%;transition:translate .55s cubic-bezier(.34,1.56,.64,1)}
+  .folder__card img{display:block;width:100%;height:100%;border-radius:2px;object-fit:cover;object-position:top}
+  .folder__card--1{left:0;top:0;rotate:-3.09deg}.folder__card--2{left:calc(2.75 * var(--u));top:0;rotate:16.69deg}.folder__card--3{left:calc(1.625 * var(--u));top:calc(.375 * var(--u));rotate:3.42deg}
+  .folder:hover .folder__card--1,.folder.is-open .folder__card--1{translate:calc(-.3125 * var(--u)) calc(-.5 * var(--u))}
+  .folder:hover .folder__card--2,.folder.is-open .folder__card--2{translate:calc(.5625 * var(--u)) calc(-1 * var(--u))}
+  .folder:hover .folder__card--3,.folder.is-open .folder__card--3{translate:-2px calc(-1.0625 * var(--u))}
+  .folder__front{position:absolute;left:0;bottom:0;width:calc(7.5 * var(--u));height:calc(5.3125 * var(--u));overflow:hidden;border-radius:calc(.875 * var(--u));background:linear-gradient(180deg,#d9cff1 0%,#834eff 100%);transition:height .4s cubic-bezier(.16,1,.3,1)}
+  .folder:hover .folder__front,.folder.is-open .folder__front{height:calc(4.9375 * var(--u))}
+  .folder__label{position:absolute;left:50%;top:calc(3.5 * var(--u));transform:translateX(-50%);white-space:nowrap;font-weight:600;font-size:calc(.875 * var(--u));color:#fff;transition:top .4s cubic-bezier(.16,1,.3,1)}
+  .folder:hover .folder__label,.folder.is-open .folder__label{top:calc(3.1875 * var(--u))}
+  .folder__star{position:absolute;left:calc(5.4375 * var(--u));top:calc(1.8125 * var(--u));width:calc(1.5 * var(--u));height:calc(1.6875 * var(--u));opacity:0;transform:scale(.4) rotate(-30deg);transition:opacity .35s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}
+  .folder.is-open .folder__star{opacity:1;transform:none}
+  [data-holo]{--mx:.5;--my:.5}
+  .profile{position:relative;flex-shrink:0;width:calc(7.5 * var(--u));height:calc(7.5 * var(--u));padding:0;border:0;overflow:hidden;border-radius:999px;cursor:pointer;background:linear-gradient(204deg,#f1eefa 11%,#c7c1fd 86%);box-shadow:0 calc(.625 * var(--u)) calc(1.25 * var(--u)) calc(-.9375 * var(--u)) rgba(90,67,224,.25),0 calc(.625 * var(--u)) calc(2.375 * var(--u)) calc(-.625 * var(--u)) rgba(90,67,224,.35);transition:translate .35s cubic-bezier(.34,1.56,.64,1);transform:perspective(calc(30 * var(--u))) rotateX(calc((.5 - var(--my)) * 18deg)) rotateY(calc((var(--mx) - .5) * 18deg))}
+  .profile img{display:block;width:100%;height:100%;object-fit:cover;translate:0 calc(-.4 * var(--u));transition:scale .4s ease}
+  .profile:hover{translate:0 calc(-.25 * var(--u));box-shadow:0 0 0 calc(.25 * var(--u)) rgba(255,255,255,.9),0 calc(.9 * var(--u)) calc(2.4 * var(--u)) calc(-.6 * var(--u)) rgba(131,78,255,.55)}
+  .profile:hover img{scale:1.06}
+  .profile::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(2.4 * var(--u));background:linear-gradient(180deg,rgba(131,78,255,0) 0%,rgba(131,78,255,.75) 55%,#834eff 100%);pointer-events:none}
+  .profile__label{position:absolute;z-index:1;left:50%;bottom:calc(.4 * var(--u));translate:-50% 0;font-weight:600;font-size:calc(.75 * var(--u));color:#fff;white-space:nowrap}
+  .holo-foil,.holo-glare{position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .45s ease}
+  .holo-foil{background:repeating-linear-gradient(115deg,transparent 0 3%,rgba(122,162,255,.85) 5%,rgba(178,128,255,.85) 8%,rgba(110,226,255,.85) 11%,transparent 13% 18%);background-size:280% 280%;background-position:calc(var(--mx) * 100%) calc(var(--my) * 100%);
+    -webkit-mask:linear-gradient(115deg,transparent 25%,#000 45%,#000 58%,transparent 78%) calc(100% - var(--mx) * 100%) 50% / 220% 220% no-repeat;mask:linear-gradient(115deg,transparent 25%,#000 45%,#000 58%,transparent 78%) calc(100% - var(--mx) * 100%) 50% / 220% 220% no-repeat;
+    mix-blend-mode:color-dodge;filter:hue-rotate(calc((var(--mx) - .5) * 34deg)) saturate(.95)}
+  .holo-glare{background:radial-gradient(circle at calc(var(--mx) * 100%) calc(var(--my) * 100%),rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 48%);mix-blend-mode:soft-light}
+  .is-holo .holo-foil{opacity:.6}.is-holo .holo-glare{opacity:.75}
+
+  .dock__bar{width:var(--full-w,auto);height:var(--full-h,auto);justify-content:center;
+    transition:width .65s cubic-bezier(.16,1,.3,1),height .65s cubic-bezier(.16,1,.3,1),padding .65s cubic-bezier(.16,1,.3,1)}
+  .dock__bar > button{flex-shrink:0;transition:opacity .3s ease .18s,scale .6s cubic-bezier(.16,1,.3,1)}
+  .dock__dots{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;gap:calc(.6 * var(--u));opacity:0;pointer-events:none;transition:opacity .2s ease}
+  .dock__dots i{width:calc(.72 * var(--u));height:calc(.72 * var(--u));border-radius:50%;background:rgba(255,255,255,.42)}
+  .dock__dots i:first-child{background:#fff;box-shadow:0 0 calc(.6 * var(--u)) rgba(255,255,255,.8)}
+  .dock.is-mini:not(:hover):not(:focus-within) .dock__bar{width:calc(7 * var(--u));height:calc(2.75 * var(--u));padding:0;cursor:pointer}
+  .dock.is-mini:not(:hover):not(:focus-within) .dock__bar > button{opacity:0;scale:.4;pointer-events:none;transition:opacity .15s ease,scale .5s cubic-bezier(.16,1,.3,1)}
+  .dock.is-mini:not(:hover):not(:focus-within) .dock__dots{opacity:1;transition:opacity .3s ease .25s}
+  .dock.no-anim .dock__bar,.dock.no-anim .dock__bar > button,.dock.no-anim .dock__dots{transition:none !important}
+
+  .dock{bottom:calc(clamp(calc(.625 * var(--u)),1.6vh,calc(1.125 * var(--u))) + var(--lift));z-index:60}
+  .dock a{text-decoration:none}
+  .dock img{max-width:none}
+  .dock__bar > a{flex-shrink:0;transition:opacity .3s ease .18s,scale .6s cubic-bezier(.16,1,.3,1)}
+  .dock.is-mini:not(:hover):not(:focus-within) .dock__bar > a{opacity:0;scale:.4;pointer-events:none;transition:opacity .15s ease,scale .5s cubic-bezier(.16,1,.3,1)}
+  .dock.no-anim .dock__bar > a{transition:none !important}
+  /* Pages claires : des points violets, sinon la pilule se perd sur le blanc */
+  .dock[data-collapse="always"] .dock__bar{background:rgba(214,208,240,.55)}
+  .dock[data-collapse="always"] .dock__dots i{background:rgba(131,78,255,.32)}
+  .dock[data-collapse="always"] .dock__dots i:first-child{background:#834eff;box-shadow:0 0 .5rem rgba(131,78,255,.45)}
+  .folder,.profile{display:block}
+  .folder:focus-visible,.profile:focus-visible{outline:2px solid #834eff;outline-offset:3px}
+  .profile.is-current{box-shadow:0 0 0 calc(.25 * var(--u)) #fff,0 0 0 calc(.45 * var(--u)) rgba(131,78,255,.55)}
+  @media (max-width:640px){.dock{--dock-scale:.6}}
+  @media (prefers-reduced-motion:reduce){.dock,.dock__bar,.dock__bar > a,.dock__dots{transition:none !important}}
+</style>
+
+<script>
+  const dock = document.getElementById('dock')!;
+  const bar = dock.querySelector<HTMLElement>('.dock__bar')!;
+
+  // Mesure la taille ouverte pour animer l'ouverture et la fermeture de la pilule
+  const measure = () => {
+    const mini = dock.classList.contains('is-mini');
+    dock.classList.add('no-anim'); dock.classList.remove('is-mini');
+    bar.style.setProperty('--full-w', 'auto'); bar.style.setProperty('--full-h', 'auto');
+    bar.style.setProperty('--full-w', bar.offsetWidth + 'px'); bar.style.setProperty('--full-h', bar.offsetHeight + 'px');
+    dock.classList.toggle('is-mini', mini); void dock.offsetWidth; dock.classList.remove('no-anim');
+  };
+
+  // Ouvert en haut de page, réduit pendant la lecture ; il monte au-dessus des barres collées en bas (frise du CRM)
+  const avoid = [...document.querySelectorAll<HTMLElement>('[data-dock-avoid]')];
+  const collapse = dock.dataset.collapse;
+  const always = collapse === 'always';
+  let ticking = false, openedAt = -1;
+  const update = () => {
+    ticking = false;
+    // Ouvert d'un toucher sur téléphone : il se referme dès qu'on reprend la lecture
+    if (openedAt >= 0 && Math.abs(scrollY - openedAt) > 80) openedAt = -1;
+    dock.classList.toggle('is-mini', collapse !== 'never' && openedAt < 0 && (always || scrollY > innerHeight * 0.35));
+    let lift = 0;
+    for (const el of avoid) {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.bottom >= innerHeight - 2 && r.top < innerHeight) lift = Math.max(lift, innerHeight - r.top);
+    }
+    dock.style.setProperty('--lift', lift + 'px');
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  bar.addEventListener('click', (e) => {
+    if (!dock.classList.contains('is-mini') || (e.target as HTMLElement).closest('a')) return;
+    openedAt = scrollY; update();
+  });
+
+  measure(); update();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { measure(); update(); });
+  document.fonts?.ready.then(measure);
+
+  // Reflet holographique de l'avatar, qui suit la souris
+  document.querySelectorAll<HTMLElement>('.dock [data-holo]').forEach((el) => {
+    const t = { x: .5, y: .5 }, c = { x: .5, y: .5 }; let raf = 0;
+    const tick = () => {
+      c.x += (t.x - c.x) * .14; c.y += (t.y - c.y) * .14;
+      el.style.setProperty('--mx', c.x.toFixed(3)); el.style.setProperty('--my', c.y.toFixed(3));
+      raf = (Math.abs(t.x - c.x) < .002 && Math.abs(t.y - c.y) < .002) ? 0 : requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    el.addEventListener('pointerenter', () => el.classList.add('is-holo'));
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); t.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); t.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); kick(); });
+    el.addEventListener('pointerleave', () => { el.classList.remove('is-holo'); t.x = .5; t.y = .5; kick(); });
+  });
+</script>

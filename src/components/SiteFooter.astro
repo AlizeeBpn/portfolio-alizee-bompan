@@ -1,0 +1,44 @@
+---
+/**
+ * SiteFooter — pied de page très discret, présent sur toutes les pages :
+ * le plan du site, les mentions légales et le copyright. Il laisse de la place en bas pour le dock.
+ */
+const year = new Date().getFullYear();
+---
+
+<footer class="site-foot">
+  <nav aria-label="Plan du site">
+    <a href="/">Accueil</a>
+    <a href="/#projets">Projets</a>
+    <a href="/expertises">Expertises</a>
+    <a href="/a-propos">À propos</a>
+    <a href="/mentions-legales">Mentions légales</a>
+  </nav>
+  <p>© {year} Alizée Bompan</p>
+</footer>
+
+<style>
+  .site-foot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 1.6rem;
+    width: min(100% - 3rem, 60rem);
+    margin: 0 auto;
+    padding: 1.1rem 0 var(--foot-pad, 10.5rem);
+    border-top: 1px solid rgba(61, 39, 133, 0.1);
+    font: 500 12px/1.5 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: #8a83a3;
+  }
+  .site-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; }
+  .site-foot a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+  .site-foot a:hover { color: #3d2785; }
+  .site-foot a:focus-visible { outline: 2px solid #834eff; outline-offset: 2px; border-radius: 2px; }
+  .site-foot p { margin: 0; }
+  @media (max-width: 640px) {
+    .site-foot { flex-direction: column; gap: 0.5rem; padding-bottom: var(--foot-pad-sm, 7.5rem); }
+  }
+</style>

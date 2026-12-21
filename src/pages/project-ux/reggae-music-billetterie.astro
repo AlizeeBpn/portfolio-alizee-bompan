@@ -1,29 +1,33 @@
 ---
+import ProjectSummary from '../../components/ProjectSummary.astro';
+import sumNext from '../../assets/home/crm.webp';
+import sumReggae from '../../assets/home/reggae.webp';
+import sumGReg2 from '../../assets/home/g-reg-2.webp';
+import sumGReg3 from '../../assets/home/g-reg-3.webp';
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import ProjectNavCards from '../../components/ProjectNavCards.astro';
 ---
 
 <CaseStudyLayout title="Billetterie en ligne Reggae — Alizée Bompan">
   <main class="w-full">
-    <div class="flex flex-col gap-10 w-full max-w-[900px] mx-auto pt-8 pb-16 px-6 md:px-12">
-      <span class="text-brand-light tracking-[.12em] uppercase text-xs font-medium">Google UX Design</span>
-      <h1 class="font-['Pphatton',Georgia,sans-serif] [overflow-wrap:anywhere] max-lg:text-[3rem] max-md:text-[2.4rem] max-sm:text-[1.9rem] text-[4rem] font-extrabold leading-[1] text-text-heading">Billetterie en ligne Reggae</h1>
-      <p class="font-['Plus_Jakarta_Sans',sans-serif] text-text-muted max-lg:text-[1.2rem] max-md:text-[1.1rem] max-sm:text-[1rem] text-[1.4rem] leading-[1.6]">
-        Conception d'une plateforme de billetterie en ligne dédiée à la culture reggae — identité visuelle chaleureuse, expérience d'achat fluide et immersive. Décliné sur trois devices (desktop, mobile, tablette).
-      </p>
-      <hr class="border-[#00000012] w-full" />
-      <div class="flex flex-wrap gap-12 gap-y-6">
-        <div class="flex flex-col gap-1">
-          <span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">2023</span>
-        </div>
-        <div class="flex flex-col gap-1">
-          <span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">Figma</span>
-        </div>
-        <div class="flex flex-col gap-1">
-          <span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">reggae-music-billetterie</span>
-        </div>
-      </div>
-    </div>
+    <ProjectSummary
+      eyebrow="Certificat Google UX Design"
+      title="Billetterie en ligne Reggae"
+      intro="Une billetterie pour les concerts et festivals de reggae : une identité chaleureuse et un achat fluide, sur ordinateur, tablette et mobile."
+      year="2023"
+      type="Site responsive"
+      tools="Figma"
+      color="#2e8b1e"
+      challenge="Elsa, fan de reggae, va à beaucoup de concerts. Elle veut réserver ses places simplement, sans recréer un compte pour chaque événement."
+      solution="Un parcours d'achat court, du choix du concert jusqu'au placement dans la salle, pensé pour l'ordinateur, le mobile et la tablette."
+      stats={[
+        { v: "3", l: "formats conçus, ordinateur, mobile et tablette" },
+        { v: "8", l: "idées d'écran en 8 minutes avec la méthode Crazy Eights" },
+        { v: "2", l: "niveaux de prototype, basse puis haute fidélité" },
+      ]}
+      next={{ href: '/project-ux/initiative-crm', title: "Initiative CRM", image: sumNext }}
+      images={[sumReggae, sumGReg2, sumGReg3]}
+    />
 
 <div class="w-full max-w-[1100px] mx-auto flex flex-col">
       <img src="/images/reggae-music/OLEVNP1 1.png" alt="Billetterie Reggae — Screen 3" class="w-full block" loading="lazy" />

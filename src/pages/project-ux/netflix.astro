@@ -1,4 +1,9 @@
 ---
+import ProjectSummary from '../../components/ProjectSummary.astro';
+import sumNext from '../../assets/home/reggae.webp';
+import sumNetflix from '../../assets/home/netflix.webp';
+import sumGNfx2 from '../../assets/home/g-nfx-2.webp';
+import sumGNfx3 from '../../assets/home/g-nfx-3.webp';
 import img001 from '../../assets/netflix/behance-680e7adfc558d_pages-to-jpg-0001.jpg';
 import img002 from '../../assets/netflix/behance-680e7adfc558d_pages-to-jpg-0002.jpg';
 import img003 from '../../assets/netflix/behance-680e7adfc558d_pages-to-jpg-0003.jpg';
@@ -62,25 +67,25 @@ import ProjectNavCards from '../../components/ProjectNavCards.astro';
 
 <CaseStudyLayout title="Netflix — Safe N Chill — Alizée Bompan">
   <main class="w-full">
-    <div class="flex flex-col gap-10 w-full max-w-[900px] mx-auto pt-8 pb-16 px-6 md:px-12">
-      <span class="text-brand-light tracking-[.12em] uppercase text-xs font-medium">UX Research & Design</span>
-      <h1 class="font-['Pphatton',Georgia,sans-serif] [overflow-wrap:anywhere] max-lg:text-[3rem] max-md:text-[2.4rem] max-sm:text-[1.9rem] text-[4rem] font-extrabold leading-[1] text-text-heading">Netflix</h1>
-      <p class="font-['Plus_Jakarta_Sans',sans-serif] text-text-muted max-lg:text-[1.2rem] max-md:text-[1.1rem] max-sm:text-[1rem] text-[1.4rem] leading-[1.6]">
-        Safe N Chill, un dispositif UX permettant de filtrer l'exposition à la violence cinématographique, couplé à Chill N learn, un système d'apprentissage autonome pour approfondir ses connaissances.
-      </p>
-      <hr class="border-[#00000012]" />
-      <div class="flex flex-wrap gap-12 gap-y-6">
-        <div class="flex flex-col gap-1">
-          <span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">2024</span>
-        </div>
-        <div class="flex flex-col gap-1">
-          <span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">Figma, UX Research</span>
-        </div>
-        <div class="flex flex-col gap-1">
-          <span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">netflix-safe-n-chill</span>
-        </div>
-      </div>
-    </div>
+    <ProjectSummary
+      eyebrow="UX Research et Design · En binôme"
+      title="Netflix Safe N Chill"
+      intro="Safe N Chill filtre l'exposition à la violence au cinéma ; Chill N Learn permet d'apprendre en regardant. Deux fonctionnalités imaginées en une semaine de design sprint."
+      year="2024"
+      type="Design sprint"
+      tools="Figma, UX Research"
+      color="#e50914"
+      challenge="Le brief nous a amenés à réfléchir à la violence sur Netflix et au manque de contenus pour apprendre. Les personnes interrogées tombent sur des scènes violentes sans pouvoir les anticiper, et regardent peu de contenus culturels."
+      solutionLabel="Notre réponse"
+      solution="Safe N Chill note la violence de chaque contenu de 1 à 5, puis floute l'image et couvre le son des passages sensibles. Chill N Learn ajoute des repères historiques pendant le film."
+      stats={[
+        { v: "5 jours", l: "de l'audit aux maquettes" },
+        { v: "4", l: "utilisateurs interrogés en focus group et en entretien" },
+        { v: "4", l: "services comparés, dont Prime Video et YouTube" },
+      ]}
+      next={{ href: '/project-ux/reggae-music-billetterie', title: "Billetterie en ligne Reggae", image: sumNext }}
+      images={[sumNetflix, sumGNfx2, sumGNfx3]}
+    />
 
 <div class="w-full max-w-[1100px] mx-auto flex flex-col">
       {images.map((img) => (

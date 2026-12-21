@@ -1,4 +1,9 @@
 ---
+import ProjectSummary from '../../components/ProjectSummary.astro';
+import sumNext from '../../assets/home/netflix.webp';
+import sumBibliotheque from '../../assets/home/bibliotheque.webp';
+import sumGBib2 from '../../assets/home/g-bib-2.webp';
+import sumGBib3 from '../../assets/home/g-bib-3.webp';
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import { videoUrl } from '../../lib/video';
 import TableOfContents from '../../components/TableOfContents.tsx';
@@ -12,19 +17,24 @@ import ProjectNavCards from '../../components/ProjectNavCards.astro';
 
   <!-- ==================== PROJECT HEADER ==================== -->
   <main id="section-hero" class="w-full">
-    <div class="flex flex-col gap-10 w-full max-w-[900px] mx-auto pt-8 pb-16 px-6 md:px-12 max-sm:text-center max-sm:items-center">
-      <span class="text-[#357E7D] tracking-[.12em] uppercase text-xs font-medium max-sm:text-[.7rem]">Projet de Fin d'Études · Manager de Projets Digitaux UX/UI · 2026</span>
-      <h1 class="font-['Lora',serif] [overflow-wrap:anywhere] max-lg:text-[3rem] max-md:text-[2.4rem] max-sm:text-[1.9rem] text-[4rem] font-extrabold leading-[1] text-[#204140]">Bibliothèques de Bordeaux</h1>
-      <p class="font-['Plus_Jakarta_Sans',sans-serif] text-[#656366] text-[1.4rem] leading-[1.6] max-sm:text-[1rem]">
-        Faciliter le quotidien des abonnés avec un compagnon de service mobile : une interface pour explorer le catalogue, réserver un titre et suivre ses listes de lecture.
-      </p>
-      <hr class="border-[#00000012] w-full" />
-      <div class="flex flex-wrap gap-12 gap-y-6">
-        <div class="flex flex-col gap-1"><span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">2026</span></div>
-        <div class="flex flex-col gap-1"><span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">Figma, React, PWA, Design System</span></div>
-        <div class="flex flex-col gap-1"><span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">bibliotheque-bordeaux</span></div>
-      </div>
-    </div>
+    <ProjectSummary
+      eyebrow="Projet de fin d'études · Master UX UI"
+      title="Bibliothèques de Bordeaux"
+      intro="Faciliter le quotidien des abonnés avec un compagnon de service mobile : explorer le catalogue, réserver un titre et suivre ses listes de lecture."
+      year="2026"
+      type="Service public, application web (PWA)"
+      tools="Figma, React, PWA, Design System"
+      color="#357E7D"
+      challenge="Comment simplifier l'exploration d'un catalogue numérique massif en proposant une expérience mobile fluide, pour stimuler la découverte de titres et relancer la dynamique d'emprunt ?"
+      solution="Une application pensée pour l'usage quotidien des inscrits, qui permet de réserver, de trouver les informations d'un livre en rayon ou de suivre ses emprunts. Pour favoriser la sérendipité, j'ai proposé des catégories et un catalogue avec des suggestions personnalisées, à la manière d'un site e-commerce."
+      stats={[
+        { v: "5", l: "utilisateurs testés sur 6 scénarios, dont la découverte de livres" },
+        { v: "6", l: "fonctionnalités clés, de la recherche par scan ISBN à l'espace personnel" },
+        { v: "RGAA", l: "accessibilité et lecteurs d'écran pris en compte dès la conception" },
+      ]}
+      next={{ href: '/project-ux/netflix', title: "Netflix Safe N Chill", image: sumNext }}
+      images={[sumBibliotheque, sumGBib2, sumGBib3]}
+    />
   </main>
 
   <!-- ==================== HERO / COVER ==================== -->

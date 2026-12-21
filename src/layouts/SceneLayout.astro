@@ -1,0 +1,43 @@
+---
+/**
+ * SceneLayout — pour les pages de l'univers « scène » (accueil, À propos, Expertises).
+ * Ces pages ont leur propre CSS complet : on ne charge PAS global.css (Tailwind),
+ * dont la remise à zéro (img max-width:100 %, interlignes…) décadrait la scène.
+ */
+import '../styles/buttons.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  bodyClass?: string;
+  /** Attributs data-* posés sur <body> (réglages de la scène, par exemple). */
+  bodyAttrs?: Record<string, string>;
+}
+
+const { title, description, bodyClass, bodyAttrs = {} } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png" />
+  <link rel="apple-touch-icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+  <link rel="preload" href="/fonts/PPHatton-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/plusjakartasans.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body class={bodyClass} {...bodyAttrs}>
+  <slot />
+</body>
+</html>
+
+<style is:global>
+  @font-face { font-family: Pphatton; src: url('/fonts/PPHatton-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: Pphatton; src: url('/fonts/PPHatton-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Plus Jakarta Sans'; src: url('/fonts/plusjakartasans.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: Caveat; src: url('/fonts/caveat.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+</style>

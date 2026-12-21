@@ -16,6 +16,9 @@ export default defineConfig({
   // référencent la police par son nom littéral (font-['Pphatton',...]), incompatible
   // avec l'API `fonts` native d'Astro qui génère un nom de famille hashé unique.
 
+  // La barre d'outils de développement d'Astro se plaçait sous le dock, en bas de l'écran
+  devToolbar: { enabled: false },
+
   vite: {
     plugins: [tailwindcss()],
   },

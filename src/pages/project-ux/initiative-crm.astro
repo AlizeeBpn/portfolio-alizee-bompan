@@ -1,4 +1,9 @@
 ---
+import ProjectSummary from '../../components/ProjectSummary.astro';
+import sumNext from '../../assets/home/arcelor.webp';
+import sumCrm from '../../assets/home/crm.webp';
+import sumGCrm1 from '../../assets/home/g-crm-1.webp';
+import sumGCrm2 from '../../assets/home/g-crm-2.webp';
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 import ProjectNavCards from '../../components/ProjectNavCards.astro';
 import TrackingDashboardCase from '../../components/TrackingDashboardCase.astro';
@@ -34,23 +39,42 @@ const projectsWithImages = [
 <CaseStudyLayout title="Initiative CRM — Alizée Bompan" bodyClass="w-full bg-[#F8FAFA]">
 
   <main class="w-full">
-    <div class="flex flex-col gap-6 w-full max-w-[900px] mx-auto pt-4 pb-8 px-6 md:px-12">
-      <span class="text-brand-light tracking-[.12em] uppercase text-xs font-medium">UX UI Designer — Alternance 2 ans</span>
-      <h1 class="font-['Pphatton',Georgia,sans-serif] max-lg:text-[2.5rem] max-md:text-[2rem] max-sm:text-[1.6rem] text-[3.5rem] font-extrabold leading-[1] text-text-heading">Initiative CRM</h1>
-      <p class="font-['Plus_Jakarta_Sans',sans-serif] text-text-muted max-lg:text-[1.05rem] max-md:text-[1rem] max-sm:text-[.9rem] text-[1.2rem] leading-[1.5]">
-        Conception UX/UI de nouvelles fonctionnalités en cycle Shape Up pour un CRM B2B et évolution continue du Design System.
-      </p>
-      <hr class="border-[#00000012] w-full" />
-      <div class="flex flex-wrap gap-8 gap-y-4">
-        <div class="flex flex-col gap-1"><span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">2025 — En cours</span></div>
-        <div class="flex flex-col gap-1"><span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">Figma, Shape Up, Design System</span></div>
-        <div class="flex flex-col gap-1"><span class="text-[#bbb] tracking-[.1em] uppercase text-[.7rem]">initiative-crm</span></div>
-      </div>
-    </div>
+    <ProjectSummary
+      eyebrow="UX UI Designer · Alternance 2 ans"
+      title="Initiative CRM"
+      intro="Conception UX UI des nouvelles fonctionnalités d'un CRM destiné aux commerciaux, utilisé chaque mois par plus de 900 utilisateurs actifs, et évolution continue du Design System."
+      year="2024 – 2026"
+      type="SaaS B2B"
+      tools="Figma, Shape Up, Design System"
+      color="#0090FF"
+      challenge="Une plateforme dense, avec des parcours complexes et une partie de l'interface héritée d'anciennes versions."
+      solution="J'ai notamment travaillé sur la recherche, les comptes rendus de réunion par IA, l'activation de la double authentification, les tableaux de bord et l'édition de devis. En parallèle, j'ai mené le passage de l'ancien Design System au nouveau, avec sa remise au propre et sa documentation."
+      stats={[
+        { v: "90 %", l: "de rétention à 7 jours sur la nouvelle recherche" },
+        { v: "71 %", l: "des utilisateurs actifs ont activé la double authentification" },
+        { v: "7", l: "fonctionnalités sur lesquelles j'ai travaillé" },
+      ]}
+      statsNote="chiffres de septembre 2026"
+      next={{ href: '/project-ux/arcelormittal-calculateur-carbone', title: "Calculateur carbone ArcelorMittal", image: sumNext }}
+      images={[sumCrm, sumGCrm1, sumGCrm2]}
+      readLabel="Voir les projets de l'année"
+      partTitle="Résumé des projets de l'année"
+      partSub="UX UI Designer en alternance · Initiative CRM"
+      partMeta="7 fonctionnalités, de la recherche au Design System · utilisez les flèches ou la frise pour passer d'un projet à l'autre"
+    />
   </main>
 
   <!-- PROJECT STAGE -->
   <div class="project-stage relative w-full max-w-5xl mx-auto mt-8 lg:mt-12 px-4 max-md:mt-4 max-md:flex max-md:flex-col max-md:gap-4">
+    <!-- Flèches (ordinateur) : montrent qu'on peut passer d'un projet à l'autre -->
+    <div class="stage-arrows">
+      <button type="button" id="stage-prev-btn" class="stage-arrow stage-arrow--prev" aria-label="Projet précédent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" id="stage-next-btn" class="stage-arrow stage-arrow--next" aria-label="Projet suivant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
     <!-- Stage Frame (image) -->
     <div id="stage-frame" style="border-color:#C2E5FF;box-shadow:4px 4px 0px 0px rgba(0,144,255,1),0px 12px 32px 0px rgba(142,200,246,0.12),inset 0px -6px 0px 0px rgba(0,0,51,0.06);" class="bg-blue-50 border rounded-3xl p-4 md:p-6 lg:p-8 relative overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.33,1,0.68,1)] cursor-pointer max-md:!p-2 max-md:cursor-default">
       <div id="project-img-wrapper" class="rounded-2xl overflow-hidden border border-[#C2E5FF]">
@@ -80,6 +104,39 @@ const projectsWithImages = [
     </div>
 
   </div>
+
+  <style>
+    .stage-arrows { display: none; }
+    @media (min-width: 768px) {
+      /* Écran moyen : les flèches au-dessus de l'image, à droite, sans rien recouvrir */
+      .stage-arrows { display: flex; justify-content: flex-end; gap: 0.75rem; margin: 0 0.25rem 1.25rem 0; }
+      .stage-arrow {
+        position: relative; z-index: 25;
+        display: flex; align-items: center; justify-content: center;
+        width: 3.25rem; height: 3.25rem; padding: 0;
+        border: 1px solid #C2E5FF; border-radius: 999px;
+        background: #fff; color: var(--arrow, #0090FF); cursor: pointer;
+        box-shadow: 3px 3px 0 0 var(--arrow, #0090FF), 0 12px 32px 0 rgba(142, 200, 246, 0.25);
+        transition: translate 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      }
+      .stage-arrow svg { width: 1.35rem; height: 1.35rem; }
+      .stage-arrow:hover { background: #f0f8ff; }
+      .stage-arrow--prev:hover { translate: -3px 0; }
+      .stage-arrow--next:hover { translate: 3px 0; }
+      .stage-arrow:active { box-shadow: 1px 1px 0 0 var(--arrow, #0090FF), 0 8px 20px 0 rgba(142, 200, 246, 0.2); }
+      .stage-arrow:focus-visible { outline: 3px solid var(--arrow, #0090FF); outline-offset: 3px; }
+    }
+    @media (min-width: 1180px) {
+      /* Grand écran : de part et d'autre, bien à l'écart de l'image et de la carte */
+      .stage-arrows { display: contents; }
+      .stage-arrow { position: absolute; top: 45%; translate: 0 -50%; }
+      .stage-arrow--prev { left: -7rem; }
+      .stage-arrow--next { right: -7rem; }
+      .stage-arrow--prev:hover { translate: -3px -50%; }
+      .stage-arrow--next:hover { translate: 3px -50%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .stage-arrow { transition: none; } }
+  </style>
 
   <!-- TIMELINE NAVIGATION -->
   <style>
@@ -116,8 +173,8 @@ const projectsWithImages = [
       }
     }
   </style>
-  <!-- Desktop: Timeline with dashed line -->
-  <div class="hidden md:block sticky bottom-0 w-full bg-white/80 backdrop-blur-md border-t border-gray-100 py-4 z-40 mt-8 lg:mt-12 overflow-x-auto">
+  <!-- Desktop: Timeline with dashed line (dans le flux, sous l'image : plus collée en bas de l'écran) -->
+  <div class="hidden md:block relative w-full py-4 mt-8 lg:mt-12 overflow-x-auto">
     <div class="w-full">
       <div id="timeline-row" class="relative flex flex-nowrap items-end justify-center w-full gap-[50px] min-w-max px-4" style="padding-top:6px;padding-bottom:6px">
         {projectsWithImages.map((p, i) => (
@@ -137,7 +194,7 @@ const projectsWithImages = [
   </div>
 
   <!-- Mobile: Prev/Next buttons -->
-  <div class="md:hidden sticky bottom-0 w-full bg-[#F8FAFA] border-t border-gray-100 py-3 z-40 mt-4">
+  <div data-dock-avoid class="md:hidden sticky bottom-0 w-full bg-[#F8FAFA] border-t border-gray-100 py-3 z-40 mt-4">
     <div id="mobile-nav" class="flex items-center justify-between w-full px-4 gap-3">
       <button id="mobile-prev-btn" class="flex items-center justify-center gap-2 flex-1 py-3 px-4 rounded-xl border border-[#0090FF] bg-white text-[#0090FF] font-semibold text-sm active:scale-[0.97] transition-transform">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -336,6 +393,8 @@ const projectsWithImages = [
             t.appendChild(tag);
           });
         }
+        var stageEl = document.querySelector('.project-stage');
+        if(stageEl) stageEl.style.setProperty('--arrow', p.color);
         var sf = document.querySelector('#stage-frame');
         if(sf) sf.style.boxShadow = '4px 4px 0px 0px '+p.color+',0px 12px 32px 0px '+(p.color+'1F')+',inset 0px -6px 0px 0px rgba(0,0,51,0.06)';
         card.style.boxShadow = '4px 4px 0px 0px '+p.color+',0px 12px 32px 0px '+(p.color+'1F');
@@ -441,6 +500,11 @@ const projectsWithImages = [
     });
 
     // ── Mobile Prev/Next buttons ──
+    var stagePrevBtn = document.getElementById('stage-prev-btn');
+    var stageNextBtn = document.getElementById('stage-next-btn');
+    if (stagePrevBtn) stagePrevBtn.addEventListener('click', function(){ switchProject(currentIndex - 1 < 0 ? totalProjects - 1 : currentIndex - 1); });
+    if (stageNextBtn) stageNextBtn.addEventListener('click', function(){ switchProject(currentIndex + 1 >= totalProjects ? 0 : currentIndex + 1); });
+
     var mobilePrevBtn = document.getElementById('mobile-prev-btn');
     var mobileNextBtn = document.getElementById('mobile-next-btn');
     var mobileIndicator = document.getElementById('mobile-step-indicator');

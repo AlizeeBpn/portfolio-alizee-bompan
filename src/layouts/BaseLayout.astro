@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/buttons.css';
 
 interface Props {
   title: string;
@@ -7,9 +8,11 @@ interface Props {
   bodyClass?: string;
   /** Page confidentielle : exclue des moteurs de recherche (meta robots). */
   noindex?: boolean;
+  /** Attributs data-* posés sur <body> (réglages de la scène de l'accueil, par exemple). */
+  bodyAttrs?: Record<string, string>;
 }
 
-const { title, description, bodyClass = "w-full bg-[#f9f9ff]", noindex = false } = Astro.props;
+const { title, description, bodyClass = "w-full bg-[#f9f9ff]", noindex = false, bodyAttrs = {} } = Astro.props;
 ---
 
 <!doctype html>
@@ -25,7 +28,7 @@ const { title, description, bodyClass = "w-full bg-[#f9f9ff]", noindex = false }
   <link rel="apple-touch-icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
   <!-- Polices Google auto-hébergées via @font-face (voir src/styles/global.css) -->
 </head>
-<body class={bodyClass}>
+<body class={bodyClass} {...bodyAttrs}>
   <slot />
 </body>
 </html>

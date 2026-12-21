@@ -1,0 +1,90 @@
+---
+/**
+ * Mentions légales : édition, hébergeur, droits sur les contenus, données personnelles et cookies.
+ * Le site n'utilise ni cookie ni outil de mesure d'audience ; seul le formulaire de contact collecte des données.
+ */
+import CaseStudyLayout from '../layouts/CaseStudyLayout.astro';
+
+const updated = '21 décembre 2026';
+---
+
+<CaseStudyLayout
+  title="Mentions légales : Alizée Bompan, Product Designer UX UI"
+  description="Mentions légales et politique de confidentialité du portfolio d'Alizée Bompan."
+  dockCurrent={null}
+>
+  <main class="legal">
+    <a class="btn btn--glass legal__back" href="/"><img src="/images/v2/social-back.svg" alt="" width="24" height="22" data-back />Accueil</a>
+    <h1>Mentions légales</h1>
+    <p class="legal__date">Mises à jour le {updated}</p>
+
+    <section>
+      <h2>Édition</h2>
+      <p>Ce site est le portfolio personnel d’Alizée Bompan, Product Designer UX UI, qui l’édite et en publie le contenu.</p>
+      <p>Contact : <a href="mailto:a.bpn148@gmail.com">a.bpn148@gmail.com</a>, ou le formulaire <a href="mailto:a.bpn148@gmail.com" data-contact-trigger>M’écrire</a>.</p>
+    </section>
+
+    <section>
+      <h2>Hébergement</h2>
+      <p>Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (<a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a>).</p>
+      <p>Les vidéos sont diffusées par Cloudinary (<a href="https://cloudinary.com" target="_blank" rel="noopener">cloudinary.com</a>).</p>
+    </section>
+
+    <section>
+      <h2>Conception</h2>
+      <p>Design et développement : Alizée Bompan. Polices : PP Hatton (Pangram Pangram), Plus Jakarta Sans et Caveat.</p>
+    </section>
+
+    <section>
+      <h2>Droits sur les contenus</h2>
+      <p>Les textes et les créations personnelles de ce site sont d’Alizée Bompan. Merci de ne pas les reproduire sans son accord.</p>
+      <p>Les interfaces conçues en entreprise ou pour des clients, ainsi que les marques, logos et images de tiers, appartiennent à leurs propriétaires respectifs. Ils sont montrés uniquement pour présenter le travail réalisé. Les projets étudiants ne sont pas liés aux marques qu’ils évoquent.</p>
+    </section>
+
+    <section>
+      <h2>Données personnelles</h2>
+      <p>Le seul endroit où le site collecte des données est le formulaire de contact : votre nom, votre adresse e-mail et votre message. Ils servent uniquement à vous répondre, ne sont ni vendus ni partagés, et sont supprimés au plus tard un an après notre dernier échange.</p>
+      <p>Le message est transmis par le service Web3Forms (<a href="https://web3forms.com" target="_blank" rel="noopener">web3forms.com</a>) jusqu’à ma boîte e-mail.</p>
+      <p>Conformément au RGPD, vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à <a href="mailto:a.bpn148@gmail.com">a.bpn148@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+    </section>
+
+    <section>
+      <h2>Cookies</h2>
+      <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. L’hébergeur peut conserver des journaux techniques (comme l’adresse IP) pour assurer la sécurité du service.</p>
+    </section>
+  </main>
+</CaseStudyLayout>
+
+<style>
+  .legal {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 8rem 1.5rem 2rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #4b4466;
+  }
+  .legal h1 {
+    margin: 2rem 0 0;
+    font-family: Pphatton, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    line-height: 1.05;
+    color: #2a1d66;
+  }
+  .legal__date { margin: 0.6rem 0 0; font-size: 0.85rem; color: #8a82ad; }
+  .legal section { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid rgba(131, 78, 255, 0.14); }
+  .legal h2 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a82ad;
+  }
+  .legal p { margin: 0.7rem 0 0; font-size: 1rem; line-height: 1.7; }
+  .legal p a { color: #5a33d6; text-decoration: underline; text-underline-offset: 2px; }
+  .legal p a:hover { color: #2a1d66; }
+  @media (max-width: 640px) {
+    .legal { padding-top: 6rem; }
+  }
+</style>

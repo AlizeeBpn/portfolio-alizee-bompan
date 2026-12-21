@@ -28,3 +28,5 @@ videos-backup/
 
 # videos locales : hebergees sur Cloudinary (scripts/upload-videos.mjs)
 public/videos/
+
+.superpowers/

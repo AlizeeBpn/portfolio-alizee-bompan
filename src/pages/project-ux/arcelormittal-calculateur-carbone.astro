@@ -1,4 +1,9 @@
 ---
+import ProjectSummary from '../../components/ProjectSummary.astro';
+import sumNext from '../../assets/home/bibliotheque.webp';
+import sumArcelor from '../../assets/home/arcelor.webp';
+import sumGAm2 from '../../assets/home/g-am-2.webp';
+import sumGAm3 from '../../assets/home/g-am-3.webp';
 /**
  * Étude de cas ArcelorMittal (Figma « case study - Arcelor Mittal », node 2:179).
  * Projet client confidentiel : la page n'est pas indexée (meta robots + en-tête
@@ -60,21 +65,25 @@ const steps = [
   noindex
 >
   <!-- ==================== EN-TÊTE (Figma 2:180) ==================== -->
-  <main class="w-full px-6 md:px-12 py-12">
-    <div class="flex flex-col items-center gap-4">
-      <span class="text-[#ff3700] uppercase text-[1rem] md:text-[1.125rem] text-center">UX UI Designer · Projet client (1 mois)</span>
-      <div class="flex flex-col gap-3 w-full max-w-[1040px]">
-        <h1 class="m-0 font-semibold text-[1.6rem] md:text-[1.875rem] leading-[1.2] text-[#333]">
-          Calculateur carbone acier, ArcelorMittal Building Solutions
-        </h1>
-        <p class="m-0 text-[1.05rem] md:text-[1.25rem] leading-[1.25] text-[#414141]">
-          Design UX/UI d'un calculateur d'économie carbone acier pour ArcelorMittal Building Solutions. De l'atelier client au handoff technique, je refonds le parcours utilisateur, la page de résultat et le PDF de génération de leads.
-        </p>
-        <p class="m-0 flex flex-wrap gap-x-3 gap-y-1 font-['Inter',sans-serif] text-[.875rem] text-[#414141] uppercase">
-          <span>2026</span><span aria-hidden="true">·</span><span>Figma, atelier client, génération de leads</span><span aria-hidden="true">·</span><span>arcelormittal-building-solutions</span>
-        </p>
-      </div>
-    </div>
+  <main class="w-full">
+    <ProjectSummary
+      eyebrow="UX UI Designer · Projet client, 1 mois"
+      title="Calculateur carbone ArcelorMittal"
+      intro="Un calculateur d'économie carbone pour ArcelorMittal Building Solutions. De l'atelier client au handoff technique : le parcours utilisateur, la page de résultat et le PDF de génération de leads."
+      year="2026"
+      type="Projet client"
+      tools="Figma, atelier client, génération de leads"
+      color="#ff3700"
+      challenge="Remplacer un fichier Excel interne par un outil en ligne. Le client arrivait avec un prototype réalisé avec l'IA sur Lovable, un parcours fragmenté en six étapes et une page de résultat sans hiérarchie visuelle. Le PDF restait à définir."
+      solution="Pour limiter le risque d'abandon, j'ai regroupé les sous-étapes en deux grandes étapes logiques. J'ai ensuite hiérarchisé visuellement la page de résultat. J'ai aussi conçu un PDF offert en échange du formulaire de contact. Pendant l'atelier client, nous avons imaginé de flouter certains chiffres sur la page pour donner envie de le télécharger."
+      stats={[
+        { v: "6 à 2", l: "étapes dans le parcours du calculateur" },
+        { v: "1 mois", l: "de design, de l'atelier client au handoff" },
+        { v: "6", l: "personnes dans le projet, côté Initiative et côté client" },
+      ]}
+      next={{ href: '/project-ux/application-bibliotheque-de-bordeaux', title: "Bibliothèques de Bordeaux", image: sumNext }}
+      images={[sumArcelor, sumGAm2, sumGAm3]}
+    />
   </main>
 
   <!-- ==================== VISUEL D'EN-TÊTE : 2 écrans desktop + mobile (Figma 2:186) ==================== -->
