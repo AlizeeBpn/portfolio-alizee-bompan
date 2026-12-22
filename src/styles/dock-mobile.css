@@ -10,6 +10,13 @@
  */
 @media (max-width: 640px) {
   html body .dock { --dock-scale: 0.75 !important; }
+  /* pas d'animation de largeur entre réduit et ouvert : elle faisait glisser la pilule vers la droite
+     avant de la recentrer. L'ouverture se fait par une simple montée en fondu. */
+  html body .dock,
+  html body .dock .dock__bar,
+  html body .dock .dock__bar > a,
+  html body .dock .dock__bar > button,
+  html body .dock .dock__dots { transition: none !important; }
 
   html body .dock:not(.is-mini),
   html body .dock.is-mini:hover,
@@ -29,6 +36,7 @@
     height: auto !important;
     padding: 0.55rem 0.4rem calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
     border-radius: 1.5rem 1.5rem 0 0 !important;
+    animation: dock-m-open 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
   html body .dock:not(.is-mini) .dock__bar > a,
   html body .dock:not(.is-mini) .dock__bar > button,
@@ -38,4 +46,8 @@
   html body .dock.is-mini:focus-within .dock__bar > button {
     zoom: 0.78;
   }
+  @keyframes dock-m-open { from { opacity: 0; translate: 0 35%; } }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  html body .dock .dock__bar { animation: none !important; }
 }

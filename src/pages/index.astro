@@ -288,6 +288,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     <button class="profile" type="button" data-holo><img src="/images/v2/pp.webp" alt=""><span class="holo-foil"></span><span class="holo-glare"></span><span class="profile__label">À propos</span></button>
   </div>
 </nav>
+<script is:inline>if (innerWidth <= 640 && scrollY < innerHeight * .25) document.getElementById('dock').classList.add('is-mini');</script>
 
 
 <ContactDialog />
@@ -562,6 +563,10 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     .branch{width:52vw}
     .wing{height:70vh;top:calc(80vh - 70vh * .56)}
   }
+  /* ─── Petites tablettes : le chat, trop petit sur le côté, passe en bas de page comme sur téléphone ─── */
+  @media (min-width:641px) and (max-width:900px){
+    .cat{--w:10rem;position:relative;right:auto;bottom:auto !important;margin:1rem auto calc(var(--w) * .45 + 2.5rem);animation:none}
+  }
   /* ─── Téléphone ─── */
   @media (max-width:640px){
     html{font-size:16px}
@@ -725,7 +730,8 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     body.classList.toggle('settled', settled);
     body.classList.toggle('at-top', scrollY < H * .25);
     body.classList.toggle('past-hero', scrollY > H * .8);
-    dock.classList.toggle('is-mini', introDone && scrollY < H * .25);
+    // téléphone : réduit dès l'arrivée (pas d'ouverture pendant l'intro)
+    dock.classList.toggle('is-mini', (introDone || still()) && scrollY < H * .25);
     requestAnimationFrame(frame);
   };
   // La lune et ses cercles (rayon max 160 sur 400) restent au-dessus du nom, quelle que soit la hauteur de l'écran

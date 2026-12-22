@@ -567,7 +567,12 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     .values{grid-template-columns:repeat(2,minmax(0,1fr));max-width:30rem;margin:0 auto}
     .principles{grid-template-columns:repeat(2,minmax(0,1fr))}
     .desk{height:38rem}
-    .note{width:11rem}
+    /* le post-it le plus à droite ne sort plus du bureau */
+    .note{width:11rem;left:min(var(--x), calc(100% - 11.5rem))}
+  }
+  /* ─── Petites tablettes : le chat, trop petit sur le côté, passe en bas de page comme sur téléphone ─── */
+  @media (min-width:641px) and (max-width:900px){
+    .cat{--w:10rem;position:relative;right:auto;bottom:auto !important;margin:1rem auto calc(var(--w) * .45 + 2.5rem);animation:none}
   }
   /* ─── Téléphone ─── */
   @media (max-width:640px){

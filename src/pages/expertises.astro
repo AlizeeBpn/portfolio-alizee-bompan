@@ -436,6 +436,10 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     .skills__stage{order:-1}
     .ex-head{padding-top:16vh}
     }
+  /* ─── Petites tablettes : le chat, trop petit sur le côté, passe en bas de page comme sur téléphone ─── */
+  @media (min-width:641px) and (max-width:900px){
+    .cat{--w:10rem;position:relative;right:auto;bottom:auto !important;margin:1rem auto calc(var(--w) * .45 + 2.5rem);animation:none}
+  }
   @media (max-width:640px){
     html{font-size:16px}
     .page{padding:0 1.25rem 3rem}
