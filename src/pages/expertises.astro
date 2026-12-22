@@ -432,6 +432,9 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   .folder[data-folder="expertises"]{cursor:default}
 
   @media (max-width:900px){
+    /* Les étiquettes invisibles des icônes de la roue « Mes outils » dépassaient à droite :
+       la page s'élargissait après un toucher et la barre du bas débordait de l'écran. */
+    .page{overflow-x:clip}
     .skills{grid-template-columns:minmax(0,1fr)}
     .skills__stage{order:-1}
     .ex-head{padding-top:16vh}
