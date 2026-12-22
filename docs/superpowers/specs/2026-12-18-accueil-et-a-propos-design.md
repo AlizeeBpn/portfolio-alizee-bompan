@@ -239,6 +239,9 @@ Retour : l'accueil paraît trop chargé ; du texte passe derrière d'autres él�
 
 - À propos : la photo d'Alizée (photo du CV, recadrée, sans métadonnées) remplace l'avatar illustré dans l'en-tête. Le dock garde l'avatar.
 - Accueil : plus de débordement à droite (les cartes posées en bas élargissaient la page à 426 px, ce qui coupait CV et M'écrire). Sur téléphone, les cartes restent rangées dans la liste, sans vol ni éventail ; les montagnes sont retirées.
-- Dock sur téléphone (`src/styles/dock-mobile.css`) : barre flottante en bas, trois tuiles de 52 px (Mes projets, Expertises, À propos avec l'avatar), toujours ouverte.
+- Dock sur téléphone (`src/styles/dock-mobile.css`) : le dock d'ordinateur (dossiers + avatar), collé au bas de l'écran sur toute la largeur, toujours ouvert, réduit à 78 %. (Une barre flottante à tuiles a été essayée puis rejetée : jugée laide.)
 - Initiative CRM : la barre Précédent / Suivant n'est plus collée en bas de l'écran.
 - Boutons plus grands sur téléphone (48 px ; CV et M'écrire du haut en 44 px ; liens de contact d'À propos en 48 px). Chat un peu plus grand en bas de page.
+- Accueil téléphone : le nom est centré dans l'écran ; « Projets » commence sous la scène, sur le fond neutre.
+- À propos téléphone : bureau éparpillé comme sur ordinateur (positions --mx / --my), post-it déplaçables au doigt, le post-it vert caché sous un autre.
+- CV et M'écrire en haut de l'écran : retirés sur téléphone (trop petits). Ils restent en grand dans l'en-tête d'À propos.

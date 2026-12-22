@@ -119,12 +119,12 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     <p class="eyebrow reveal">Sur mon bureau <span class="zh" tabindex="0" data-py="biànlìtiē · les post-it">便利贴</span></p>
     <p class="hint reveal">Commençons le brainstorming.</p>
     <div class="desk reveal" id="desk">
-      <div class="note note--y" style="--x:6%;--y:14%;--r:-6deg"><i class="note__tape"></i><p>Tester avec 5 utilisateurs avant de trancher</p></div>
-      <div class="note note--p" style="--x:23%;--y:3%;--r:5deg"><i class="note__tape"></i><p>Si 8 à 90° = ∞<br>or U(=ↀωↀ=)X<br>donc UX for ∞</p></div>
-      <div class="note note--l" style="--x:35%;--y:46%;--r:-4deg"><i class="note__tape"></i><p>Progressive disclosure ou écran par étapes ?</p></div>
-      <div class="note note--y" style="--x:79%;--y:7%;--r:7deg"><i class="note__tape"></i><p>Vérifier l’affordance du bouton</p></div>
-      <div class="note note--m note--secret" style="--x:57%;--y:41%;--r:-11deg" role="button" tabindex="0" aria-label="M’écrire : ouvrir le formulaire de contact"><i class="note__tape"></i><p>M’écrire</p><span class="note__psst">un mot, une question ?</span></div>
-      <div class="note note--l" style="--x:59%;--y:35%;--r:4deg"><i class="note__tape"></i><p>Penser à l’état vide et au message d’erreur</p></div>
+      <div class="note note--y" style="--x:6%;--y:14%;--r:-6deg;--mx:1%;--my:2%"><i class="note__tape"></i><p>Tester avec 5 utilisateurs avant de trancher</p></div>
+      <div class="note note--p" style="--x:23%;--y:3%;--r:5deg;--mx:54%;--my:0%"><i class="note__tape"></i><p>Si 8 à 90° = ∞<br>or U(=ↀωↀ=)X<br>donc UX for ∞</p></div>
+      <div class="note note--l" style="--x:35%;--y:46%;--r:-4deg;--mx:3%;--my:35%"><i class="note__tape"></i><p>Progressive disclosure ou écran par étapes ?</p></div>
+      <div class="note note--y" style="--x:79%;--y:7%;--r:7deg;--mx:55%;--my:32%"><i class="note__tape"></i><p>Vérifier l’affordance du bouton</p></div>
+      <div class="note note--m note--secret" style="--x:57%;--y:41%;--r:-11deg;--mx:29%;--my:63%" role="button" tabindex="0" aria-label="M’écrire : ouvrir le formulaire de contact"><i class="note__tape"></i><p>M’écrire</p><span class="note__psst">un mot, une question ?</span></div>
+      <div class="note note--l" style="--x:59%;--y:35%;--r:4deg;--mx:30%;--my:66%"><i class="note__tape"></i><p>Penser à l’état vide et au message d’erreur</p></div>
     </div>
   </section>
 
@@ -590,11 +590,13 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     .vcard__face--paper{padding:1rem .8rem}
     .vcard__face--paper b{font-size:1.1rem}
     .vcard__face--paper span:last-child{font-size:.82rem}
-    .note--secret{order:9}
-    /* post-it rangés en colonne, sans glisser (le doigt sert à défiler) */
-    .desk{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem .9rem;padding:1.6rem .9rem;background:none;box-shadow:none}
-    .note{position:relative;left:auto;top:auto;width:auto;min-height:8rem;translate:none;touch-action:auto;cursor:default}
-    .note p{font-size:1.25rem}
+    /* bureau éparpillé comme sur ordinateur, à l'échelle du téléphone ; le post-it vert reste caché sous un autre.
+       On déplace les post-it au doigt ; on fait défiler la page en touchant le bureau entre eux. */
+    .desk{height:31rem}
+    .note{left:var(--mx);top:var(--my);width:8.75rem;min-height:7.5rem;padding:1.3rem .8rem .8rem;touch-action:none}
+    .note p{font-size:1.15rem}
+    .note--secret p{font-size:1.5rem}
+    .note__psst{font-size:1rem}
     .sky__branch{width:62vw}.sky__branch--r{width:52vw}
     .topname{display:none}
     .cat{--w:9rem;position:relative;right:auto;bottom:auto !important;margin:0 auto calc(var(--w) * .45 + 2rem);animation:none}
@@ -652,12 +654,11 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   // Cartes valeurs : au toucher, elles se retournent (au survol sur ordinateur, c'est le CSS)
   document.querySelectorAll('.vcard').forEach(b => b.addEventListener('click', () => { if (matchMedia('(hover:none)').matches) b.classList.toggle('is-flipped'); }));
 
-  // Post-it déplaçables sur le bureau (ordinateur seulement)
+  // Post-it déplaçables sur le bureau (à la souris ou au doigt)
   const desk = document.getElementById('desk'); let z = 10;
   desk.querySelectorAll('.note').forEach(n => {
     let sx = 0, sy = 0, ox = 0, oy = 0, on = false, moved = false;
     n.addEventListener('pointerdown', e => {
-      if (innerWidth <= 640) return;
       moved = false; on = true; n.setPointerCapture(e.pointerId); n.classList.add('is-drag'); n.style.zIndex = ++z;
       sx = e.clientX; sy = e.clientY; ox = parseFloat(n.style.getPropertyValue('--dx')) || 0; oy = parseFloat(n.style.getPropertyValue('--dy')) || 0;
     });

@@ -1,116 +1,36 @@
 /*
- * Dock, version téléphone (640 px et moins) : une barre flottante en bas de l'écran,
- * trois grandes tuiles lisibles (Mes projets, Expertises, À propos avec l'avatar),
- * toujours ouverte, sans miniatures de cartes.
+ * Dock, version téléphone (640 px et moins) : le même dock que sur ordinateur (dossiers + avatar),
+ * posé contre le bas de l'écran sur toute la largeur (plus d'espace sous lui ni sur les côtés),
+ * toujours ouvert, un peu réduit (zoom) pour tenir sur la largeur.
  * S'applique au composant Dock (pages projet) et aux copies du dock de l'accueil, d'À propos et d'Expertises :
  * d'où les !important, qui passent devant les styles propres à chaque page.
  * Chargé par SceneLayout et BaseLayout.
  */
 @media (max-width: 640px) {
   html body .dock {
-    left: 0.75rem !important;
-    right: 0.75rem !important;
-    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px) + var(--lift, 0px)) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: var(--lift, 0px) !important;
     transform: none !important;
-    --dock-scale: 1 !important;
   }
   html body .dock .dock__bar {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.4rem !important;
-    width: auto !important;
+    display: flex !important;
+    justify-content: space-evenly !important;
+    align-items: center;
+    gap: 0 !important;
+    width: 100% !important;
     height: auto !important;
-    padding: 0.45rem !important;
-    border-radius: 1.4rem !important;
+    padding: 0.55rem 0.4rem calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 1.5rem 1.5rem 0 0 !important;
     cursor: default !important;
-    background: rgba(236, 232, 250, 0.72) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(1.3);
-    backdrop-filter: blur(22px) saturate(1.3);
-    box-shadow: 0 0.6rem 1.8rem -0.6rem rgba(90, 67, 224, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.7) !important;
   }
   html body .dock .dock__dots { display: none !important; }
-  /* les tuiles restent visibles même quand le dock serait « réduit » sur ordinateur */
+  /* toujours ouvert : les éléments restent visibles même quand le dock serait « réduit » sur ordinateur */
   html body .dock .dock__bar > a,
   html body .dock .dock__bar > button {
     opacity: 1 !important;
     scale: 1 !important;
     pointer-events: auto !important;
-    translate: none !important;
+    zoom: 0.78;
   }
-
-  /* Tuile commune : 3.25rem de haut (cible tactile confortable), coins arrondis, dégradé violet du dossier */
-  html body .dock .folder,
-  html body .dock .profile {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    width: auto !important;
-    height: 3.25rem !important;
-    padding: 0 0.5rem !important;
-    border-radius: 1rem !important;
-    overflow: hidden;
-    background: linear-gradient(180deg, #b9a6f8 0%, #834eff 100%) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0.35rem 0.9rem -0.45rem rgba(90, 67, 224, 0.55) !important;
-    transform: none !important;
-  }
-  /* page en cours : bord blanc */
-  html body .dock .folder.is-open[aria-current="page"],
-  html body .dock .profile.is-current {
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0.35rem 0.9rem -0.45rem rgba(90, 67, 224, 0.55) !important;
-  }
-
-  /* Dossiers : seul le nom reste, centré */
-  html body .dock .folder__project {
-    position: static !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    width: auto !important;
-    height: auto !important;
-    padding: 0 !important;
-    filter: none !important;
-    box-shadow: none !important;
-    transform: none !important;
-  }
-  html body .dock .folder__back,
-  html body .dock .folder__cards,
-  html body .dock .folder__star { display: none !important; }
-  html body .dock .folder__front {
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    overflow: visible !important;
-    background: none !important;
-  }
-  html body .dock .folder__label,
-  html body .dock .profile__label {
-    position: static !important;
-    transform: none !important;
-    font-size: 0.9rem !important;
-    font-weight: 700 !important;
-    line-height: 1.1;
-    color: #fff !important;
-    white-space: nowrap;
-  }
-
-  /* règle à part : le minifieur fusionnait transform et translate et perdait translate */
-  html body .dock .dock__bar .folder__label,
-  html body .dock .dock__bar .profile__label { translate: 0 0 !important; }
-
-  /* À propos : l'avatar en petit rond à côté du nom */
-  html body .dock .profile img {
-    flex-shrink: 0;
-    width: 2rem !important;
-    height: 2rem !important;
-    border-radius: 50%;
-    object-fit: cover;
-    translate: none !important;
-    scale: 1 !important;
-    background: linear-gradient(204deg, #f1eefa 11%, #c7c1fd 86%);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
-  }
-  html body .dock .profile::after,
-  html body .dock .holo-foil,
-  html body .dock .holo-glare { display: none !important; }
 }

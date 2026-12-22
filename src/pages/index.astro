@@ -567,7 +567,8 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     html{font-size:16px}
     .topname{display:none}
     .topname b{font-size:1.15rem}.topname span{font-size:.8rem}
-    .hero{padding:0 1.25rem calc(8svh + 2rem)}
+    /* sans les montagnes, le nom se place au centre de l'écran (un peu sous la lune) */
+    .hero{justify-content:center;padding:16svh 1.25rem 0}
     .intro--nom h1{font-size:3rem}
     .intro--nom p{font-size:1.2rem}
     .cue{margin-top:1.25rem}
@@ -581,7 +582,8 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     .mountains{display:none}
     .lake-eau{top:72vh}
     .lantern{display:none}
-    .projects{padding:.5rem 1.25rem 3rem}
+    /* la scène déborde de 10vh sous l'écran : « Projets » commence après, sur le fond neutre */
+    .projects{padding:calc(10vh + 3.5rem) 1.25rem 3rem}
     .projects__head{margin-bottom:1.75rem}
     .grid{grid-template-columns:1fr;gap:3rem}
     body[data-grille="decalee"] .card:nth-child(n){margin-top:0}

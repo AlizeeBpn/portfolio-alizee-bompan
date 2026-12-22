@@ -32,9 +32,8 @@
   .links img { width: calc(1.5 * var(--u)); height: auto; }
   @media (max-width: 640px) {
     .links { --u: 16px; top: 0.75rem; right: 0.75rem; gap: 0.35rem; }
-    /* 44 px : taille minimale confortable au doigt */
-    .links a { width: 2.75rem; height: 2.75rem; padding: 0 !important; }
-    .links img { width: 1.65rem; }
+    /* téléphone : pas de liens en haut (trop petits) ; CV et M'écrire sont en grand dans l'en-tête d'À propos */
+    .links { display: none; }
     .links a span { display: none; }
   }
 </style>
