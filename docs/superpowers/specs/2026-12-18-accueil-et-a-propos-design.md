@@ -234,3 +234,11 @@ Retour : l'accueil paraît trop chargé ; du texte passe derrière d'autres él�
 - Fin de page : plus d'espace sous le pied de page (13rem, 9.5rem sur mobile), pour que le dock se pose sur une zone vide.
 - Initiative CRM : le bouton du haut devient « Voir le projet complet ». Les autres projets gardent « Lire l'étude de cas complète ».
 - À propos : l'avatar est agrandi vers le bas, le buste n'est plus coupé net ; l'étoile violette est retirée.
+
+### Version téléphone (22 décembre 2026)
+
+- À propos : la photo d'Alizée (photo du CV, recadrée, sans métadonnées) remplace l'avatar illustré dans l'en-tête. Le dock garde l'avatar.
+- Accueil : plus de débordement à droite (les cartes posées en bas élargissaient la page à 426 px, ce qui coupait CV et M'écrire). Sur téléphone, les cartes restent rangées dans la liste, sans vol ni éventail ; les montagnes sont retirées.
+- Dock sur téléphone (`src/styles/dock-mobile.css`) : barre flottante en bas, trois tuiles de 52 px (Mes projets, Expertises, À propos avec l'avatar), toujours ouverte.
+- Initiative CRM : la barre Précédent / Suivant n'est plus collée en bas de l'écran.
+- Boutons plus grands sur téléphone (48 px ; CV et M'écrire du haut en 44 px ; liens de contact d'À propos en 48 px). Chat un peu plus grand en bas de page.

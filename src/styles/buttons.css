@@ -68,6 +68,13 @@
 .btn--glass img { width: 1.5rem; height: auto; transition: translate 0.25s ease; }
 .btn--glass:hover img[data-back] { translate: -2px 0; }
 
+/* Téléphone : boutons un peu plus grands, plus confortables au doigt */
+@media (max-width: 640px) {
+  .btn { height: 48px; padding: 0 26px; font-size: 16.5px; }
+  .btn.btn--glass { height: 3rem; font-size: 0.95rem; }
+  .btn--glass img { width: 1.7rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn__arrow, .btn--glass img { transition: none; }
 }

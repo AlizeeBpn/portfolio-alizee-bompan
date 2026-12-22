@@ -567,7 +567,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     html{font-size:16px}
     .topname{display:none}
     .topname b{font-size:1.15rem}.topname span{font-size:.8rem}
-    .hero{padding:0 1.25rem calc(22svh + 2.5rem)}
+    .hero{padding:0 1.25rem calc(8svh + 2rem)}
     .intro--nom h1{font-size:3rem}
     .intro--nom p{font-size:1.2rem}
     .cue{margin-top:1.25rem}
@@ -577,7 +577,8 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     .pendant{left:74%;height:34vh;top:-4vh}
     .wing{height:52vh;top:calc(78vh - 52vh * .56)}
     .wing--l{left:-18vw}.wing--r{right:-18vw}
-    .mountains{top:30vh}
+    /* moins de décor sur téléphone : sans les montagnes, le texte reste lisible */
+    .mountains{display:none}
     .lake-eau{top:72vh}
     .lantern{display:none}
     .projects{padding:.5rem 1.25rem 3rem}
@@ -588,7 +589,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     .card__caption{padding:.8rem .6rem .9rem}
     .card__badge{padding:.4rem .7rem;font-size:.72rem}
     /* le chat ferme la page, comme un pied de page */
-    .cat{--w:7.5rem;position:relative;right:auto;bottom:auto !important;margin:0 auto calc(var(--w) * .45 + 2rem);animation:none}
+    .cat{--w:9.5rem;position:relative;right:auto;bottom:auto !important;margin:0 auto calc(var(--w) * .45 + 2rem);animation:none}
     .dock{--dock-scale:.6 !important}
   }
 
@@ -644,6 +645,8 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   const MOB = [{ x:.16, cut:.1, r:-11 }, { x:.33, cut:.17, r:-5 }, { x:.5, cut:.08, r:1 }, { x:.67, cut:.17, r:6 }, { x:.84, cut:.1, r:12 }];
   const placeSlots = () => { const set = innerWidth <= 640 ? MOB : FANS; SLOTS.forEach((o, i) => { delete o.fc; Object.assign(o, set[i]); }); };
   const photoK = () => innerWidth <= 640 ? .44 : innerWidth <= 1100 ? .19 : .15;
+  // Téléphone : les cartes restent rangées dans la grille, sans vol ni éventail en bas de l'écran
+  const still = () => innerWidth <= 640;
   const cards = [...document.querySelectorAll('.card')].map((el, i) => ({ i, el, stack: el.querySelector('.card__stack'), inner: el.querySelector('.card__inner'), slot: SLOTS[i], x: 0, v: 0, on: false, lift: 0, liftT: 0 }));
   const folder = document.querySelector('[data-folder="projets"]');
   const folderCards = folder.querySelector('.folder__cards');
@@ -660,6 +663,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   const startIntro = () => { introDone = false; clearTimeout(introT); introT = setTimeout(() => introDone = true, 2300); };
   const measure = () => {
     H = innerHeight; W = innerWidth; measureDock(); placeSlots();
+    if (still()) cards.forEach(c => { c.x = 1; c.v = 0; c.liftT = c.lift = 0; });
     cards.forEach(c => { c.stack.style.transform = 'none'; const r = c.stack.getBoundingClientRect();
       c.gx = r.left + r.width / 2; c.gy = r.top + scrollY + r.height / 2; c.top = r.top + scrollY; c.w = r.width; c.h = r.height; });
   };
@@ -669,6 +673,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   // Où dessiner la photo pour une progression e (0 = posée en bas, 1 = rangée dans la grille).
   // x et y n'avancent pas au même rythme : la photo décrit une courbe au lieu d'une ligne droite.
   const pose = (c, e) => {
+    if (still()) return { tx: 0, ty: 0, s: 1, r: 0 };   // téléphone : la carte reste à sa place dans la liste
     const y = scrollY, mode = body.dataset.mvt;
     const fy = c.gy - (mode === 'uneparune' ? y : Math.max(y, Yend()));   // centre final à l'écran
     const ex = 1 - Math.pow(1 - Math.min(1, e), 2) + Math.max(0, e - 1);   // x part vite
@@ -684,6 +689,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   let trigT = 0, trig = false;
   const target = (c, now) => {
     const y = scrollY, mode = body.dataset.mvt;
+    if (still()) return 1;
     if (mode === 'souple') return Math.min(1, Math.max(0, (y / Yend() - c.i * .05) / .8));
     if (mode === 'declenche') return trig && now - trigT > c.i * 110 ? 1 : (!trig && now - trigT > (4 - c.i) * 70 ? 0 : c.x > .5 ? 1 : 0);
     // une par une : la photo part quand sa place dans la grille arrive à l'écran
@@ -737,7 +743,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   folder.classList.add('is-open');
 
   // À l'arrivée : les photos sortent du dossier « Mes projets » et vont se poser en bas
-  const flyOut = () => cards.forEach((c, i) => {
+  const flyOut = () => !still() && cards.forEach((c, i) => {
     const p = pose(c, c.x), a = folderCards.getBoundingClientRect();
     const x = c.gx + p.tx, y = c.gy - scrollY + p.ty;
     let dx = (a.left + a.width / 2 - x) / p.s, dy = (a.top + a.height / 2 - y) / p.s;
