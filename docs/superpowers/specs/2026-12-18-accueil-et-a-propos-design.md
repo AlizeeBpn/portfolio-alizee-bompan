@@ -227,3 +227,10 @@ Retour : l'accueil paraît trop chargé ; du texte passe derrière d'autres él�
 - Flèches des boutons violets (« Voir le projet », « Lire l’étude de cas complète ») : flèche simple au trait de la librairie (24 px, épaisseur 2, bouts arrondis), affichée en 20 px. L’effet de verre est réservé aux pastilles en verre (CV, M’écrire, Tous les projets, Projet suivant).
 - Pages projet : plus d’espace entre les photos et « Résumé du projet ».
 - À propos : le fil rouge ressemble à un vrai fil (bord plus sombre, fibres torsadées, reflet, ombre légère, bouts arrondis). Le dessin n’est plus étiré selon la taille d’écran.
+
+### Retours sur le lien de test (22 décembre 2026)
+
+- « Explorer d'autres projets » : les ombres des cartes ne sont plus coupées (marge interne du carrousel élargie, sans laisser voir la carte suivante).
+- Fin de page : plus d'espace sous le pied de page (13rem, 9.5rem sur mobile), pour que le dock se pose sur une zone vide.
+- Initiative CRM : le bouton du haut devient « Voir le projet complet ». Les autres projets gardent « Lire l'étude de cas complète ».
+- À propos : l'avatar est agrandi vers le bas, le buste n'est plus coupé net ; l'étoile violette est retirée.

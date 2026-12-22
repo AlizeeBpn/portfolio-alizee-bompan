@@ -35,7 +35,6 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     <div class="avatar reveal" data-holo>
       <img class="avatar__img" src="/images/v2/pp.webp" alt="Alizée Bompan">
       <span class="holo-foil"></span><span class="holo-glare"></span>
-      <img class="avatar__star" src="/images/splash-star.svg" alt="">
     </div>
     <h1 class="reveal">Alizée Bompan</h1>
     <p class="role reveal">Product Designer <i>UX UI</i></p>
@@ -446,8 +445,8 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   .head{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:44rem;margin:0 auto;padding:14vh 0 2rem}
   .avatar{position:relative;width:9.5rem;height:9.5rem;border-radius:50%;overflow:hidden;background:linear-gradient(204deg,#f1eefa 11%,#c7c1fd 86%);
     box-shadow:0 0 0 .35rem rgba(255,255,255,.85),0 1.4rem 3rem -1rem rgba(90,60,200,.45)}
-  .avatar__img{display:block;width:100%;height:100%;object-fit:cover;translate:0 -.3rem}
-  .avatar__star{position:absolute;right:-.2rem;top:-.4rem;width:2.4rem;rotate:12deg;filter:drop-shadow(0 .2rem .4rem rgba(90,60,200,.3))}
+  /* l'image est agrandie vers le bas : le buste dépasse du cercle et n'est plus coupé net */
+  .avatar__img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 0;scale:1.14}
   .avatar .holo-foil,.avatar .holo-glare{border-radius:50%}
   .head h1{margin:1.6rem 0 0;font-family:Pphatton,Georgia,serif;font-weight:500;font-size:clamp(2.6rem,4.6vw,3.6rem);line-height:1;color:var(--ink)}
   .role{margin:.6rem 0 0;font-family:Pphatton,Georgia,serif;font-weight:500;font-size:1.35rem;color:var(--ink)}
