@@ -33,6 +33,7 @@ const { title, description, bodyClass, bodyAttrs = {} } = Astro.props;
 </head>
 <body class={bodyClass} {...bodyAttrs}>
   <slot />
+  <script>import '../scripts/dock-mobile.ts';</script>
 </body>
 </html>
 

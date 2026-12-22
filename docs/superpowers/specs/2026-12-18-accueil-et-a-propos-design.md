@@ -245,3 +245,4 @@ Retour : l'accueil paraît trop chargé ; du texte passe derrière d'autres él�
 - Accueil téléphone : le nom est centré dans l'écran ; « Projets » commence sous la scène, sur le fond neutre.
 - À propos téléphone : bureau éparpillé comme sur ordinateur (positions --mx / --my), post-it déplaçables au doigt, le post-it vert caché sous un autre.
 - CV et M'écrire en haut de l'écran : retirés sur téléphone (trop petits). Ils restent en grand dans l'en-tête d'À propos.
+- Dock sur téléphone (essai demandé) : réduit en permanence en pilule à trois points ; un toucher l'ouvre (dock d'ordinateur collé en bas), il se referme au défilement, au toucher ailleurs ou avec Échap (`src/scripts/dock-mobile.ts`).
