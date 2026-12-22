@@ -1,87 +1,41 @@
 /*
- * Dock, version téléphone (640 px et moins).
- * Fermé : la petite pilule à trois points, toujours présente en bas au centre.
- * Ouvert d'un toucher (classe .m-open, posée par src/scripts/dock-mobile.ts) : le dock d'ordinateur
- * (dossiers + avatar), collé au bas de l'écran sur toute la largeur. Il se referme quand on fait défiler,
- * qu'on touche ailleurs ou qu'on appuie sur Échap.
- * La classe .is-mini des pages (ordinateur) est ignorée ici : seul .m-open compte.
+ * Dock, version téléphone (640 px et moins) : le même fonctionnement et les mêmes couleurs que sur ordinateur.
+ * - Réduit (.is-mini, posé par la page comme sur ordinateur : l'accueil en haut de page) : la pilule grise
+ *   translucide à points blancs de l'ordinateur, à la même taille (échelle .75). Un toucher l'ouvre (:hover).
+ * - Ouvert : le dock d'ordinateur (dossiers + avatar), collé au bas de l'écran sur toute la largeur,
+ *   réduit (zoom) pour tenir sur la largeur.
  * S'applique au composant Dock (pages projet) et aux copies du dock de l'accueil, d'À propos et d'Expertises :
  * d'où les !important, qui passent devant les styles propres à chaque page.
  * Chargé par SceneLayout et BaseLayout.
  */
 @media (max-width: 640px) {
-  /* ── Fermé : la pilule ── */
-  html body .dock {
-    left: 50% !important;
-    right: auto !important;
-    bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)) !important;
-    transform: translateX(-50%) !important;
-    transition: none !important;
-  }
-  html body .dock .dock__bar {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center;
-    gap: 0 !important;
-    width: 7rem !important;
-    height: 2.9rem !important;
-    padding: 0 !important;
-    border-radius: 999px !important;
-    cursor: pointer !important;
-    background: rgba(226, 220, 250, 0.82) !important;
-    box-shadow: 0 0.5rem 1.4rem -0.45rem rgba(90, 67, 224, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.85) !important;
-    transition: none !important;
-  }
-  html body .dock .dock__bar > a,
-  html body .dock .dock__bar > button { display: none !important; }
-  html body .dock .dock__dots {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    translate: -50% -50%;
-    display: flex !important;
-    gap: 0.6rem;
-    opacity: 1 !important;
-    pointer-events: none;
-  }
-  html body .dock .dock__dots i {
-    display: block;
-    width: 0.72rem;
-    height: 0.72rem;
-    border-radius: 50%;
-    background: rgba(131, 78, 255, 0.38) !important;
-    box-shadow: none !important;
-  }
-  html body .dock .dock__dots i:first-child { background: #834eff !important; box-shadow: 0 0 0.5rem rgba(131, 78, 255, 0.45) !important; }
+  html body .dock { --dock-scale: 0.75 !important; }
 
-  /* ── Ouvert : le dock d'ordinateur, collé en bas sur toute la largeur ── */
-  html body .dock.m-open {
+  html body .dock:not(.is-mini),
+  html body .dock.is-mini:hover,
+  html body .dock.is-mini:focus-within {
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
     transform: none !important;
   }
-  html body .dock.m-open .dock__bar {
+  html body .dock:not(.is-mini) .dock__bar,
+  html body .dock.is-mini:hover .dock__bar,
+  html body .dock.is-mini:focus-within .dock__bar {
+    display: flex !important;
     justify-content: space-evenly !important;
+    gap: 0 !important;
     width: 100% !important;
     height: auto !important;
     padding: 0.55rem 0.4rem calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
     border-radius: 1.5rem 1.5rem 0 0 !important;
-    cursor: default !important;
-    background: rgba(214, 208, 240, 0.78) !important;
-    animation: dock-m-open 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  html body .dock.m-open .dock__dots { display: none !important; }
-  html body .dock.m-open .dock__bar > a,
-  html body .dock.m-open .dock__bar > button {
-    display: block !important;
-    opacity: 1 !important;
-    scale: 1 !important;
-    pointer-events: auto !important;
+  html body .dock:not(.is-mini) .dock__bar > a,
+  html body .dock:not(.is-mini) .dock__bar > button,
+  html body .dock.is-mini:hover .dock__bar > a,
+  html body .dock.is-mini:hover .dock__bar > button,
+  html body .dock.is-mini:focus-within .dock__bar > a,
+  html body .dock.is-mini:focus-within .dock__bar > button {
     zoom: 0.78;
   }
-  @keyframes dock-m-open { from { opacity: 0; translate: 0 40%; } }
-}
-@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  html body .dock.m-open .dock__bar { animation: none; }
 }
