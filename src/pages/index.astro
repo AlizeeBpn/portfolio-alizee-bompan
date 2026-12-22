@@ -769,6 +769,16 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
     location.href = c.el.dataset.href;
   }));
   document.addEventListener('click', e => { if (!e.target.closest('.card__stack')) cards.forEach(o => o.liftT = 0); });
+  // Téléphone : toucher la pilule réduite l'ouvre seulement. Sans ça, le même toucher « traversait »
+  // et ouvrait le dossier apparu sous le doigt. Une fois ouvert, les dossiers et l'avatar marchent normalement.
+  {
+    const bar = dock.querySelector('.dock__bar'); let wasMini = false, opened = false;
+    bar.addEventListener('pointerdown', e => { wasMini = e.pointerType !== 'mouse' && dock.classList.contains('is-mini') && !opened; }, true);
+    bar.addEventListener('click', e => { if (wasMini) { e.preventDefault(); e.stopImmediatePropagation(); wasMini = false; opened = true; } }, true);
+    const reset = () => { opened = false; };
+    document.addEventListener('pointerdown', e => { if (!dock.contains(e.target)) reset(); });
+    addEventListener('scroll', reset, { passive: true });
+  }
   // Dock : « Expertises » ouvre sa page ; l'ancre #projets dans l'adresse est respectée
   document.querySelector('[data-folder="expertises"]').addEventListener('click', () => { location.href = '/expertises'; });
   const reset = () => { scrollTo({ top: 0 }); trig = false; cards.forEach(c => { c.x = 0; c.v = 0; c.on = false; c.inner.getAnimations().forEach(a => a.cancel()); }); };
