@@ -7,8 +7,7 @@
  * Tant que WEB3FORMS_KEY est vide, rien n'est intercepté : les liens gardent leur mailto.
  */
 
-// Clé d'accès Web3Forms (publique par conception, elle n'autorise que l'envoi vers la boîte associée).
-const WEB3FORMS_KEY = '2c3b2e82-5f80-4e5f-9264-f9d06de0975c';
+import { WEB3FORMS_KEY } from '../consts';
 ---
 
 <dialog id="contact-dialog" class="contact" aria-labelledby="contact-title" data-key={WEB3FORMS_KEY}>

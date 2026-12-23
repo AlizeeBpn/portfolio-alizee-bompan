@@ -5,6 +5,7 @@
  */
 import SceneLayout from '../layouts/SceneLayout.astro';
 import ContactDialog from '../components/ContactDialog.astro';
+import CatFeedback from '../components/CatFeedback.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 type Img = { src: string };
@@ -323,6 +324,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
 <button type="button" data-contact-trigger hidden id="secret-trigger"></button>
 
 <ContactDialog />
+<CatFeedback />
 
 <style is:global>
 

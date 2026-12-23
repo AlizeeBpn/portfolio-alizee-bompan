@@ -5,6 +5,7 @@
  */
 import SceneLayout from '../layouts/SceneLayout.astro';
 import ContactDialog from '../components/ContactDialog.astro';
+import CatFeedback from '../components/CatFeedback.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { videoUrl } from '../lib/video';
@@ -46,6 +47,37 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
       <video class="skills__video is-active" src={videoUrl('videos/video-design_system.mp4')} poster="/images/poster-design-system.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-skill-video="0"></video>
       <video class="skills__video" src={videoUrl('videos/ux-research.mp4')} poster="/images/poster-ux-research.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-skill-video="1"></video>
       <video class="skills__video" src={videoUrl('videos/video-ui_vibecoding.mp4')} poster="/images/poster-ai-driven.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-skill-video="2"></video>
+    </div>
+  </section>
+
+  <!-- Méthodes : les compétences qui ne sont pas dans les vidéos, chacune avec une icône SVG animée -->
+  <section class="methods ex-in" aria-labelledby="methods-title">
+    <h2 class="methods__title" id="methods-title">Méthodes</h2>
+    <div class="methods__groups">
+      <div class="methods__group">
+        <h3 class="methods__sub">Gestion de projet et produit</h3>
+        <ul class="methods__list" role="list">
+          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--moscow"><rect x="5" y="5" width="22" height="4" rx="2"/><rect x="5" y="11.33" width="17" height="4" rx="2"/><rect x="5" y="17.66" width="12" height="4" rx="2"/><rect x="5" y="24" width="7" height="4" rx="2"/></svg></span>
+            <div><h4 class="method__name">Priorisation MoSCoW</h4><p class="method__desc">Trier les fonctionnalités entre l'indispensable et le secondaire, avec l'équipe produit.</p></div></li>
+          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--story"><rect class="ic__frame" x="6" y="4" width="20" height="24" rx="3"/><path d="M11 11h10"/><path d="M11 16h10"/><path d="M11 21h6"/></svg></span>
+            <div><h4 class="method__name">User stories et job stories</h4><p class="method__desc">Rédiger des besoins clairs, que les développeurs peuvent estimer et réaliser.</p></div></li>
+          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--code"><path class="ic__l" d="M11 10l-6 6 6 6"/><path class="ic__r" d="M21 10l6 6-6 6"/><path class="ic__s" d="M18 8l-4 16"/></svg></span>
+            <div><h4 class="method__name">Travail avec les développeurs</h4><p class="method__desc">Préciser les comportements et les cas limites, puis vérifier ce qui est développé.</p></div></li>
+        </ul>
+      </div>
+      <div class="methods__group">
+        <h3 class="methods__sub">Recherche et évaluation</h3>
+        <ul class="methods__list" role="list">
+          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--talk"><path class="ic__b1" d="M3 6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-7l-4 3v-3a3 3 0 0 1-3-3z"/><path class="ic__b2" d="M29 20a3 3 0 0 0-3-3h-10a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h6l4 3v-3a3 3 0 0 0 3-3z"/><circle cx="17.5" cy="22" r="1.1"/><circle cx="21" cy="22" r="1.1"/><circle cx="24.5" cy="22" r="1.1"/></svg></span>
+            <div><h4 class="method__name">Entretiens utilisateurs</h4><p class="method__desc">Préparer la grille, mener l'échange et en tirer des personas qui guident les choix.</p></div></li>
+          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--test"><circle class="ic__ring" cx="13" cy="13" r="8"/><circle class="ic__ripple" cx="13" cy="13" r="3"/><path class="ic__cursor" d="M15 15l11 4.2-4.6 1.6L19.8 25.4z"/></svg></span>
+            <div><h4 class="method__name">Tests utilisateurs</h4><p class="method__desc">Observer de vraies personnes sur un prototype pour repérer ce qui les bloque.</p></div></li>
+          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--audit"><path class="ic__lines" d="M5 8h22M5 14h22M5 20h22M5 26h12"/><g class="ic__lens"><circle cx="12" cy="13" r="5"/><path d="M15.6 16.6l4.4 4.4"/></g></svg></span>
+            <div><h4 class="method__name">Audit ergonomique</h4><p class="method__desc">Passer une interface au crible des critères d'ergonomie pour prioriser les corrections.</p></div></li>
+          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--a11y"><circle class="ic__halo" cx="16" cy="16" r="12"/><g class="ic__body"><circle class="ic__head" cx="16" cy="9.6" r="1.9"/><path class="ic__arms" d="M9.5 13.2l6.5 1.4 6.5-1.4"/><path d="M16 14.6v5"/><path d="M16 19.6l-3.4 6M16 19.6l3.4 6"/></g></svg></span>
+            <div><h4 class="method__name">Accessibilité</h4><p class="method__desc">Appliquer les bonnes pratiques dès la conception, des contrastes à la navigation au clavier.</p></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -252,6 +284,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
 
 
 <ContactDialog />
+<CatFeedback />
 
 <style is:global>
 
@@ -392,7 +425,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
 
   .ex-in{animation:ex-rise .9s cubic-bezier(.16,1,.3,1) both}
   .ex-head .ex-in:nth-child(2){animation-delay:.08s}.ex-head .ex-in:nth-child(3){animation-delay:.16s}
-  .skills.ex-in{animation-delay:.26s}.tools.ex-in{animation-delay:.34s}
+  .skills.ex-in{animation-delay:.26s}.methods.ex-in{animation-delay:.3s}.tools.ex-in{animation-delay:.34s}
   /* Mes outils : deux cercles qui tournent en sens inverse ; les icônes restent droites. Pause au survol. */
   .tools{margin:5.5rem 0 0}
   .tools__title{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:0 0 1.5rem;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
@@ -428,6 +461,71 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   @media (prefers-reduced-motion:reduce){.orbit__ring,.orbit__icon{animation:none}}
   @keyframes ex-rise{from{opacity:0;translate:0 1.2rem}}
 
+
+  /* ─── Méthodes : cartes de verre, icônes SVG animées à l'apparition et au survol ─── */
+  .methods{margin:5.5rem 0 0}
+  .methods__title{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:0 0 2rem;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .methods__title::before,.methods__title::after{content:'';width:2.5rem;height:1px;background:rgba(131,78,255,.25)}
+  .methods__groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem;align-items:start}
+  .methods__sub{margin:0 0 .9rem;font-family:Pphatton,Georgia,serif;font-weight:500;font-size:1.25rem;color:var(--ink)}
+  .methods__list{display:flex;flex-direction:column;gap:.75rem;margin:0;padding:0;list-style:none}
+  .method{display:flex;align-items:center;gap:1rem;padding:1rem 1.15rem;border:1px solid transparent;border-radius:1rem;background:rgba(255,255,255,.45);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease,translate .3s ease}
+  .method:hover{background:#fff;border-color:#ede9f3;translate:0 -2px;box-shadow:0 10px 20px -15px rgba(142,141,143,.2),0 10px 38px -10px rgba(131,78,255,.25)}
+  .method__ic{flex-shrink:0;display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:.9rem;background:linear-gradient(-66deg,#fff 5%,#f3effe 100%);box-shadow:inset 0 0 0 1px #ede9f3}
+  .method__name{margin:0;font-weight:700;font-size:.98rem;color:#3d2785}
+  .method__desc{margin:.2rem 0 0;font-size:.88rem;line-height:1.5;color:var(--text)}
+  .ic{width:2rem;height:2rem;overflow:visible;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ic *{transform-box:fill-box}
+  /* MoSCoW : les barres se rangent de la plus importante à la moins importante */
+  .ic--moscow rect{stroke:none;fill:var(--accent);transform-origin:left center}
+  .ic--moscow rect:nth-child(2){opacity:.7}.ic--moscow rect:nth-child(3){opacity:.45}.ic--moscow rect:nth-child(4){opacity:.25}
+  .is-anim .ic--moscow rect{animation:ic-grow .7s cubic-bezier(.16,1,.3,1) both}
+  .is-anim .ic--moscow rect:nth-child(2){animation-delay:.1s}.is-anim .ic--moscow rect:nth-child(3){animation-delay:.2s}.is-anim .ic--moscow rect:nth-child(4){animation-delay:.3s}
+  @keyframes ic-grow{from{scale:0 1}}
+  /* Stories : les lignes s'écrivent */
+  .ic--story path{stroke-dasharray:12;stroke-dashoffset:0}
+  .is-anim .ic--story path{animation:ic-write .5s ease both}
+  .is-anim .ic--story path:nth-of-type(2){animation-delay:.25s}.is-anim .ic--story path:nth-of-type(3){animation-delay:.5s}
+  @keyframes ic-write{from{stroke-dashoffset:12}}
+  /* Code : les chevrons s'écartent et la barre bascule */
+  .is-anim .ic--code .ic__l{animation:ic-left .9s cubic-bezier(.16,1,.3,1)}
+  .is-anim .ic--code .ic__r{animation:ic-right .9s cubic-bezier(.16,1,.3,1)}
+  .ic--code .ic__s{transform-origin:center}
+  .is-anim .ic--code .ic__s{animation:ic-flip .9s cubic-bezier(.16,1,.3,1)}
+  @keyframes ic-left{40%{translate:-3px 0}}
+  @keyframes ic-right{40%{translate:3px 0}}
+  @keyframes ic-flip{40%{rotate:-20deg;opacity:.4}}
+  /* Entretiens : la réponse apparaît, puis les points s'animent */
+  .ic--talk circle{stroke:none;fill:var(--accent)}
+  .ic--talk .ic__b2{transform-origin:right bottom}
+  .is-anim .ic--talk .ic__b2{animation:ic-pop .5s cubic-bezier(.34,1.56,.64,1) .15s both}
+  .is-anim .ic--talk circle{animation:ic-dot .5s ease both}
+  .is-anim .ic--talk circle:nth-of-type(1){animation-delay:.55s}.is-anim .ic--talk circle:nth-of-type(2){animation-delay:.7s}.is-anim .ic--talk circle:nth-of-type(3){animation-delay:.85s}
+  @keyframes ic-pop{from{scale:0;opacity:0}}
+  @keyframes ic-dot{from{opacity:0;translate:0 2px}}
+  /* Tests : le curseur arrive et clique, une onde part de la cible */
+  .ic--test .ic__ripple{fill:var(--accent);stroke:none;transform-origin:center}
+  .ic--test .ic__cursor{fill:var(--accent);stroke:#fff;stroke-width:1.6;paint-order:stroke}
+  .is-anim .ic--test .ic__cursor{animation:ic-cursor .7s cubic-bezier(.16,1,.3,1) both}
+  .is-anim .ic--test .ic__ripple{animation:ic-ripple .7s ease-out .55s both}
+  @keyframes ic-cursor{from{translate:6px 6px;opacity:0}}
+  @keyframes ic-ripple{0%{scale:1}40%{scale:2.6;opacity:.25}100%{scale:1;opacity:1}}
+  /* Audit : la loupe parcourt les lignes */
+  .ic--audit .ic__lines{stroke:#cfc3fb}
+  .is-anim .ic--audit .ic__lens{animation:ic-scan 1.2s cubic-bezier(.65,0,.35,1)}
+  @keyframes ic-scan{35%{translate:9px 0}70%{translate:4px 9px}}
+  /* Accessibilité : le cercle se trace et la silhouette lève les bras */
+  .ic--a11y .ic__halo{stroke-dasharray:76;stroke-dashoffset:0;transform-origin:center;rotate:-90deg}
+  .ic--a11y .ic__head{fill:var(--accent);stroke:none}
+  .is-anim .ic--a11y .ic__halo{animation:ic-trace .9s ease both}
+  .ic--a11y .ic__arms{transform-origin:center bottom}
+  .is-anim .ic--a11y .ic__arms{animation:ic-arms .8s ease .3s}
+  @keyframes ic-trace{from{stroke-dashoffset:76}}
+  @keyframes ic-arms{50%{translate:0 -2.5px}}
+  @media (max-width:900px){ .methods__groups{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:640px){ .methods{margin-top:4rem} }
+  @media (prefers-reduced-motion:reduce){ .is-anim .ic *{animation:none !important} .method{transition:none} }
   /* Dock : Expertises est la page en cours */
   .folder[data-folder="expertises"]{cursor:default}
 
@@ -458,6 +556,19 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
 
 </style>
 
+<script is:inline>
+  // Méthodes : chaque icône s'anime quand sa carte apparaît, puis à chaque survol.
+  (() => {
+    const cards = document.querySelectorAll('.method');
+    const play = (el) => { el.classList.remove('is-anim'); void el.offsetWidth; el.classList.add('is-anim'); };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      setTimeout(() => play(e.target), [...cards].indexOf(e.target) % 4 * 120);
+    }), { threshold: .6 });
+    cards.forEach((c) => { io.observe(c); c.addEventListener('mouseenter', () => play(c)); });
+  })();
+</script>
 <script is:inline>
 
 

@@ -6,6 +6,7 @@
  */
 import SceneLayout from '../layouts/SceneLayout.astro';
 import ContactDialog from '../components/ContactDialog.astro';
+import CatFeedback from '../components/CatFeedback.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
@@ -62,7 +63,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
       <div class="layer" data-depth="66"><img class="branch branch--l" id="branchL" src="/images/v2/sc-branches-gauche.webp" alt=""><img class="branch branch--r" id="branchR" src="/images/v2/sc-branches-droite.webp" alt=""></div>
       <div class="layer" data-depth="85" id="petals"></div>
     </div>
-    <div class="intro intro--nom"><h1>Alizée Bompan</h1><p>Product Designer <i>UX UI</i></p></div>
+    <div class="intro intro--nom"><h1>Alizée Bompan</h1><p>Product Designer <i>UX UI</i></p><p class="intro__tag">Je conçois des produits cohérents pour des humains qui ne le sont pas toujours.</p></div>
     <div class="intro intro--phrase"><p>Je conçois des parcours et des interfaces à partir du besoin des utilisateurs.</p></div>
     <div class="intro intro--titre"><h1>Mes projets</h1></div>
     <a class="cue" href="#projets"><i></i>Découvrir les projets</a>
@@ -97,6 +98,23 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
         <div class="card__desc"><p class="card__meta">Certificat Google UX Design · 2023</p><p class="card__pitch">Une billetterie en ligne pour les concerts et festivals de reggae.</p><a class="btn btn--primary card__more" href="/project-ux/reggae-music-billetterie">Voir le projet<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </li>
     </ul>
+  </section>
+
+  <!-- Qui je suis : un mini à propos tourné vers le profil, qui mène à la page À propos -->
+  <section class="about" id="qui-je-suis" aria-labelledby="about-title">
+    <h2 class="about__head" id="about-title">Qui je suis</h2>
+    <div class="about__card">
+      <img class="about__photo" src="/images/v2/alizee-photo.webp" alt="Alizée Bompan" width="480" height="480" loading="lazy">
+      <div class="about__text">
+        <p class="about__lead">Product Designer, j'ai passé deux ans à concevoir les nouvelles fonctionnalités d'un CRM utilisé par plus de 900 commerciaux.</p>
+        <p class="about__before">Chez Initiative Solutions, je travaillais en lien direct avec les développeurs. J'aime explorer les problèmes en profondeur et me challenger sur les fonctionnalités, en partant des besoins des utilisateurs et des objectifs du produit.</p>
+        <p class="about__before">Avant le design produit, j'ai étudié les langues et le commerce international, en anglais et en chinois, avec un semestre à Chengdu, puis j'ai été graphiste et community manager. Ces études m'ont formée humainement autant que professionnellement. Les langues m'ont ouverte aux autres, et le commerce international m'a appris à regarder un produit aussi du côté de l'entreprise et de ses enjeux.</p>
+        <div class="about__actions">
+          <a class="btn btn--glass about__more" href="/a-propos">En savoir plus sur moi<img src="/images/v2/social-arrow.svg" alt="" width="24" height="22" /></a>
+          <a class="btn btn--glass about__more" href="/expertises">Voir les expertises<img src="/images/v2/social-arrow.svg" alt="" width="24" height="22" /></a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -292,6 +310,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
 
 
 <ContactDialog />
+<CatFeedback />
 
 <style is:global>
 
@@ -478,6 +497,30 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   .card__meta{margin:0;font-weight:600;font-size:.85rem;color:#834eff}
   .card__pitch{margin:.4rem 0 0;font-size:.98rem;line-height:1.55;color:#4b4466}
   .card__more{margin-top:1rem}
+  /* ─── Phrase courte du hero ─── */
+  .intro--nom .intro__tag{margin:.55rem auto 0;max-width:44rem;text-wrap:balance;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:clamp(.95rem,1.15vw,1.1rem);letter-spacing:.01em}
+  body[data-texte="violet"] .intro--nom .intro__tag{color:#3f3d48}
+  /* ─── Qui je suis ─── */
+  .about{position:relative;max-width:72rem;margin:0 auto;padding:0 4rem 7rem}
+  .about__head{display:flex;align-items:center;gap:1rem;margin:0 0 2.5rem;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a82ad}
+  .about__head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(131,78,255,.25),rgba(131,78,255,0))}
+  .about__card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3rem;align-items:center}
+  .about__photo{display:block;width:10rem;height:10rem;object-fit:cover;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+  .about__text p{margin:0}
+  .about__text .about__lead{font-family:Pphatton,Georgia,serif;font-weight:500;font-size:clamp(1.25rem,1.6vw,1.5rem);line-height:1.4;color:#2a1d66}
+  .about__text .about__before{margin-top:.9rem;font-size:min(.98rem,17px);line-height:1.65;color:#4b4466}
+  .btn.btn--glass.about__more{padding:0 .65rem 0 1rem}
+  .about__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+  @media (max-width:1100px){ .about{padding:0 2.5rem 5rem} .about__card{gap:2rem} }
+  @media (max-width:640px){
+    .about{padding:0 1.25rem 4.5rem}
+    .intro--nom .intro__tag{display:none}
+    .about__photo{justify-self:center}
+    .about__actions{justify-content:center}
+    .about__head{margin-bottom:1.5rem}
+    .about__card{grid-template-columns:1fr;gap:1.25rem}
+    .about__photo{width:7rem;height:7rem}
+  }
   .ph{display:none}
 
   /* ─── DOCK (validé, v11) ─── */
