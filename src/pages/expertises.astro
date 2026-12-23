@@ -57,12 +57,12 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
       <div class="methods__group">
         <h3 class="methods__sub">Gestion de projet et produit</h3>
         <ul class="methods__list" role="list">
-          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--moscow"><rect x="5" y="5" width="22" height="4" rx="2"/><rect x="5" y="11.33" width="17" height="4" rx="2"/><rect x="5" y="17.66" width="12" height="4" rx="2"/><rect x="5" y="24" width="7" height="4" rx="2"/></svg></span>
-            <div><h4 class="method__name">Priorisation MoSCoW</h4><p class="method__desc">Trier les fonctionnalités entre l'indispensable et le secondaire, avec l'équipe produit.</p></div></li>
+          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--code"><path class="ic__l" d="M11 10l-6 6 6 6"/><path class="ic__r" d="M21 10l6 6-6 6"/><path class="ic__s" d="M18 8l-4 16"/></svg></span>
+            <div><h4 class="method__name">Travail avec les développeurs</h4><p class="method__desc">Préciser les comportements et les cas limites, transmettre les maquettes, puis recetter ce qui est développé.</p></div></li>
           <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--story"><rect class="ic__frame" x="6" y="4" width="20" height="24" rx="3"/><path d="M11 11h10"/><path d="M11 16h10"/><path d="M11 21h6"/></svg></span>
             <div><h4 class="method__name">User stories et job stories</h4><p class="method__desc">Rédiger des besoins clairs, que les développeurs peuvent estimer et réaliser.</p></div></li>
-          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--code"><path class="ic__l" d="M11 10l-6 6 6 6"/><path class="ic__r" d="M21 10l6 6-6 6"/><path class="ic__s" d="M18 8l-4 16"/></svg></span>
-            <div><h4 class="method__name">Travail avec les développeurs</h4><p class="method__desc">Préciser les comportements et les cas limites, puis vérifier ce qui est développé.</p></div></li>
+          <li class="method"><span class="method__ic" aria-hidden="true"><svg viewBox="0 0 32 32" class="ic ic--moscow"><rect x="5" y="5" width="22" height="4" rx="2"/><rect x="5" y="11.33" width="17" height="4" rx="2"/><rect x="5" y="17.66" width="12" height="4" rx="2"/><rect x="5" y="24" width="7" height="4" rx="2"/></svg></span>
+            <div><h4 class="method__name">Priorisation <span class="method__tag">(MoSCoW)</span></h4><p class="method__desc">Trier les fonctionnalités entre l'indispensable et le secondaire, avec l'équipe produit.</p></div></li>
         </ul>
       </div>
       <div class="methods__group">
@@ -474,6 +474,7 @@ const IMG = Object.fromEntries(Object.entries(import.meta.glob('../assets/home/*
   .method:hover{background:#fff;border-color:#ede9f3;translate:0 -2px;box-shadow:0 10px 20px -15px rgba(142,141,143,.2),0 10px 38px -10px rgba(131,78,255,.25)}
   .method__ic{flex-shrink:0;display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:.9rem;background:linear-gradient(-66deg,#fff 5%,#f3effe 100%);box-shadow:inset 0 0 0 1px #ede9f3}
   .method__name{margin:0;font-weight:700;font-size:.98rem;color:#3d2785}
+  .method__tag{font-weight:500;color:var(--soft)}
   .method__desc{margin:.2rem 0 0;font-size:.88rem;line-height:1.5;color:var(--text)}
   .ic{width:2rem;height:2rem;overflow:visible;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .ic *{transform-box:fill-box}

@@ -90,8 +90,10 @@ import { WEB3FORMS_KEY } from '../consts';
   .cat-fb__link{padding:.3rem 0;border:0;background:none;font:inherit;font-size:.82rem;font-weight:600;color:#6b6480;cursor:pointer}
   .cat-fb__link:hover{color:#2a1d66}
   .cat-fb .btn.cat-fb__send{height:36px;padding:0 16px;font-size:14px}
-  /* Sur téléphone et petite tablette, le chat est au centre en bas de page : la bulle se centre au-dessus de lui */
+  /* Sur téléphone et petite tablette, le chat est au centre en bas de page : la bulle se centre au-dessus de lui,
+     et le chat s'écarte du contenu pour laisser la place à l'indice */
   @media (max-width:900px){
+    .cat.has-fb{margin-top:5rem}
     .cat-fb{right:auto;left:50%;width:min(17.5rem,88vw);margin-left:calc(min(17.5rem,88vw) / -2);transform-origin:50% 100%}
     .cat-fb::after{right:auto;left:calc(50% - .45rem)}
   }
